@@ -15,7 +15,7 @@
 // ============================================================
 
 const CFG=window.LINGO_CONFIG;
-const CORE_VERSION='2026-12-26 00:04';
+const CORE_VERSION='2026-12-26 08:28';
 // 表示名から suffix（lingo / lingojp）を取り除くための正規表現
 const SUFFIX_RE=new RegExp(CFG.suffix+'$','i');
 
@@ -1006,6 +1006,25 @@ function makePips(cid,mastery,isBack){
   for(let i=0;i<5;i++){const d=document.createElement('div');d.className='pip'+(i<mastery?' filled':'')+(isBack?'':' pip-front');c.appendChild(d);}
 }
 
+// 長い単語や例文でも重ならないように、カードに収まるまで単語の文字を小さくする。
+// それでも入らない小さな画面では例文をしまう
+function fitCards(){
+  document.querySelectorAll('.screen.active .fc-word-block').forEach(block=>{
+    const card=block.parentElement,word=block.querySelector('.word-en,.word-jp'),ex=card.querySelector('.ex-area-front,.ex-area-back');
+    if(!word||!block.clientHeight)return;
+    if(word.dataset.fs===undefined)word.dataset.fs=word.style.fontSize;
+    const over=()=>[...block.children].reduce((h,c)=>h+c.offsetHeight+parseFloat(getComputedStyle(c).marginTop)+parseFloat(getComputedStyle(c).marginBottom),0)>block.clientHeight+1;
+    const shrink=()=>{
+      word.style.fontSize=word.dataset.fs;
+      const base=parseFloat(getComputedStyle(word).fontSize);
+      for(let px=base;over()&&px>base*0.6;px-=2)word.style.fontSize=px+'px';
+      return !over();
+    };
+    if(ex)ex.classList.remove('ex-hide');
+    if(!shrink()&&ex){ex.classList.add('ex-hide');shrink();}
+  });
+}
+window.addEventListener('resize',fitCards);
 let flippedAt=0;
 function renderFC(){
   isFlipped=false;
@@ -1041,6 +1060,7 @@ function renderFC(){
   document.getElementById('fcProgRemain').textContent=T.remainCards(total-sessionCurrent);
   document.getElementById('fcOkCount').textContent=sessionOk;
   document.getElementById('fcNgCount').textContent=sessionNg;
+  fitCards();requestAnimationFrame(fitCards);
 }
 
 function flipCard(){
@@ -1115,6 +1135,7 @@ function renderQuiz(){
     btn.innerHTML=`<span class="quiz-num">${i+1}</span>${isJp2En?c.w:c.jp}`;
     btn.onclick=()=>selectQuizAnswer(btn,c.id===q.id,q);container.appendChild(btn);
   });
+  fitCards();requestAnimationFrame(fitCards);
 }
 
 function selectQuizAnswer(btn,isCorrect,q){
@@ -1259,6 +1280,7 @@ function renderSpell(){
   document.getElementById('spellNgCount').textContent=spellNg;
 
   setTimeout(()=>inp.focus(),100);
+  fitCards();requestAnimationFrame(fitCards);
 }
 
 function submitSpelling(){
@@ -1436,6 +1458,28 @@ function loadSettingsUI(){
 }
 function updateWordsCountLabel(){const el=document.getElementById('wordsCountLabel');if(el)el.textContent=WORDS.length?T.wordsCount(WORDS.length):T.wordsNone;}
 
+// AEP の返答は、前置きや ```json の囲みごと貼られることがある。文章の中から単語の配列だけを取り出す。
+// 複数あればつなげる。1つも読めなければエラーにする（文章を「単語、訳」と取り違えて登録しないため）
+function extractJsonWords(raw){
+  try{return JSON.parse(raw);}catch(e){}
+  const out=[];let found=false;
+  for(let i=raw.search(/\[\s*\{/);i>=0;){
+    let depth=0,inStr=false,end=-1;
+    for(let j=i;j<raw.length;j++){
+      const c=raw[j];
+      if(inStr){if(c==='\\')j++;else if(c==='"')inStr=false;}
+      else if(c==='"')inStr=true;
+      else if(c==='[')depth++;
+      else if(c===']'&&--depth===0){end=j;break;}
+    }
+    if(end<0)throw new Error('unclosed');
+    out.push(...JSON.parse(raw.slice(i,end+1)));found=true;
+    const next=raw.slice(end+1).search(/\[\s*\{/);
+    i=next<0?-1:end+1+next;
+  }
+  if(!found)throw new Error('no array');
+  return out;
+}
 // 「単語、訳」を1行ずつ読み取る。区切りはタブ・「、」・「,」。
 // 訳や単語の中にも区切り文字が入ることがあるので、右側が訳語側の文字で始まる最初の区切りを使う。
 function parseWordLines(raw){
@@ -1458,8 +1502,8 @@ function importWords(mode){
   const raw=document.getElementById('wordsImportTextarea').value.trim();
   if(!raw){showToast(T.toastEmptyText);return;}
   let incoming,badLines=[];
-  if(/^[\[{]/.test(raw)){
-    try{incoming=JSON.parse(raw);}catch(e){showToast(T.toastBadJson);return;}
+  if(/^[\[{]/.test(raw)||/```json|"w"\s*:/.test(raw)){
+    try{incoming=extractJsonWords(raw);}catch(e){showToast(T.toastBadJson);return;}
     if(!Array.isArray(incoming)||!incoming.length){showToast(T.toastNeedArray);return;}
   }else{
     ({items:incoming,badLines}=parseWordLines(raw));
@@ -1484,7 +1528,9 @@ function _doImportWords(incoming,mode,badLines=[]){
   let added=0,updated=0;
   const usedIds=new Set(existing.map(w=>w.id));
   incoming.forEach(item=>{
-    if(!item.w||!item.jp)return;
+    // 以前の MJP プロンプトは訳を en / exEn で出力していたので、それも受け付ける
+    if(item&&!item.jp&&item.en)item={...item,jp:item.en,exJp:item.exJp||item.exEn||item.exen};
+    if(!item||!item.w||!item.jp)return;
     const ei=existing.findIndex(w=>w.w===item.w);
     const id=ei>=0?existing[ei].id:makeId(item.w,usedIds);
     const entry={id,w:item.w,jp:item.jp,num:0,ph:item.ph||'',ex:item.ex||'',exJp:item.exJp||''};
@@ -1574,6 +1620,7 @@ if(window.visualViewport){
     document.body.classList.toggle('kb-open',open);
     if(open){root.style.setProperty('--vvh',vv.height+'px');root.style.setProperty('--vvt',vv.offsetTop+'px');}
     else{root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');}
+    fitCards();
   };
   vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);
 }

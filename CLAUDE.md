@@ -136,7 +136,7 @@ Each app stores five keys, all prefixed with `CFG.prefix` (plus `{prefix}_before
 // exJp: example sentence in jp-side language (optional)
 ```
 
-Words are imported via the settings screen textarea, either as a JSON array or as plain lines (`単語、訳`, one per line; see `parseWordLines()`). Plain lines keep the existing ph/ex/exJp when they overwrite a word; unreadable lines stay in the textarea. Duplicate detection is by `w` field (exact match).
+Words are imported via the settings screen textarea, either as a JSON array or as plain lines (`単語、訳`, one per line; see `parseWordLines()`). AEP replies may be pasted whole: `extractJsonWords()` pulls the array out of code fences and surrounding text. The field names (`w/ph/jp/ex/exJp`) are the contract with the prompts in `aep_guide.html` / `aepmini_guide.html`; change them together. Plain lines keep the existing ph/ex/exJp when they overwrite a word; unreadable lines stay in the textarea. Duplicate detection is by `w` field (exact match).
 
 ### Progress / mastery model
 
