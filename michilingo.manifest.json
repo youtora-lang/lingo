@@ -5,7 +5,7 @@
   "scope": "./michilingo.html",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#E8E0CC",
+  "theme_color": "#DDEEF8",
   "icons": [
     {
       "src": "./michilingo-icon-1024.png",

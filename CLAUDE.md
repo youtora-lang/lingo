@@ -9,11 +9,12 @@ A collection of language-learning web apps deployed on GitHub Pages. There is no
 Since 2026-07 the four lingo apps share a common core ("共通コア + 言語別設定" 構成):
 
 - **`lingo-core.js`** — all application logic, the full screen HTML (generated into `<body>` at load), and the UI string tables (`ja` / `en`). Edit this file to change behavior, screens, or wording — the change applies to **all four apps at once**.
-- **`lingo.css`** — all styles, shared by the four apps.
+- **`lingo.css`** — base styles, shared by the four apps.
+- **`chiilingo-theme.css` / `chiilingo-theme.js`** — the chiilingo design, loaded on top by all four apps (see below).
 - **`{app}.html`** (one per app) — a thin file holding only: the `<head>` (`<link rel="manifest">` / `<link rel="apple-touch-icon">` pointing to the app's external manifest/icon files), a `window.LINGO_CONFIG` object (~10 lines of per-language settings), and a `<script src="./lingo-core.js">` tag. These files rarely need editing.
 - **`{app}.manifest.json`** (one per app) — the PWA manifest as a standalone JSON file (not embedded in the HTML).
 - **`{app}-icon-1024.png` / `{app}-icon-512.png`** (one pair per app) — the app icon as standalone PNG files (not embedded as a data URI).
-- **`sw-{app}.js`** (one per app) — service worker; precaches the app's HTML plus `lingo-core.js` and `lingo.css` (cache name `{app}-v2`).
+- **`sw-{app}.js`** (one per app) — service worker; precaches the app's HTML plus `lingo-core.js`, `lingo.css`, `chiilingo-theme.css` and `chiilingo-theme.js` (cache name `{app}-v{N}`).
 
 ## 重要: lingo-core.js を編集したら必ず CORE_VERSION を更新する
 
@@ -35,14 +36,14 @@ const CORE_VERSION='2026-07-02 23:26'; // 例: この行を編集時点のJST日
 
 > **Note:** `codingo.html` (+ `sw-codingo.js`, png files) is scheduled for deletion and was intentionally **not** migrated to the common core. `EBC2026/` is unrelated. Do not modify these when working on lingo series tasks.
 
-## chiilingo 専用テーマ（2026-10 追加）
+## シリーズ共通テーマ（2026-10 に chiilingo 用として追加、2026-12 から4アプリ共通）
 
-chiilingo だけは見た目を独自にしている。共通コアには手を入れず、chiilingo.html から次の2ファイルを追加で読み込む（他アプリには影響しない）:
+4アプリとも chiilingo のデザインで統一している。共通コアには手を入れず、各アプリの html から次の2ファイルを追加で読み込む（ここを直すと全アプリに反映される）:
 
 - **`chiilingo-theme.css`** — lingo.css の後に読み込む上書きスタイル。AEP Score Chart 風（太い墨色の枠、ドット付きピル、袋文字の数字、下部タブバー）。ページごとに1色のテーマ（ホーム=水色 / レポート=オレンジ / 単語一覧=黄 / 設定=緑 / フラッシュ=紫 / 4択=黄 / スペリング=ピンク、結果画面=青。各ページに補色寄りの差し色（`--pop`）を1色ずつ、その薄い色（`--pop-lt`）も各ページに1〜2か所だけ配置）を `:root:has(#xxxScreen.active)` で切り替える。lingo.css が `:root{` の入れ子で書かれているため、こちらも同じ入れ子で後勝ちにしている。
 - **`chiilingo-theme.js`** — 画面に出る絵文字を MutationObserver で取り除く（コアの文言・HTMLはそのまま）。アイコンが必要な所（ナビ、モード、読み上げ、検索）は CSS の線画アイコンで置き換え。ステータスバーの theme-color も表示中ページの色に合わせる。単語一覧の検索窓と絞り込みボタンを `.wl-sticky` にまとめ、ホームのタイトルとともにスクロール時に上へ固定する。
 
-sw-chiilingo.js はこの2ファイルもキャッシュする（cache `chiilingo-v3`）。コアの画面HTMLのクラス名や構造を変えるときは、このテーマが崩れないか chiilingo も確認すること。
+各 `sw-{app}.js` はこの2ファイルもキャッシュする。テーマを変えたら4つの sw すべてのキャッシュ名の番号を上げること。コアの画面HTMLのクラス名や構造を変えるときは、このテーマが崩れないか4アプリとも確認すること。
 
 ## LINGO_CONFIG (per-app settings)
 

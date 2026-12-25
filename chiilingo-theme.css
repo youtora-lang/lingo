@@ -1,10 +1,10 @@
 /* ============================================================
-   chiilingo-theme.css — chiilingo 専用の見た目（lingo.css の後に読み込む）
+   chiilingo-theme.css — chiilingo のデザイン。lingo シリーズ4アプリ共通（lingo.css の後に読み込む）
    AEP Score Chart の雰囲気に合わせたテーマ。
    ページごとに1色のテーマ（AEPの A1〜C2 カードのように）。1ページで使う色は
    「その色の濃淡 + 白 + 墨色（太い枠線）」だけ。正解/不正解の緑・オレンジは判定表示だけに使う。
    絵文字は chiilingo-theme.js で取り除き、必要な所は下の線画アイコンで置き換える。
-   このファイルは chiilingo.html だけが読み込むので、他アプリには影響しない。
+   4アプリの html がすべて読み込むので、ここを直すと全アプリに反映される。
    機能・画面構造は lingo-core.js のまま（ここでは見た目だけを上書き）。
    ============================================================ */
 :root{
@@ -229,6 +229,8 @@ body::before{display:none;}
 .set-section-title{color:var(--ink);opacity:0.7;padding-left:4px;}
 .set-row{border-bottom:1.5px dashed var(--bg-deep);}
 .set-input{border:2px solid var(--border);background:var(--bg);border-radius:10px;}
+/* 言語名が長いアプリ（フランス語・Japanese）でも出題方向が途中で切れないように */
+#directionInput{max-width:none!important;flex-shrink:0;}
 .set-note-hl{background:var(--tint);border:2px dashed var(--accent);border-radius:14px;}
 .fs-btn{border:2px solid var(--border);}
 .fs-btn.active{background:var(--pop);color:var(--on-pop);border-color:var(--border);}

@@ -1,6 +1,6 @@
-// chiilingo-theme.js — chiilingo 専用（chiilingo.html だけが読み込む）
+// chiilingo-theme.js — chiilingo のデザインを lingo シリーズ4アプリ共通で使う（各アプリの html から読み込む）
 // 画面に出る絵文字を取り除く。アイコンが必要な場所は chiilingo-theme.css の線画アイコンで置き換える。
-// 共通コア（lingo-core.js）には手を入れていないので、他アプリには影響しない。
+// ここを直すと4アプリすべてに反映される。共通コア（lingo-core.js）には手を入れていない。
 // 学習データ・機能には触れない（表示上の文字だけを書き換える）。
 (function(){
   // 絵文字（国旗・異体字セレクタ・ZWJ結合を含む）と直後の空白1つ。© ® ™ は残す。
@@ -55,12 +55,13 @@
   });
 
   // 設定画面フッターの「Last updated」を自動で最新にする
-  // GitHub 上で chiilingo に関係するファイルが最後に更新（push）された日時を取得して表示する。
+  // GitHub 上で、開いているアプリに関係するファイルが最後に更新（push）された日時を取得して表示する。
   // 取得できないとき（オフライン・API制限など）は、共通コアの CORE_VERSION 表示のまま。
   // 結果はタブを閉じるまで sessionStorage に保存し、毎回は問い合わせない（学習データの localStorage には触れない）。
   const REPO='youtora-lang/lingo';
-  const WATCH=['chiilingo.html','chiilingo-theme.css','chiilingo-theme.js','lingo-core.js','lingo.css'];
-  const CACHE_KEY='chiilingoTheme.lastUpdated';
+  const APP=(window.LINGO_CONFIG&&window.LINGO_CONFIG.prefix)||'chiilingo';
+  const WATCH=[APP+'.html','chiilingo-theme.css','chiilingo-theme.js','lingo-core.js','lingo.css'];
+  const CACHE_KEY=APP+'Theme.lastUpdated';
   function fmtJST(iso){
     const p={};
     new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',

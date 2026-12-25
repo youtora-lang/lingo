@@ -5,7 +5,8 @@
 // v5: 設定画面の更新日時を GitHub の最終更新日時から自動表示（chiilingo-theme.js）
 // v6: 差し色の薄い色を各ページに配置（chiilingo-theme.css）
 // v7: ホームのタイトルと単語一覧の検索・絞り込みをスクロール時に固定
-const CACHE = 'chiilingo-v7';
+// v8: テーマを lingo シリーズ4アプリ共通に変更（chiilingo の見た目は同じ）
+const CACHE = 'chiilingo-v8';
 const ASSETS = ['./chiilingo.html', './lingo-core.js', './lingo.css', './chiilingo-theme.css', './chiilingo-theme.js'];
 
 // インストール: 本体とコアをプリキャッシュ（失敗しても SW 自体は継続）
