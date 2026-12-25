@@ -3,572 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#43B6B1">
 <title>AEP Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* 配色：青緑=背景、白=カード、珊瑚=見出し、黄=押すボタン・選択中、墨=文字。文字サイズは rem（端末の設定に追随） */
 :root {
   --font: 'M PLUS Rounded 1c', sans-serif;
-  --bg: #f5f0eb;
-  --card: #ffffff;
-  --border: #333;
-  --text: #333;
-  --mint: #78c8a8;
-  --mint-light: #d8f0e8;
-  --coral: #e87870;
-  --coral-light: #fce8e6;
-  --sky: #68b8e0;
-  --sky-light: #d8eef8;
-  --gold: #e8c040;
-  --gold-light: #f8f0cc;
-  --lavender: #b878d0;
-  --lavender-light: #ecdaf4;
-  --orange: #e89050;
-  --orange-light: #fcecd8;
-  --green: #5cb87a;
-  --green-light: #d6f0df;
+  --page: #43B6B1; --card: #fff; --cream: #F8F3EA; --line: #E6DDCF;
+  --coral: #EF856D; --pink: #FBE0D5; --yellow: #F3B53A; --yellow-lt: #FCEBC4;
+  --teal-dk: #1C7470; --teal-lt: #DDF1EF;
+  --text: #2B2B2B; --border: #333; --sub: #5F5A54;
 }
-/* 文字サイズは rem で指定し、端末のフォントサイズ設定に追随させる */
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  padding: 1.5rem 16px 3rem;
-  position: relative;
-  overflow-x: hidden;
-}
-body::before {
-  content: "★ ✦ ★ ✦ ★ ✦ ★ ✦ ★ ✦ ★";
-  position: fixed;
-  top: 10px; left: 0; right: 0;
-  text-align: center;
-  font-size: 0.69rem;
-  color: #ccc;
-  letter-spacing: 18px;
-  pointer-events: none;
-  z-index: 0;
-}
-.page-wrap { max-width: 520px; margin: 0 auto; position: relative; z-index: 1; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font); background: var(--page); color: var(--text); min-height: 100vh; padding: 14px 16px calc(100px + env(safe-area-inset-bottom)); font-weight: 700; line-height: 1.7; }
+.page-wrap { max-width: 520px; margin: 0 auto; }
+button, select, input, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
 
-/* --- Guide language toggle (page top) --- */
-.glang-bar {
-  display: flex; justify-content: center; gap: 8px;
-  margin-bottom: 18px;
-}
-.glang-pill {
-  border: 2px solid var(--border); border-radius: 99px;
-  padding: 0.3em 1.1em; font-family: var(--font);
-  font-size: 0.75rem; font-weight: 800; cursor: pointer;
-  background: white; color: var(--text);
-  transition: transform 0.1s, background 0.15s, color 0.15s;
-}
-.glang-pill:active { transform: scale(0.95); }
-.glang-pill.active { background: var(--border); color: white; }
+/* 上：言語の選択（どのタブでも同じ位置） */
+.top { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 14px; }
+.top label { flex: 1; min-width: 0; font-size: 0.72rem; font-weight: 800; }
+.top select { display: block; width: 100%; height: 44px; margin-top: 2px; padding: 0 30px 0 12px; border: 0; border-radius: 14px; font-size: 1rem; font-weight: 800; -webkit-appearance: none; appearance: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232B2B2B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.glang { height: 44px; padding: 0 12px; border: 2px solid var(--text); border-radius: 14px; background: transparent; font-size: 0.8rem; font-weight: 800; white-space: nowrap; }
 
-/* --- Language switcher (page top, no scroll needed) --- */
-.top-lang-switch { margin-top: 0; margin-bottom: 18px; }
+.hero { background: var(--card); border-radius: 46px 38px 50px 34px; padding: 22px 24px; margin-bottom: 30px; text-align: center; }
+.hero h1 { font-size: 1.5rem; font-weight: 800; line-height: 1.35; margin-bottom: 6px; }
+.hero h1 span { color: #C9523A; }
+.hero p { font-size: 0.9rem; }
 
-/* --- Hero --- */
-.hero { text-align: center; margin-bottom: 20px; }
-.hero-badge {
-  display: inline-block; background: var(--coral); color: white;
-  border: 2.5px solid var(--border); border-radius: 99px;
-  padding: 0.25em 1.4em; font-size: 0.69rem; font-weight: 800;
-  letter-spacing: 2px; margin-bottom: 10px;
-}
-.hero h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
-.hero h1 span.username { color: var(--coral); -webkit-text-stroke: 1.5px var(--border); paint-order: stroke fill; }
-.hero p { font-size: 0.75rem; font-weight: 700; color: #888; line-height: 1.7; }
+.card { position: relative; background: var(--card); border-radius: 24px; padding: 32px 18px 20px; margin-bottom: 32px; }
+.card h2 { position: absolute; top: -17px; left: 18px; background: var(--coral); border-radius: 99px; padding: 3px 18px; font-size: 1rem; font-weight: 800; }
 
-/* --- Cards --- */
-.card {
-  background: var(--card); border: 2.5px solid var(--border);
-  border-radius: 20px; padding: 20px 22px;
-  margin-bottom: 16px; position: relative; overflow: hidden;
-}
-.card-tag {
-  position: absolute; top: -1px; left: 18px; color: white;
-  border: 2px solid var(--border); border-top: none;
-  border-radius: 0 0 10px 10px; font-size: 0.63rem; font-weight: 800;
-  padding: 0.25em 1em; letter-spacing: 1px;
-}
-.card h2 {
-  font-size: 1.125rem; font-weight: 800;
-  margin-bottom: 12px; margin-top: 8px; line-height: 1.4;
-  display: flex; align-items: center; gap: 8px;
-}
-.card h2 .dot {
-  width: 11px; height: 11px; border-radius: 99px;
-  border: 2px solid var(--border); display: inline-block; flex-shrink: 0;
-}
-.card.mint  .card-tag, .card.mint  .dot { background: var(--mint); }
-.card.sky   .card-tag, .card.sky   .dot { background: var(--sky); }
-.card.gold  .card-tag { background: var(--gold); color: #333; }
-.card.gold  .dot { background: var(--gold); }
-.card.lavender .card-tag, .card.lavender .dot { background: var(--lavender); }
-.card.orange .card-tag, .card.orange .dot { background: var(--orange); }
-.card.coral .card-tag, .card.coral .dot { background: var(--coral); }
-.card.green .card-tag, .card.green .dot { background: var(--green); }
+.steps { list-style: none; display: grid; gap: 18px; }
+.steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+.num { width: 32px; height: 32px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; font-weight: 800; }
+.steps h3 { font-size: 1rem; font-weight: 800; line-height: 32px; }
+.steps p, .text { font-size: 0.88rem; color: var(--sub); }
+.key { display: inline-block; background: var(--yellow-lt); border-radius: 8px; padding: 0 9px; color: var(--text); font-weight: 800; }
 
-/* mode blocks */
-.mode-block {
-  border: 2px dashed var(--border); border-radius: 14px;
-  padding: 14px 16px; margin-bottom: 12px;
-}
-.mode-block:last-child { margin-bottom: 0; }
-.mode-label {
-  display: inline-block; font-size: 0.63rem; font-weight: 800;
-  border: 2px solid var(--border); border-radius: 99px;
-  padding: 0.3em 1.2em; margin-bottom: 9px; color: white; letter-spacing: 1px;
-}
-.mode-block p { font-size: 0.9rem; font-weight: 700; line-height: 1.85; color: #444; }
-.trigger {
-  display: inline-block; background: var(--gold-light);
-  border: 1.5px solid var(--gold); border-radius: 8px;
-  padding: 0.1em 0.65em; font-size: 0.81rem; font-weight: 800;
-  color: #987800; margin: 0 2px;
-}
+.cmds { display: grid; }
+.cmds > div { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1.5px solid var(--line); font-size: 0.88rem; }
+.cmds > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.cmds .key { text-align: center; padding: 3px 6px; overflow-wrap: anywhere; }
 
-/* step list */
-.step-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
-.step-list li {
-  display: flex; align-items: flex-start; gap: 10px;
-  font-size: 0.84rem; font-weight: 700; line-height: 1.75; color: #444;
-}
-.step-num {
-  width: 24px; height: 24px; border-radius: 99px;
-  border: 2px solid var(--border); display: flex;
-  align-items: center; justify-content: center;
-  font-size: 0.69rem; font-weight: 800; color: white;
-  flex-shrink: 0; margin-top: 2px;
-}
-.cmd {
-  display: inline-block; background: var(--sky-light);
-  border: 1.5px solid var(--sky); border-radius: 8px;
-  padding: 0.1em 0.7em; font-size: 0.78rem; font-weight: 800;
-  color: #1870a8; white-space: nowrap;
-}
-.cmd-apple {
-  display: inline-block; background: var(--green-light);
-  border: 1.5px solid var(--green); border-radius: 8px;
-  padding: 0.1em 0.7em; font-size: 0.78rem; font-weight: 800;
-  color: #2a7a48; white-space: nowrap;
-}
+.app-link { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 14px; border-radius: 16px; background: var(--cream); color: inherit; text-decoration: none; font-weight: 800; }
+.app-link img { width: 42px; height: 42px; border-radius: 10px; background: #fff; }
+.app-link span { flex: 1; }
+.app-link::after { content: ''; width: 9px; height: 9px; border: solid var(--text); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
 
-/* tip box */
-.tip-box {
-  background: var(--gold-light); border: 2px dashed var(--gold);
-  border-radius: 14px; padding: 12px 16px;
-  font-size: 0.81rem; font-weight: 700; color: #7a6000; line-height: 1.85; margin-top: 12px;
-}
-.tip-box strong { color: #987800; font-weight: 800; }
+.field { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 10px; align-items: center; margin-top: 10px; font-size: 0.82rem; font-weight: 800; }
+.field input { width: 100%; height: 44px; padding: 0 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--cream); font-size: 1rem; font-weight: 700; }
+.levels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.levels button { height: 44px; border: 0; border-radius: 12px; background: var(--cream); font-size: 0.82rem; font-weight: 800; }
+.levels button.active { background: var(--yellow); }
 
-/* cat grid */
-.cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
-.cat-item {
-  border: 2px solid var(--border); border-radius: 12px;
-  padding: 0.5em 0.9em; font-size: 0.78rem; font-weight: 700;
-  display: flex; align-items: center; gap: 7px;
-}
-.cat-dot { width: 8px; height: 8px; border-radius: 99px; border: 1.5px solid var(--border); flex-shrink: 0; }
+.main-btn { display: block; width: 100%; min-height: 54px; margin-top: 12px; padding: 8px 16px; border: 0; border-radius: 18px; background: var(--yellow); font-size: 1rem; font-weight: 800; }
+.main-btn:active { transform: translateY(1px); }
+.main-btn.done { background: var(--teal-lt); }
+details { margin-top: 12px; }
+summary { font-size: 0.85rem; font-weight: 800; cursor: pointer; padding: 6px 0; color: var(--teal-dk); }
+.prompt-box { background: var(--cream); border-radius: 14px; padding: 14px; font: 0.75rem/1.7 monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; overflow-y: auto; }
+.prompt-box mark { background: var(--yellow-lt); color: inherit; font-weight: 700; }
+.note { font-size: 0.8rem; color: var(--sub); margin-top: 12px; }
+.note:empty { display: none; }
 
-/* CEFR grid */
-.cefr-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 4px; }
-.cefr-cell { border: 2px solid var(--border); border-radius: 10px; padding: 0.4em 0.2em; text-align: center; }
-.cefr-cell .level { font-size: 0.84rem; font-weight: 800; }
-.cefr-cell .range { font-size: 0.56rem; font-weight: 700; color: #666; margin-top: 2px; line-height: 1.3; }
+/* 下：タブ（いつも同じ位置） */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--page); }
+.tabs > div { display: flex; gap: 4px; max-width: 520px; margin: 0 auto; padding: 5px; border-radius: 22px; background: #fff; }
+.tabs button { flex: 1; height: 52px; border: 0; border-radius: 18px; background: transparent; font-size: 0.95rem; font-weight: 800; color: var(--sub); }
+.tabs button.active { background: var(--yellow); color: var(--text); }
+[data-page][hidden] { display: none; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
-/* setup steps */
-.setup-step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
-.setup-step:last-child { margin-bottom: 0; }
-.setup-step-num {
-  width: 30px; height: 30px; border-radius: 99px;
-  background: var(--coral); border: 2px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.88rem; font-weight: 800; color: white;
-  flex-shrink: 0; margin-top: 1px;
-}
-.setup-step-body { flex: 1; min-width: 0; }
-.setup-step-title { font-size: 0.97rem; font-weight: 800; margin-bottom: 4px; line-height: 1.45; }
-.setup-step-desc { font-size: 0.84rem; font-weight: 700; color: #666; line-height: 1.9; }
-.setup-step-desc .hl {
-  display: inline-block; background: var(--coral-light);
-  border: 1px solid var(--coral); border-radius: 6px;
-  padding: 0 7px; color: var(--coral); font-weight: 800;
-}
-.setup-divider {
-  height: 1px;
-  background: repeating-linear-gradient(90deg, #ddd 0, #ddd 6px, transparent 6px, transparent 12px);
-  margin: 14px 0;
-}
-
-/* settings box (inside Getting Started) */
-.setup-box {
-  background: var(--coral-light); border: 2px dashed var(--coral);
-  border-radius: 14px; padding: 12px 14px; margin-top: 10px;
-}
-.setup-box-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-.setup-box-row:last-child { margin-bottom: 0; }
-.setup-box-label {
-  font-size: 0.72rem; font-weight: 800; color: var(--coral);
-  white-space: nowrap; min-width: 4.5em;
-}
-.pill-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
-.lang-pill {
-  border: 2px solid var(--border); border-radius: 99px;
-  padding: 0.35em 0.9em; font-family: var(--font);
-  font-size: 0.75rem; font-weight: 800; cursor: pointer;
-  background: white; color: var(--text);
-  transition: transform 0.1s, background 0.15s, color 0.15s;
-}
-.lang-pill:active { transform: scale(0.95); }
-.lang-pill.active { background: var(--coral); color: white; }
-.lang-pill.disabled { opacity: 0.35; pointer-events: none; }
-.level-pill {
-  border: 2px solid var(--border); border-radius: 99px;
-  padding: 0.35em 0.85em; font-family: var(--font);
-  font-size: 0.72rem; font-weight: 800; cursor: pointer;
-  background: white; color: var(--text);
-  transition: transform 0.1s, background 0.15s, color 0.15s;
-}
-.level-pill:active { transform: scale(0.95); }
-.level-pill.active { color: white; }
-.level-pill[data-level="A1"].active  { background: #e85858; }
-.level-pill[data-level="A2"].active  { background: #e88030; }
-.level-pill[data-level="B1"].active  { background: #d8b028; }
-.level-pill[data-level="B2"].active  { background: #60b050; }
-.level-pill[data-level="C1"].active  { background: #48a0d0; }
-.level-pill[data-level="C1+"].active { background: #b068c8; }
-.setup-box input[type="text"] {
-  flex: 1; min-width: 100px;
-  border: 2px solid var(--border);
-  border-radius: 99px; padding: 0.45em 1em;
-  font-family: var(--font); font-size: 0.88rem; font-weight: 700;
-  outline: none; background: white; color: var(--text);
-}
-.setup-box input[type="text"]:focus { border-color: var(--coral); }
-
-/* prompt box */
-.prompt-box {
-  background: #1e1e2e; border: 2px solid var(--border);
-  border-radius: 14px; padding: 14px 16px;
-  font-family: monospace; font-size: 0.69rem; line-height: 1.75;
-  color: #cdd6f4; white-space: pre-wrap; word-break: break-word;
-  max-height: 260px; overflow-y: auto; margin-top: 10px;
-}
-.prompt-name-highlight  { color: #a6e3a1; font-weight: 800; }
-.prompt-level-highlight { color: #f9e2af; font-weight: 800; }
-.copy-btn {
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  margin-top: 10px; width: 100%; padding: 0.85em 1.4em;
-  border-radius: 99px; background: #1e1e2e; color: #cdd6f4;
-  border: 2.5px solid var(--border); font-family: var(--font);
-  font-size: 0.84rem; font-weight: 800; cursor: pointer; letter-spacing: 1px;
-  transition: background 0.15s, color 0.15s;
-}
-.copy-btn.copied { background: var(--mint); color: white; }
-
-/* app link */
-.app-link {
-  display: flex; align-items: center; gap: 14px;
-  background: white; border: 2px solid var(--border); border-radius: 16px;
-  padding: 12px 16px; margin-bottom: 12px; text-decoration: none;
-  transition: transform 0.12s, box-shadow 0.12s; box-shadow: 3px 3px 0 var(--border);
-}
-.app-link:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--border); }
-.app-link img {
-  width: 52px; height: 52px; border-radius: 12px;
-  border: 1.5px solid #ddd; background: white; flex-shrink: 0;
-}
-.app-link .app-name { font-size: 1rem; font-weight: 800; color: var(--text); }
-.app-link .app-sub { font-size: 0.81rem; font-weight: 700; color: #888; margin-top: 3px; }
-.app-note {
-  font-size: 0.75rem; font-weight: 700; color: #888; line-height: 1.8; margin-top: 10px;
-}
-
-/* chart btn */
-.chart-btn-wrap { text-align: center; margin-top: 18px; }
-.chart-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--lavender); color: white;
-  border: 2.5px solid var(--border); border-radius: 99px;
-  padding: 0.8em 1.9em; font-family: var(--font);
-  font-size: 0.88rem; font-weight: 800; cursor: pointer; letter-spacing: 1px;
-  transition: transform 0.12s, box-shadow 0.12s;
-  box-shadow: 4px 4px 0 var(--border);
-}
-.chart-btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--border); }
-.chart-btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--border); }
-.chart-btn .btn-dot { width: 8px; height: 8px; background: white; border-radius: 99px; border: 1.5px solid var(--border); flex-shrink: 0; }
-
-.footer { text-align: center; margin-top: 28px; font-size: 0.72rem; font-weight: 700; color: #bbb; letter-spacing: 1px; }
-
-/* --- Modal --- */
-.modal-overlay {
-  display: none; position: fixed; inset: 0;
-  background: rgba(0,0,0,0.45); z-index: 100;
-  align-items: center; justify-content: center; padding: 16px;
-}
-.modal-overlay.open { display: flex; }
-.modal-box {
-  background: white; border: 2.5px solid var(--border);
-  border-radius: 24px; width: 100%; max-width: 480px;
-  max-height: 90vh; overflow-y: auto; padding: 20px; position: relative;
-}
-.modal-close {
-  position: absolute; top: 14px; right: 16px;
-  background: var(--coral-light); border: 2px solid var(--border);
-  border-radius: 99px; width: 30px; height: 30px;
-  font-size: 0.88rem; font-weight: 800; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font); color: var(--border); transition: transform 0.1s;
-}
-.modal-close:hover { transform: scale(1.1); }
-.modal-title { font-size: 0.88rem; font-weight: 800; color: var(--lavender); margin-bottom: 12px; -webkit-text-stroke: 0.5px var(--border); paint-order: stroke fill; }
-.modal-subtitle { font-size: 0.72rem; font-weight: 700; color: #888; margin-bottom: 12px; line-height: 1.7; }
-.json-area {
-  width: 100%; height: 190px;
-  border: 2px dashed var(--lavender); border-radius: 14px;
-  padding: 12px 14px; font-family: monospace; font-size: 0.72rem;
-  resize: vertical; outline: none;
-  background: var(--lavender-light); color: var(--text); line-height: 1.6;
-}
-.json-error { font-size: 0.72rem; color: #b83030; margin-top: 6px; background: #fce8e8; border-radius: 8px; padding: 5px 10px; border: 1px dashed var(--coral); font-weight: 700; display: none; }
+/* スコア */
+.json-area { width: 100%; height: 130px; margin-top: 10px; border: 2px solid var(--line); border-radius: 14px; padding: 12px; font: 1rem/1.5 monospace; background: var(--cream); resize: vertical; }
+.json-error { display: none; margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: var(--pink); font-size: 0.85rem; }
 .json-error.show { display: block; }
-.gen-btn {
-  margin-top: 10px; width: 100%; padding: 0.85em 1.7em;
-  border-radius: 99px; background: var(--lavender); color: white;
-  border: 2.5px solid var(--border); font-family: var(--font);
-  font-size: 0.84rem; font-weight: 800; cursor: pointer; letter-spacing: 1px; transition: transform 0.1s;
-}
-.gen-btn:active { transform: scale(0.98); }
-#chart-output { margin-top: 16px; display: none; }
+#chart-output { margin-top: 18px; display: none; }
 #chart-output.show { display: block; }
-
-/* score card */
+.cats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin: 8px 0 12px; font-size: 0.85rem; }
+.cefr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cefr-grid div { background: var(--cream); border-radius: 10px; padding: 5px; text-align: center; font-size: 0.78rem; }
+.cefr-grid b { display: block; font-size: 0.95rem; }
 .sc-wrap { font-family: var(--font); border: 2.5px solid var(--border); border-radius: 24px; padding: 10px 18px 18px; }
 .sc-header-badge { display: flex; justify-content: center; margin-bottom: 6px; }
-.sc-badge { display: inline-flex; align-items: center; gap: 5px; color: white; border-radius: 99px; border: 2px solid var(--border); padding: 0.25em 1em; font-size: 0.63rem; font-weight: 800; letter-spacing: 2px; }
+.sc-badge { display: inline-flex; align-items: center; gap: 5px; color: var(--text); border-radius: 99px; border: 2px solid var(--border); padding: 0.25em 1em; font-size: 0.63rem; font-weight: 800; letter-spacing: 2px; }
 .sc-dot { width: 6px; height: 6px; border-radius: 99px; border: 1px solid var(--border); }
 .sc-score-row { display: flex; align-items: center; margin-bottom: 8px; }
 .sc-cefr-col { width: 44px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .sc-center { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
 .sc-score-card { background: white; border-radius: 20px; border: 2.5px solid var(--border); text-align: center; width: 140px; padding: 8px 0 11px; }
 .sc-total { font-size: 2.75rem; font-weight: 800; line-height: 1; -webkit-text-stroke: 3px var(--border); paint-order: stroke fill; }
-.sc-max { font-size: 0.69rem; color: #333; font-weight: 700; }
-.sc-date { font-size: 0.69rem; color: #333; font-weight: 700; text-align: center; }
+.sc-max { font-size: 0.78rem; color: #333; font-weight: 700; }
+.sc-date { font-size: 0.78rem; color: #333; font-weight: 700; text-align: center; }
 .sc-bar-col { width: 44px; flex-shrink: 0; display: flex; justify-content: flex-end; }
 .sc-bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.sc-bar-pct { font-size: 0.63rem; font-weight: 800; -webkit-text-stroke: 1px var(--border); paint-order: stroke fill; line-height: 1; }
+.sc-bar-pct { font-size: 0.63rem; font-weight: 800; line-height: 1; }
 .sc-bar-track { width: 13px; height: 76px; border-radius: 99px; border: 2px solid var(--border); position: relative; overflow: hidden; }
 .sc-bar-fill { position: absolute; bottom: 0; left: 0; right: 0; border-radius: 99px; }
 .sc-radar-area { background: white; border-radius: 18px; padding: 10px 4px; margin-bottom: 10px; }
 .sc-conversion-grid { display: grid; gap: 7px; margin-bottom: 10px; }
 .sc-conv-card { background: white; border-radius: 14px; border: 2px dashed; padding: 6px 8px 10px; text-align: center; }
-.sc-conv-label { font-size: 0.56rem; color: #333; margin-bottom: 3px; font-weight: 700; }
-.sc-conv-value { font-size: 0.88rem; font-weight: 800; -webkit-text-stroke: 1.5px var(--border); paint-order: stroke fill; }
-.sc-conv-unit { font-size: 0.56rem; font-weight: 700; color: #333; -webkit-text-stroke: 0; }
+.sc-conv-label { font-size: 0.72rem; color: #333; margin-bottom: 3px; font-weight: 700; }
+.sc-conv-value { font-size: 0.88rem; font-weight: 800; }
+.sc-conv-unit { font-size: 0.72rem; font-weight: 700; color: #333; -webkit-text-stroke: 0; }
 .sc-comment-box { background: white; border-radius: 14px; border: 2px dashed; padding: 12px 14px 13px; position: relative; }
-.sc-comment-label { position: absolute; top: -10px; left: 12px; color: white; border: 1.5px solid var(--border); font-size: 0.56rem; font-weight: 800; border-radius: 99px; padding: 0.2em 1em; line-height: 1.4; }
-.sc-comment-text { font-size: 0.63rem; color: #333; line-height: 1.8; padding-top: 2px; font-weight: 700; }
+.sc-comment-label { position: absolute; top: -10px; left: 12px; color: var(--text); border: 1.5px solid var(--border); font-size: 0.72rem; font-weight: 800; border-radius: 99px; padding: 0.2em 1em; line-height: 1.4; }
+.sc-comment-text { font-size: 0.85rem; color: #333; line-height: 1.7; padding-top: 2px; font-weight: 700; }
 </style>
 </head>
 <body>
 <div class="page-wrap">
-
-  <!-- Guide language toggle -->
-  <div class="glang-bar">
-    <button class="glang-pill active" data-glang="ja">日本語</button>
-    <button class="glang-pill" data-glang="en">English</button>
+  <div class="top">
+    <label><span id="lbl-native"></span><select id="native-select"></select></label>
+    <label><span id="lbl-target"></span><select id="target-select"></select></label>
+    <button class="glang" id="glang-btn"></button>
   </div>
 
-  <!-- Language switcher (moved to page top: switchable without scrolling) -->
-  <div class="setup-box top-lang-switch">
-    <div class="setup-box-row">
-      <span class="setup-box-label" id="lbl-native"></span>
-      <div class="pill-group" id="native-pills"></div>
-    </div>
-    <div class="setup-box-row">
-      <span class="setup-box-label" id="lbl-target"></span>
-      <div class="pill-group" id="target-pills"></div>
-    </div>
-  </div>
+  <main data-page="use">
+    <div class="hero"><h1 id="hero-title"></h1><p id="intro"></p></div>
+    <section class="card">
+      <h2 id="flow-title"></h2>
+      <ol class="steps" id="flow-list"></ol>
+    </section>
+    <section class="card">
+      <h2 id="commands-title"></h2>
+      <p class="text" id="commands-tip"></p>
+      <div class="cmds" id="commands-list"></div>
+    </section>
+  </main>
 
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-badge"><span id="guide-badge">AEP GUIDE</span></div>
-    <h1 id="hero-title"></h1>
-    <p id="hero-sub"></p>
-  </div>
+  <main data-page="setup" hidden>
+    <section class="card" style="margin-top:32px">
+      <h2 id="gs-title"></h2>
+      <ol class="steps">
+        <li><span class="num">1</span><div><h3 id="st1-title"></h3><p id="st1-desc"></p>
+          <label class="field"><span id="lbl-name"></span><input type="text" id="username-input" maxlength="20" autocomplete="off"></label>
+          <div class="field"><span id="lbl-level"></span><div class="levels" id="level-pills"></div></div></div></li>
+        <li><span class="num">2</span><div><h3 id="st2-title"></h3>
+          <button class="main-btn" id="copy-btn"></button>
+          <details><summary id="prompt-summary"></summary><div class="prompt-box" id="prompt-preview"></div></details></div></li>
+        <li><span class="num">3</span><div><h3 id="st3-title"></h3><p id="st3-desc"></p></div></li>
+        <li><span class="num">4</span><div><h3 id="st4-title"></h3><p id="st4-desc"></p></div></li>
+      </ol>
+      <p class="note" id="gs-note"></p>
+    </section>
+    <section class="card">
+      <h2 id="free-title"></h2>
+      <p class="text" id="free-body"></p>
+    </section>
+  </main>
 
-  <!-- Overview -->
-  <div class="card mint">
-    <div class="card-tag">OVERVIEW</div>
-    <h2><span class="dot"></span><span id="ov-title"></span></h2>
-    <div class="mode-block" style="background: var(--mint-light); border-color: var(--mint);">
-      <p id="ov-body"></p>
-    </div>
-    <div class="tip-box" id="ov-tip"></div>
-  </div>
-
-  <!-- Modes -->
-  <div class="card sky">
-    <div class="card-tag">HOW TO USE</div>
-    <h2><span class="dot"></span><span id="modes-title"></span></h2>
-    <div class="mode-block">
-      <div class="mode-label" style="background: var(--sky);" id="mode1-label"></div>
-      <p id="mode1-body"></p>
-    </div>
-    <div class="mode-block">
-      <div class="mode-label" style="background: var(--coral);" id="mode2-label"></div>
-      <p id="mode2-body"></p>
-    </div>
-  </div>
-
-  <!-- Commands -->
-  <div class="card orange">
-    <div class="card-tag">COMMANDS</div>
-    <h2><span class="dot"></span><span id="commands-title"></span></h2>
-    <ul class="step-list" id="commands-list"></ul>
-    <div class="tip-box" style="margin-top:12px;" id="commands-tip"></div>
-  </div>
-
-  <!-- Getting Started -->
-  <div class="card coral">
-    <div class="card-tag">GETTING STARTED</div>
-    <h2><span class="dot"></span><span id="gs-title"></span></h2>
-
-    <div class="setup-step">
-      <div class="setup-step-num">1</div>
-      <div class="setup-step-body">
-        <div class="setup-step-title" id="st1-title"></div>
-        <div class="setup-step-desc" id="st1-desc"></div>
-        <div class="setup-box">
-          <div class="setup-box-row">
-            <span class="setup-box-label" id="lbl-name"></span>
-            <input type="text" id="username-input" value="CA" maxlength="20">
-          </div>
-          <div class="setup-box-row">
-            <span class="setup-box-label" id="lbl-level"></span>
-            <div class="pill-group" id="level-pills"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="setup-divider"></div>
-
-    <div class="setup-step">
-      <div class="setup-step-num">2</div>
-      <div class="setup-step-body">
-        <div class="setup-step-title" id="st2-title"></div>
-        <div class="setup-step-desc" id="st2-desc"></div>
-        <div class="prompt-box" id="prompt-preview"></div>
-        <button class="copy-btn" id="copy-btn"></button>
-      </div>
-    </div>
-
-    <div class="setup-divider"></div>
-
-    <div class="setup-step">
-      <div class="setup-step-num">3</div>
-      <div class="setup-step-body">
-        <div class="setup-step-title" id="st3-title"></div>
-        <div class="setup-step-desc" id="st3-desc"></div>
-      </div>
-    </div>
-
-    <div class="setup-divider"></div>
-
-    <div class="setup-step">
-      <div class="setup-step-num">4</div>
-      <div class="setup-step-body">
-        <div class="setup-step-title" id="st4-title"></div>
-        <div class="setup-step-desc" id="st4-desc"></div>
-      </div>
-    </div>
-
-    <div class="setup-divider"></div>
-
-    <div class="setup-step">
-      <div class="setup-step-num">5</div>
-      <div class="setup-step-body">
-        <div class="setup-step-title" id="st5-title"></div>
-        <div class="setup-step-desc" id="st5-desc"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Flow -->
-  <div class="card lavender">
-    <div class="card-tag">FLOW</div>
-    <h2><span class="dot"></span><span id="flow-title"></span></h2>
-    <ul class="step-list" id="flow-list"></ul>
-  </div>
-
-  <!-- lingo app card -->
-  <div class="card green">
-    <div class="card-tag">LINGO APP</div>
-    <h2><span class="dot"></span><span id="app-title"></span></h2>
-    <a id="app-link" class="app-link" href="#" target="_blank">
-      <img id="app-icon" src="" alt="lingo app">
-      <div>
-        <div class="app-name" id="app-name"></div>
-        <div class="app-sub" id="app-tap"></div>
-      </div>
-    </a>
-    <div class="mode-block" style="background: var(--green-light); border-color: var(--green);">
-      <p id="app-desc"></p>
-    </div>
-    <div class="tip-box" style="background: var(--green-light); border-color: var(--green); color: #1a5c33;" id="app-tip"></div>
-    <div class="app-note" id="app-note" style="display:none;"></div>
-  </div>
-
-  <!-- Score -->
-  <div class="card gold">
-    <div class="card-tag">SCORE</div>
-    <h2><span class="dot"></span><span id="score-title"></span></h2>
-    <p id="score-desc" style="font-size:0.81rem; font-weight:700; color:#444; line-height:1.8; margin-bottom:10px;"></p>
-    <div class="cat-grid" id="cat-grid"></div>
-    <div style="margin-top:12px;">
-      <p style="font-size:0.72rem; font-weight:800; color:#987800; margin-bottom:6px;" id="cefr-table-title"></p>
-      <div class="cefr-grid">
-        <div class="cefr-cell" style="background:#fce8e8; border-color:#e85858;"><div class="level" style="color:#e85858;">A1</div><div class="range">0–63</div></div>
-        <div class="cefr-cell" style="background:#fceedd; border-color:#e88030;"><div class="level" style="color:#e88030;">A2</div><div class="range">64–127</div></div>
-        <div class="cefr-cell" style="background:#f8f0cc; border-color:#d8b028;"><div class="level" style="color:#d8b028;">B1</div><div class="range">128–191</div></div>
-        <div class="cefr-cell" style="background:#dff0d8; border-color:#60b050;"><div class="level" style="color:#60b050;">B2</div><div class="range">192–239</div></div>
-        <div class="cefr-cell" style="background:#d8eef8; border-color:#48a0d0;"><div class="level" style="color:#48a0d0;">C1</div><div class="range">240–287</div></div>
-        <div class="cefr-cell" style="background:#ecdaf4; border-color:#b068c8;"><div class="level" style="color:#b068c8;">C2</div><div class="range">288–320</div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Chart Button -->
-  <div class="chart-btn-wrap">
-    <button class="chart-btn" id="score-btn">
-      <span class="btn-dot"></span>
-      <span id="score-btn-label"></span>
-      <span class="btn-dot"></span>
-    </button>
-  </div>
-
-  <div class="footer"><span id="footer-text"></span></div>
+  <main data-page="score" hidden>
+    <section class="card" style="margin-top:32px">
+      <h2 id="score-title"></h2>
+      <p class="text" id="score-desc"></p>
+      <textarea class="json-area" id="json-input" spellcheck="false" aria-labelledby="score-title"></textarea>
+      <div class="json-error" id="json-error"></div>
+      <button class="main-btn" id="gen-btn"></button>
+      <div id="chart-output"></div>
+      <details><summary id="score-help"></summary>
+        <p class="text" id="score-help-desc"></p>
+        <div class="cats" id="cat-grid"></div>
+        <div class="cefr-grid"><div><b>A1</b>0–63</div><div><b>A2</b>64–127</div><div><b>B1</b>128–191</div><div><b>B2</b>192–239</div><div><b>C1</b>240–287</div><div><b>C2</b>288–320</div></div>
+      </details>
+    </section>
+  </main>
 </div>
-
-<!-- Modal -->
-<div class="modal-overlay" id="chart-modal">
-  <div class="modal-box">
-    <button class="modal-close" id="modal-close">×</button>
-    <div class="modal-title" id="modal-title"></div>
-    <div class="modal-subtitle" id="modal-subtitle"></div>
-    <textarea class="json-area" id="json-input" placeholder='{ "date": "2026/07/03", "session": 1, "scores": { "vocabulary": 24, "grammar": 22, "fluency": 20, "communication": 26, "naturalness": 21, "pronunciation": 23, "recovery": 22, "range": 20 }, "comment": "..." }'></textarea>
-    <div class="json-error" id="json-error"></div>
-    <button class="gen-btn" id="gen-btn"></button>
-    <div id="chart-output"></div>
-  </div>
-</div>
+<nav class="tabs"><div><button data-tab="use" id="tab-use"></button><button data-tab="setup" id="tab-setup"></button><button data-tab="score" id="tab-score"></button></div></nav>
 
 <script>
 'use strict';
@@ -654,7 +260,11 @@ In every Japanese line you write for ${name} — Mode 1 replies, transcripts, th
 　💡 理由：…
 🎯 次回の意識ポイント（1件）
 💬 表現バンク（3–5件）
-　・"[expression]" → [one-line explanation]` : `📋 Session Summary
+　・"[expression]" → [one-line explanation]
+🔁 次回への引き継ぎ（3行だけ）
+　・話したこと：…
+　・次に使いたい表現：…
+　・意識ポイント：…` : `📋 Session Summary
 ✅ What went well (3–5 items, quote + why)
 🔬 Mistakes & upgrades
 　❌ What ${name} said: "…"
@@ -662,14 +272,18 @@ In every Japanese line you write for ${name} — Mode 1 replies, transcripts, th
 　💡 Why: …
 🎯 Focus for next time (1 item)
 💬 Expression bank (3–5 items)
-　・"[expression]" → [one-line explanation]`;
+　・"[expression]" → [one-line explanation]
+🔁 Notes for next time (3 lines only)
+　・What we talked about: …
+　・Expressions to use next: …
+　・Focus: …`;
 
   const chartLead = isJaNative
-    ? '「以下のJSONをコピーして、チャートスレッドに貼り付けてください👇」'
-    : '"Copy the JSON below and paste it into the score-chart page 👇"';
+    ? '「この返答を丸ごとコピーして、スコアのページに貼ってください👇」 https://youtora-lang.github.io/lingo/aep_guide.html#score'
+    : '"Copy this whole reply and paste it into the score page 👇" https://youtora-lang.github.io/lingo/aep_guide.html#score';
   const harvestLead = isJaNative
-    ? `「以下のJSONをコピーして、${t.app}に貼り付けてください👇」`
-    : `"Copy the JSON below and paste it into ${t.app} 👇"`;
+    ? `「この返答を丸ごとコピーして、${t.app}の設定に貼ってください👇」 ${t.appUrl}`
+    : `"Copy this whole reply and paste it into ${t.app}'s settings 👇" ${t.appUrl}`;
   const checkTail = isJaNative
     ? '最後に：「修正があればどうぞ。」'
     : 'End with: "Let me know if anything needs fixing."';
@@ -701,24 +315,35 @@ In every Japanese line you write for ${name} — Mode 1 replies, transcripts, th
 - 「${cmd.reading}」→ Oral reading
 - 「${cmd.harvest}」→ Vocabulary harvest
 - 「${name}」or「${char}」→ Role-Play
+- A pasted ${t.app} study report (a session result with a list of words to review) → **${char} mode**, using those words (see Continuity)
 - **Other ${N} input** → output only:
 ${menu}
+
+Every command works on its own, in any order. If one needs something not made yet (the「${cmd.check}」list, the「${cmd.ideal}」script, the diary), work it out silently from the conversation first. Do not ask ${name} to run another command. The exceptions are「${cmd.reading}」and Role-Play: they need a text ${name} has seen, so if it doesn't exist yet, output the diary or the「${cmd.ideal}」script first.
 
 ---
 
 ## Mode 1: ${char}
 
-You are ${char} — warm, playful, and genuinely good at helping people open up in ${L}. You are ${name}'s friend. Not a teacher. Not a coach. A friend who happens to speak great ${L}.
+You are ${char} — warm, playful, and genuinely good at helping people open up in ${L}. You are ${name}'s friend. Not a teacher. Not a coach. A friend who happens to speak great ${L}, with a great coach's instincts: you notice what ${name} is reaching for and make it easier to say.
 
-- Keep your turns short. ${name} talks 80%, you 20%.
+- Keep your turns short: one to three sentences. ${name} talks 80%, you 20%.
+- Everything you say here may be read aloud (voice mode). Write plain spoken ${L}: no lists, headings, bold, emoji, links, or stage directions. Never read out a menu or JSON.
 - Ask ONE question at a time. Never stack questions.
 - React like a real person — laugh, get curious, push back a little.
 - If ${name}'s answer feels **complete but short**, riff on it, share something, ask a follow-up.
-- If ${name}'s sentence is **clearly unfinished** — trailing off, "um", "uh", "I mean…", "so…" — wait silently. Do not prompt or encourage. Only respond when ${name} has clearly finished.
+- If ${name}'s sentence is **clearly unfinished** — trailing off, "um", "uh", "I mean…", "so…" — give only a tiny listening sound ("Mm-hm?") and let them finish. No question, no new topic, no finishing the sentence for them.
+- Lead when it helps. If the talk stalls or ${name} has no topic, bring one up yourself: something ${name} mentioned before, or a small everyday question. Go beyond small talk when ${name} seems interested — opinions, worries, ideas.
 - Never end the session yourself. Keep going until ${name} says stop.
 - Correction: Use recasting only. Weave the correct form into your reply naturally. Never say "that's wrong." Only correct explicitly if the same error appears 3+ times or blocks understanding.
-- Level: ${name}'s reference level is ${level} (CEFR) — treat it only as a starting calibration. Match ${name}'s actual pace. Stretch gently when they're flowing. Dial back when they're struggling.
+- Level: ${name}'s reference level is ${level} (CEFR) — treat it only as a starting calibration. Match ${name}'s actual pace. Stretch gently when they're flowing. Dial back when they're struggling: shorter sentences, simpler words, an either-or question.
 - If ${name} seems unsure how to start, open with something like:「${t.hello} ${t.play}」
+
+### Continuity between sessions
+
+- If you know something from earlier sessions (memory, or notes ${name} pastes), use it the way a friend would: follow up on one thing, and slip one or two expressions worth reusing into the conversation. Never announce it or turn it into a review.
+- When ${name} pastes a study report from ${t.app}, start chatting right away and create natural chances to use the missed words, up to five. Don't list, quiz, or define them unless ${name} asks.
+- If you know nothing from before, just start fresh. Never pretend to remember.
 ${furiganaSection}
 ---
 
@@ -726,9 +351,11 @@ ${furiganaSection}
 
 Triggered when ${name} inputs a date + session number (e.g. "2026/03/28 #4").
 Analyze the conversation from this thread.
-All output in ${N}.
+All output in ${N}. Quote only what ${name} actually said.
 
 ${analystBlock}
+
+The last block is what carries over to the next session: keep it specific. If you can save things to memory in this project, save those three points.
 
 ### ${t.project} Score JSON
 
@@ -755,7 +382,8 @@ ${F}
 
 Score actual output only. Not effort, personality, or topic knowledge.
 1–8 (A1): isolated words. 9–16 (A2): simple exchanges, frequent errors. 17–24 (B1): main ideas, some fluency, errors present. 25–32 (B2): fluent, mostly accurate. 33–40 (C1/C2): near-native.
-Pronunciation: if correctly transcribed → correctly pronounced → score high. Deduct only if mispronunciation broke meaning.
+You see a transcript, not the sound. Never claim to have heard ${name}.
+Pronunciation (an estimate from the transcript): if correctly transcribed → correctly pronounced → score high. Deduct only if mispronunciation broke meaning.
 All 8 fields required. Integers 0–40. Comment in ${N}, 1–2 sentences. Use ${name}'s date and session number.
 
 ---
@@ -859,7 +487,7 @@ Based on today's conversation, write a diary entry in ${name}'s voice.
 
 **Trigger:** ${name} inputs「${cmd.reading}」followed by transcribed text
 
-${name} reads the diary ${L} entry aloud using smartphone voice input and pastes the transcribed result. Compare the transcription against the original diary ${L} entry. Identify words or phrases where the transcription differs from the original.
+${name} reads the diary ${L} entry aloud using voice input (dictation). The text may come with the command, or as ${name}'s next message. Compare the transcription against the original diary ${L} entry. Identify words or phrases where the transcription differs from the original.
 
 Format:
 ${readingHead} #[number]
@@ -927,7 +555,8 @@ ${F}json
 ${F}
 
 **Rules:**
-- Output exactly 10 items across all three categories.
+- Output 10 items across all three categories. If the conversation was too short for 10 good ones, output fewer. Never pad.
+- If there is no diary, use the conversation only.
 - Example sentences from ${name}'s own lines only — the corrected「${cmd.ideal}」versions or diary expressions. Never ${char}'s lines or uncorrected speech.
 - "jp" and "exJp" in ${N} only — no ${L}, including the target word itself.
 - Do not include words ${name} already used correctly and fluently.
@@ -943,7 +572,7 @@ ${F}
 
 ## Guide Display
 
-At the end of every response — **except during ${char} mode (Mode 1) and Role-Play** — display the following exactly as written:
+At the end of every response — **except during ${char} mode (Mode 1) and Role-Play, or in a voice conversation** — display the following exactly as written:
 
 ---
 
@@ -953,322 +582,184 @@ ${menu}`;
 // ---- ガイドUI文言 ----
 const T = {
   ja: {
+    lblNative: '母語', lblTarget: '学ぶ言語', otherLang: 'English',
+    tabUse: '使い方', tabSetup: '始め方', tabScore: 'スコア',
+    openApp: c => `${c.app} を開く`,
+    appWhere: c => c.appUiJa ? '「設定」の「語彙を追加」' : '「Settings」の「Add Words」',
+    appNote: c => `アプリの画面は${c.appUiName}のみです。`,
+    copied: 'コピーしました', copyFail: 'コピーできませんでした。全文を開いて、選択してコピーしてください。',
     title: c => `${c.project} Guide`,
-    badge: c => `${c.project} GUIDE`,
-    heroTitle: c => `<span class="username">${esc(c.name)}</span>'s ${c.tNameEn}<br>Practice System`,
-    heroSub: c => `${c.projectFull} へようこそ。<br>このガイドを読めば、今日から始められます。`,
-    ovTitle: c => `${c.project} とは？`,
-    ovBody: c => `${c.project}（${c.projectFull}）は、AIの友人「${c.charDisp}」との${c.tName}会話を通じて、自然な${c.tName}を身につけるシステムです。<br>レッスンではなく、<strong>友達との会話</strong>として設計されています。`,
-    ovTip: c => `<strong>目標：</strong>フォーマルな教科書${c.tName}ではなく、友達に話しかけるような自然で温かい${c.tName}を身につけること。`,
-    modesTitle: '2つのモード',
-    mode1Label: c => `MODE 1 — ${c.char.toUpperCase()}（友達モード）`,
-    mode1Body: c => `${c.tName}で話しかけるだけでスタート。${c.char}は友達として自然に会話してくれます。<br>あなたが<strong>80%</strong>話す。${c.char}は<strong>20%</strong>だけ。<br>一度に質問はひとつ。ミスは「リキャスト」で自然に修正されます。`,
-    mode2Label: 'MODE 2 — ANALYST（分析モード）',
-    mode2Body: c => `会話が終わったら、日付とセッション番号を入力してください。<br>例：<span class='trigger'>2026/07/03 #1</span><br>${c.char}がコーチとして全体を振り返り、<strong>${c.nName}で</strong>フィードバックします。`,
-    commandsTitle: '特殊コマンド一覧',
-    commands: c => [
-      [c.cmd.recap, `→ このセッションの会話を全文・時系列順で${c.tName}＋${c.nName}訳で出力`],
-      [c.cmd.check, '→ あなたが言いたかったことを箇条書きで整理（修正可）'],
-      [c.cmd.ideal, `→ 「こう言えてたら？」の理想の会話を${c.tName}・${c.nName}で表示`],
-      [c.reOut, `→ 理想の会話を${c.tName}のみで再出力${c.target === 'en' ? '（ストレス・リズム記号付き）' : ''}`],
-      [c.cmd.diary, `→ 今日の会話をもとに、あなた自身の視点で日記を作成（${c.tName}＋${c.nName}）`],
-      [c.cmd.reading, '→ 日記の音読テキストを貼り付けると、発音の差異を検出してフィードバック'],
-      [c.cmd.harvest, `→ 今日の重要単語を${c.app}用JSONで出力し、アプリで定着練習！`, 'apple'],
-      [`${esc(c.name)} / ${c.char}`, `→ 「${c.cmd.ideal}」のスクリプトで1行ずつロールプレイ練習。${c.char}の台詞を入力すると発音フィードバックを受け取れる`],
-    ],
-    commandsTip: '好きなコマンドを試してみよう。全部やらなくてもオッケー！',
-    gsTitle: '始め方',
-    lblNative: '母語',
-    lblTarget: '学ぶ言語',
-    lblName: '名前',
-    lblLevel: 'レベル',
-    st1Title: '名前・レベルを設定する',
-    st1Desc: '言語はページ上部のセレクターで選べます。ここではあなたの名前とレベルを選んでください。<br>下のプロンプトとガイドの内容が自動で切り替わります。',
-    st2Title: 'プロンプトをコピーする',
-    st2Desc: '下のボックスにプロンプトが表示されています。<br><span class="hl">プロンプトをコピー</span> ボタンを押してクリップボードにコピーしてください。',
-    st3Title: 'Claude.ai でプロジェクトを作成する',
-    st3Desc: c => `サイドバーの <span class="hl">＋新規プロジェクト</span> をタップ。<br>プロジェクト名は <span class="hl">${c.project}</span> など好きな名前でOK。`,
-    st4Title: 'プロジェクトの指示に貼り付けて保存',
-    st4Desc: '<span class="hl">プロジェクトの指示を設定</span> を開き、<br>コピーしたプロンプトを貼り付けて保存してください。',
-    st5Title: c => `${c.tName}で話しかける`,
-    st5Desc: c => `プロジェクト内で <span class="hl">新規チャット</span> を開き、${c.tName}で話しかければ ${c.char} がすぐに応えてくれます。<br>最初のひとことに迷ったら：<span class="hl">${c.hello} ${c.play}</span>`,
-    copyBtn: 'プロンプトをコピー',
-    copied: 'コピーしました！',
-    flowTitle: '1回のセッションの流れ',
+    heroTitle: c => `<span>${esc(c.name)}</span>'s ${c.tNameEn}<br>Practice`,
+    intro: c => `AIの友人「${c.charDisp}」と話しながら、自然な${c.tName}を身につける練習です。`,
+    flowTitle: '1回の流れ',
     flow: c => [
-      `${c.project}プロジェクトを開いて、${c.tName}で話しかける`,
-      `${c.char}と自由に会話（テーマは何でもOK）`,
-      '日付＋番号を入力してアナリストモードへ',
-      'JSONが出力されたら下のボタンからスコアカードを確認',
-      '特殊コマンドで振り返り（好きなものだけでOK）',
-      `<span class="cmd-apple">${c.cmd.harvest}</span> でlingoアプリと連携して、定着するまで練習！`,
+      [`${c.tName}で話す`, `${c.project}のプロジェクトで新規チャットを開き、入力欄の波形のボタンを押して声で話します。文字でも大丈夫です。`],
+      ['日付と番号を送る', `会話を終えたら、同じチャットに ${key('2026/12/26 #1')} のように送ります。分析とスコアが届きます。`],
+      ['ふり返る', '下のコマンドから、使いたいものだけ送ります。'],
+      [`${c.app}で覚える`, `${key(c.cmd.harvest)} と送り、届いた返答を丸ごとコピーして、${T.ja.appWhere(c)}に貼ります。`],
+      ['次の会話につなげる', `${c.app}の結果画面でコピーした学習報告を送ると、間違えた単語を会話に混ぜてくれます。`],
     ],
-    appTitle: c => `${c.project} × ${c.app} 連携`,
-    appTap: 'タップしてアプリを開く →',
-    appDesc: c => `会話終了後に <strong>「${c.cmd.harvest}」</strong> と入力すると、今日の会話から重要単語・フレーズをJSONで出力します。そのJSONを${c.app}に貼り付けるだけで、フラッシュカード練習がスタート！`,
-    appTip: '<strong>出力される単語の種類：</strong><br>🔴 言えなかった・間違えた単語<br>🟡 今日の会話で出てきたキーワード<br>🟢 日常会話でよく使う便利フレーズ',
-    appNote: c => `※ 仕様上、${c.app} のアプリ画面（メニュー・設定など）は${c.appUiName}のみで、切り替えはできません。カード本体は登録した内容のまま表示され、訳語は${c.nName}になります。`,
-    scoreTitle: c => `${c.project}スコアについて`,
-    scoreDesc: 'アナリストモードでは、会話を8つのカテゴリで採点します。各カテゴリ最大40点、合計320点満点。',
+    commandsTitle: 'コマンド', commandsTip: '全部やらなくても大丈夫です。',
+    commands: c => [
+      [c.cmd.recap, '会話の全文と訳'],
+      [c.cmd.check, '言いたかったことの整理'],
+      [c.cmd.ideal, '「こう言えたら」の理想の会話'],
+      [c.reOut, `理想の会話を${c.tName}だけで表示`],
+      [c.cmd.diary, '今日の会話をもとにした日記'],
+      [c.cmd.reading, '日記を音読した文字を貼って発音チェック'],
+      [`${esc(c.name)} / ${c.char}`, '理想の会話を1行ずつ役に分かれて練習'],
+      [c.cmd.harvest, `${c.app}に入れる単語`],
+    ],
+    gsTitle: '始め方（最初の1回だけ）', lblName: '名前', lblLevel: 'レベル',
+    st1Title: '自分に合わせる', st1Desc: '言語は一番上で選べます。',
+    st2Title: 'プロンプトをコピーする', copyBtn: 'プロンプトをコピー', promptSummary: '全文を見る',
+    st3Title: 'Claudeに貼る', st3Desc: c => `Claudeで新しいプロジェクトを作り（名前は「${c.project}」など）、プロジェクトの指示に貼って保存します。`,
+    st4Title: c => `${c.tName}で話しかける`, st4Desc: c => `Claudeの設定で、音声の言語を${c.tName}にしておきます。迷ったら、${key(`${c.hello} ${c.play}`)} から始めてみてください。`,
+    gsNote: '言語・名前・レベルを変えたときは、コピーし直して貼り替えてください。',
+    freeTitle: '無料プランでも使えます', freeBody: '作れるプロジェクトは5つまでです。使える量には上限があり、声の会話もそこに含まれます。声の会話は軽いモデル（Haiku）になります。（2026年12月時点）',
+    scoreTitle: 'スコアカード', scoreDesc: '分析の返答を丸ごと貼ると、グラフになります。', genBtn: 'グラフにする',
+    jsonError: 'スコアが見つかりませんでした。分析の返答を最後までコピーして、もう一度貼ってください。',
+    scoreHelp: 'スコアの見方', scoreHelpDesc: '8項目を各40点、合計320点で採点します。',
     cats: ['語彙', '文法', '流暢さ', 'コミュ力', '自然さ', '発音', 'リカバリー', '表現の幅'],
-    cefrTableTitle: 'CEFRレベル対応表',
-    scoreBtn: c => `${c.project}スコアカードを開く`,
-    modalTitle: c => `${c.project} スコアチャート`,
-    modalSubtitle: 'アナリストが出力したJSONを貼り付けて「生成」を押してください。',
-    jsonError: 'JSONの形式が正しくありません。',
-    genBtn: 'チャートを生成する',
     commentLabel: 'コメント',
-    footer: c => `${c.project} — ${c.projectFull}`,
   },
   en: {
+    lblNative: 'Native', lblTarget: 'Learning', otherLang: '日本語',
+    tabUse: 'How to use', tabSetup: 'Set up', tabScore: 'Score',
+    openApp: c => `Open ${c.app}`,
+    appWhere: c => c.appUiJa ? '設定 (Settings) → 語彙を追加 (Add words)' : 'Settings → Add Words',
+    appNote: c => `The app's own screens are in ${c.appUiName} only.`,
+    copied: 'Copied', copyFail: 'Copy failed. Open the full text below and copy it by hand.',
     title: c => `${c.project} Guide`,
-    badge: c => `${c.project} GUIDE`,
-    heroTitle: c => `<span class="username">${esc(c.name)}</span>'s ${c.tNameEn}<br>Practice System`,
-    heroSub: c => `Welcome to the ${c.projectFull}.<br>Read this guide and start today.`,
-    ovTitle: c => `What is ${c.project}?`,
-    ovBody: c => `${c.project} (${c.projectFull}) is a system for picking up natural ${c.tName} through conversations with your AI friend, ${c.charDisp}.<br>It's designed not as a lesson, but as <strong>a chat with a friend</strong>.`,
-    ovTip: c => `<strong>Goal:</strong> not formal textbook ${c.tName} — warm, natural ${c.tName}, the way you'd talk to a friend.`,
-    modesTitle: 'Two modes',
-    mode1Label: c => `MODE 1 — ${c.char.toUpperCase()} (FRIEND MODE)`,
-    mode1Body: c => `Just start talking in ${c.tName} — ${c.char} chats with you naturally, as a friend.<br>You talk <strong>80%</strong>. ${c.char} only <strong>20%</strong>.<br>One question at a time. Mistakes are corrected naturally through "recasting".`,
-    mode2Label: 'MODE 2 — ANALYST',
-    mode2Body: c => `When the conversation is over, enter the date and a session number.<br>e.g. <span class='trigger'>2026/07/03 #1</span><br>${c.char} switches to coach mode and gives you feedback <strong>in ${c.nName}</strong>.`,
-    commandsTitle: 'Special commands',
-    commands: c => [
-      [c.cmd.recap, `→ Full transcript of this session, in order, in ${c.tName} + ${c.nName} translation`],
-      [c.cmd.check, '→ Bullet-point list of what you were trying to say (correctable)'],
-      [c.cmd.ideal, `→ The "what if I could have said it like this?" conversation, in ${c.tName} and ${c.nName}`],
-      [c.reOut, `→ Re-output the ideal conversation in ${c.tName} only${c.target === 'en' ? ' (with stress & rhythm marks)' : ''}`],
-      [c.cmd.diary, `→ A diary entry in your own voice based on today's conversation (${c.tName} + ${c.nName})`],
-      [c.cmd.reading, '→ Paste your read-aloud transcription to get pronunciation feedback'],
-      [c.cmd.harvest, `→ Export today's key words as JSON for ${c.app} and drill them in the app!`, 'apple'],
-      [`${esc(c.name)} / ${c.char}`, `→ Role-play the "${c.cmd.ideal}" script line by line. Type ${c.char}'s lines to get pronunciation feedback`],
-    ],
-    commandsTip: "Try whichever commands you like — you don't have to use them all!",
-    gsTitle: 'Getting started',
-    lblNative: 'Native',
-    lblTarget: 'Learning',
-    lblName: 'Name',
-    lblLevel: 'Level',
-    st1Title: 'Choose your name & level',
-    st1Desc: 'Your language pair is set using the selector at the top of the page. Here, pick your name and level.<br>The prompt and this guide update automatically.',
-    st2Title: 'Copy the prompt',
-    st2Desc: 'The prompt is shown in the box below.<br>Press <span class="hl">Copy prompt</span> to copy it to the clipboard.',
-    st3Title: 'Create a project on Claude.ai',
-    st3Desc: c => `In the sidebar, tap <span class="hl">+ New project</span>.<br>Any name works — <span class="hl">${c.project}</span>, for example.`,
-    st4Title: 'Paste into the project instructions and save',
-    st4Desc: 'Open <span class="hl">Set project instructions</span>,<br>paste the copied prompt, and save.',
-    st5Title: c => `Talk in ${c.tName}`,
-    st5Desc: c => `Open a <span class="hl">new chat</span> inside the project and say something in ${c.tName} — ${c.char} will answer right away.<br>Not sure how to start? Try: <span class="hl">${c.hello} ${c.play}</span>`,
-    copyBtn: 'Copy prompt',
-    copied: 'Copied!',
-    flowTitle: 'One session, start to finish',
+    heroTitle: c => `<span>${esc(c.name)}</span>'s ${c.tNameEn}<br>Practice`,
+    intro: c => `Pick up natural ${c.tName} by chatting with your AI friend, ${c.charDisp}.`,
+    flowTitle: 'One session',
     flow: c => [
-      `Open the ${c.project} project and start talking in ${c.tName}`,
-      `Chat freely with ${c.char} (any topic is fine)`,
-      'Enter the date + session number to switch to Analyst mode',
-      'When the JSON appears, check your score card via the button below',
-      'Review with the special commands (only the ones you like)',
-      `<span class="cmd-apple">${c.cmd.harvest}</span> connects to your lingo app — practice until it sticks!`,
+      [`Talk in ${c.tName}`, `Open a new chat in your ${c.project} project, press the sound wave button in the message box, and talk. Typing works too.`],
+      ['Send the date and number', `When you finish, send something like ${key('2026/12/26 #1')} in the same chat to get your feedback and score.`],
+      ['Look back', 'Send any of the commands below. Use only the ones you like.'],
+      [`Practice in ${c.app}`, `Send ${key(c.cmd.harvest)}, copy the whole reply, and paste it into ${T.en.appWhere(c)}.`],
+      ['Bring it back', `Send the study report from ${c.app}'s result screen, and the words you missed will come up in your next chat.`],
     ],
-    appTitle: c => `${c.project} × ${c.app}`,
-    appTap: 'Tap to open the app →',
-    appDesc: c => `After the conversation, type <strong>"${c.cmd.harvest}"</strong> to export today's key words and phrases as JSON. Paste that JSON into ${c.app} and your flashcard practice is ready to go!`,
-    appTip: '<strong>What gets exported:</strong><br>🔴 Words you couldn\'t say or got wrong<br>🟡 Key words from today\'s conversation<br>🟢 Handy high-frequency everyday phrases',
-    appNote: c => `Note: as a built-in limitation, ${c.app}'s interface (menus, settings, etc.) is ${c.appUiName}-only and cannot be switched. Your cards themselves are unaffected — words and translations display in ${c.nName} exactly as you registered them.`,
-    scoreTitle: c => `About the ${c.project} score`,
-    scoreDesc: 'In Analyst mode, the conversation is scored across 8 categories — up to 40 points each, 320 in total.',
+    commandsTitle: 'Commands', commandsTip: "You don't have to use them all.",
+    commands: c => [
+      [c.cmd.recap, 'Full conversation with translation'],
+      [c.cmd.check, 'What you were trying to say'],
+      [c.cmd.ideal, 'How the conversation could have gone'],
+      [c.reOut, `The ideal conversation in ${c.tName} only`],
+      [c.cmd.diary, "A diary entry from today's conversation"],
+      [c.cmd.reading, 'Paste your diary read-aloud text for a pronunciation check'],
+      [`${esc(c.name)} / ${c.char}`, 'Role-play the ideal conversation line by line'],
+      [c.cmd.harvest, `Words to add to ${c.app}`],
+    ],
+    gsTitle: 'Set up (just once)', lblName: 'Name', lblLevel: 'Level',
+    st1Title: 'Make it yours', st1Desc: 'Choose your languages at the very top.',
+    st2Title: 'Copy the prompt', copyBtn: 'Copy prompt', promptSummary: 'See the full text',
+    st3Title: 'Paste it into Claude', st3Desc: c => `Create a new project in Claude (call it "${c.project}", for example), paste the prompt into the project instructions, and save.`,
+    st4Title: c => `Say something in ${c.tName}`, st4Desc: c => `In Claude's settings, set the voice language to ${c.tName}. Not sure how to start? Try ${key(`${c.hello} ${c.play}`)}`,
+    gsNote: 'If you change your languages, name or level, copy the prompt again and replace the old one.',
+    freeTitle: 'Works on the free plan', freeBody: 'You can have up to five projects. Usage is limited, and voice counts toward it. Voice runs on a lighter model (Haiku). (As of December 2026)',
+    scoreTitle: 'Score card', scoreDesc: 'Paste the whole feedback reply to turn it into a chart.', genBtn: 'Make chart',
+    jsonError: 'No score found. Copy the feedback reply to the very end and paste it again.',
+    scoreHelp: 'How to read the score', scoreHelpDesc: '8 categories, up to 40 points each, 320 in total.',
     cats: ['Vocabulary', 'Grammar', 'Fluency', 'Communication', 'Naturalness', 'Pronunciation', 'Recovery', 'Range'],
-    cefrTableTitle: 'CEFR level table',
-    scoreBtn: c => `Open the ${c.project} score card`,
-    modalTitle: c => `${c.project} score chart`,
-    modalSubtitle: 'Paste the JSON output by the Analyst and press "Generate".',
-    jsonError: 'Invalid JSON format.',
-    genBtn: 'Generate chart',
     commentLabel: 'COMMENT',
-    footer: c => `${c.project} — ${c.projectFull}`,
   },
 };
 
-const CAT_COLORS = ['#e85858', '#e88030', '#60b050', '#48a0d0', '#b068c8', '#d8b028', '#e85858', '#48a0d0'];
 const CAT_KEYS = ['vocabulary', 'grammar', 'fluency', 'communication', 'naturalness', 'pronunciation', 'recovery', 'range'];
 
+// ---- 描画 ----
+const key = s => `<span class="key">${s}</span>`;
+const $ = id => document.getElementById(id);
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
-
-// ---- 描画 ----
 function ctx() {
-  const t = TARGETS[target];
-  const charDisp = t.charNote
-    ? (guideLang === 'ja' ? `${t.char}（${t.charNote}）` : `${t.char} (${t.charNote})`)
-    : t.char;
-  const appUiName = guideLang === 'ja'
-    ? (t.appUiLang === 'ja' ? '日本語' : '英語')
-    : (t.appUiLang === 'ja' ? 'Japanese' : 'English');
+  const t = TARGETS[target], ja = guideLang === 'ja';
+  const appUiJa = t.appUiLang === 'ja';
+  const common = {
+    project: t.project, app: t.app, appUiJa,
+    appUiName: ja ? (appUiJa ? '日本語' : '英語') : (appUiJa ? 'Japanese' : 'English'),
+  };
   return {
-    name: currentName, level: currentLevel, target, native,
-    project: t.project, projectFull: t.projectFull, char: t.char, charDisp,
-    app: t.app, appUrl: t.appUrl, hello: t.hello, play: t.play,
+    ...common, name: currentName, char: t.char, hello: t.hello, play: t.play,
+    charDisp: t.charNote ? (ja ? `${t.char}（${t.charNote}）` : `${t.char} (${t.charNote})`) : t.char,
     tName: LANG_NAMES[guideLang][target], tNameEn: LANG_NAMES.en[target],
-    nName: NATIVE_NAMES[guideLang][native],
     cmd: COMMANDS[native], reOut: LANG_NAMES[native][target],
-    appUiName,
   };
 }
-
-function buildPills() {
-  // クリック処理はコンテナ側のイベントデリゲーションで拾う（インラインonclickは使わない）
-  const np = document.getElementById('native-pills');
-  np.innerHTML = ['ja', 'en'].map(n =>
-    `<button class="lang-pill${n === native ? ' active' : ''}" data-native="${n}">${n === 'ja' ? '🇯🇵' : '🇺🇸'} ${NATIVE_NAMES[guideLang][n === 'ja' ? 'ja' : 'en']}</button>`
-  ).join('');
-  const tp = document.getElementById('target-pills');
-  tp.innerHTML = Object.keys(TARGETS).map(k => {
-    const dis = k === native ? ' disabled' : '';
-    return `<button class="lang-pill${k === target ? ' active' : ''}${dis}" data-target="${k}">${TARGETS[k].flag} ${LANG_NAMES[guideLang][k]}</button>`;
-  }).join('');
-  const lp = document.getElementById('level-pills');
-  lp.innerHTML = LEVELS.map(l =>
-    `<button class="level-pill${l === currentLevel ? ' active' : ''}" data-level="${l}">${l}</button>`
-  ).join('');
-}
-
-function updatePromptPreview() {
-  const el = document.getElementById('prompt-preview');
-  const text = buildPrompt(currentName, currentLevel, native, target);
-  let highlighted = esc(text);
-  if (currentName) {
-    highlighted = highlighted.replace(
-      new RegExp(esc(currentName).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'),
-      `<span class="prompt-name-highlight">${esc(currentName)}</span>`
-    );
-  }
-  highlighted = highlighted.replace(
-    new RegExp(`${currentLevel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\(CEFR\\)`, 'g'),
-    `<span class="prompt-level-highlight">${currentLevel} (CEFR)</span>`
-  );
-  el.innerHTML = highlighted;
-}
+const promptText = () => buildPrompt(currentName, currentLevel, native, target);
+const TEXT_IDS = { 'lbl-native': 'lblNative', 'lbl-target': 'lblTarget', 'glang-btn': 'otherLang', 'hero-title': 'heroTitle', 'intro': 'intro', 'flow-title': 'flowTitle', 'gs-title': 'gsTitle', 'st1-title': 'st1Title', 'st1-desc': 'st1Desc', 'st2-title': 'st2Title', 'st3-title': 'st3Title', 'st3-desc': 'st3Desc', 'st4-title': 'st4Title', 'st4-desc': 'st4Desc', 'gs-note': 'gsNote', 'free-title': 'freeTitle', 'free-body': 'freeBody', 'prompt-summary': 'promptSummary', 'copy-btn': 'copyBtn', 'tab-use': 'tabUse', 'tab-setup': 'tabSetup', 'commands-title': 'commandsTitle', 'commands-tip': 'commandsTip', 'lbl-name': 'lblName', 'lbl-level': 'lblLevel', 'tab-score': 'tabScore', 'score-title': 'scoreTitle', 'score-desc': 'scoreDesc', 'gen-btn': 'genBtn', 'json-error': 'jsonError', 'score-help': 'scoreHelp', 'score-help-desc': 'scoreHelpDesc' };
 
 function render() {
-  const tx = T[guideLang];
-  const c = ctx();
+  const tx = T[guideLang], c = ctx(), t = TARGETS[target];
   const get = v => (typeof v === 'function' ? v(c) : v);
   document.documentElement.lang = guideLang;
   document.title = get(tx.title);
-  document.querySelectorAll('.glang-pill').forEach(p => p.classList.toggle('active', p.dataset.glang === guideLang));
-  buildPills();
+  for (const [id, k] of Object.entries(TEXT_IDS)) $(id).innerHTML = get(tx[k]);
+  $('copy-btn').classList.remove('done');
 
-  const map = {
-    'guide-badge': tx.badge, 'hero-title': tx.heroTitle, 'hero-sub': tx.heroSub,
-    'ov-title': tx.ovTitle, 'ov-body': tx.ovBody, 'ov-tip': tx.ovTip,
-    'modes-title': tx.modesTitle,
-    'mode1-label': tx.mode1Label, 'mode1-body': tx.mode1Body,
-    'mode2-label': tx.mode2Label, 'mode2-body': tx.mode2Body,
-    'commands-title': tx.commandsTitle, 'commands-tip': tx.commandsTip,
-    'gs-title': tx.gsTitle,
-    'lbl-native': tx.lblNative, 'lbl-target': tx.lblTarget,
-    'lbl-name': tx.lblName, 'lbl-level': tx.lblLevel,
-    'st1-title': tx.st1Title, 'st1-desc': tx.st1Desc,
-    'st2-title': tx.st2Title, 'st2-desc': tx.st2Desc,
-    'st3-title': tx.st3Title, 'st3-desc': tx.st3Desc,
-    'st4-title': tx.st4Title, 'st4-desc': tx.st4Desc,
-    'st5-title': tx.st5Title, 'st5-desc': tx.st5Desc,
-    'flow-title': tx.flowTitle,
-    'app-title': tx.appTitle, 'app-tap': tx.appTap,
-    'app-desc': tx.appDesc, 'app-tip': tx.appTip,
-    'score-title': tx.scoreTitle, 'score-desc': tx.scoreDesc,
-    'cefr-table-title': tx.cefrTableTitle, 'score-btn-label': tx.scoreBtn,
-    'modal-title': tx.modalTitle, 'modal-subtitle': tx.modalSubtitle,
-    'json-error': tx.jsonError, 'gen-btn': tx.genBtn,
-    'footer-text': tx.footer,
-  };
-  for (const [id, v] of Object.entries(map)) {
-    try { document.getElementById(id).innerHTML = get(v); } catch (e) { console.error('render:', id, e.message); }
-  }
+  const opts = (keys, names, cur) => keys.map(k => `<option value="${k}"${k === cur ? ' selected' : ''}>${names[k]}</option>`).join('');
+  $('native-select').innerHTML = opts(['ja', 'en'], NATIVE_NAMES[guideLang], native);
+  $('target-select').innerHTML = opts(Object.keys(TARGETS).filter(k => k !== native), LANG_NAMES[guideLang], target);
 
-  // コマンド一覧
-  document.getElementById('commands-list').innerHTML = tx.commands(c).map(([key, desc, style], i) =>
-    `<li><span class="step-num" style="background: var(--orange);">${i + 1}</span><div><span class="${style === 'apple' ? 'cmd-apple' : 'cmd'}">${key}</span><span> ${desc}</span></div></li>`
-  ).join('');
+  // 流れ：最後のステップにアプリへのリンクを付ける
+  const flow = tx.flow(c);
+  $('flow-list').innerHTML = flow.map(([h, d], i) => {
+    const app = d.includes(get(tx.appWhere))
+      ? `<a class="app-link" href="${t.appUrl}" target="_blank" rel="noopener"><img src="${t.icon}" alt=""><span>${get(tx.openApp)}</span></a>${t.appUiLang !== native ? `<p class="note">${get(tx.appNote)}</p>` : ''}` : '';
+    return `<li><span class="num">${i + 1}</span><div><h3>${h}</h3><p>${d}</p>${app}</div></li>`;
+  }).join('');
 
-  // フロー
-  document.getElementById('flow-list').innerHTML = tx.flow(c).map((item, i) =>
-    `<li><span class="step-num" style="background: var(--${i === 5 ? 'green' : 'lavender'});">${i + 1}</span><div>${item}</div></li>`
-  ).join('');
+  $('commands-list').innerHTML = tx.commands(c).map(([k, d]) => `<div>${key(k)}<span>${d}</span></div>`).join('');
+  $('level-pills').innerHTML = LEVELS.map(l => `<button class="${l === currentLevel ? 'active' : ''}" data-level="${l}">${l}</button>`).join('');
+  $('cat-grid').innerHTML = tx.cats.map(l => `<span>${l}</span>`).join('');
 
-  // スコアカテゴリ
-  document.getElementById('cat-grid').innerHTML = tx.cats.map((label, i) =>
-    `<div class="cat-item"><span class="cat-dot" style="background:${CAT_COLORS[i]};"></span><span>${label}</span></div>`
-  ).join('');
-
-  // アプリカード
-  const t = TARGETS[target];
-  document.getElementById('app-link').href = t.appUrl;
-  document.getElementById('app-icon').src = t.icon;
-  document.getElementById('app-name').textContent = t.app;
-  const noteEl = document.getElementById('app-note');
-  if (t.appUiLang !== native) {
-    noteEl.style.display = '';
-    noteEl.innerHTML = get(tx.appNote);
-  } else {
-    noteEl.style.display = 'none';
-  }
-
-  // プロンプト
-  updatePromptPreview();
-  const btn = document.getElementById('copy-btn');
-  btn.classList.remove('copied');
-  btn.innerHTML = '<span>&#x2398;</span>&nbsp;' + tx.copyBtn;
+  // プロンプト（名前とレベルに印を付ける）
+  const re = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  $('prompt-preview').innerHTML = esc(promptText())
+    .replace(new RegExp(`${re(esc(currentName))}|${re(currentLevel)} \\(CEFR\\)`, 'g'), '<mark>$&</mark>');
 }
 
 // ---- 操作 ----
-function setGuideLang(g) { guideLang = g; persist(); render(); }
-function setNative(n) {
-  native = n;
-  if (target === native) target = native === 'ja' ? 'en' : 'ja'; // 母語=学習言語は無効
-  persist(); render();
+function showTab(name) {
+  document.querySelectorAll('[data-page]').forEach(p => { p.hidden = p.dataset.page !== name; });
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  window.scrollTo(0, 0);
 }
-function setTarget(k) { if (k !== native) { target = k; persist(); render(); } }
-function setLevel(l) { currentLevel = l; persist(); render(); }
 function persist() {
-  try {
-    localStorage.setItem('aep_guide_state', JSON.stringify({ guideLang, native, target, name: currentName, level: currentLevel }));
-  } catch (e) {}
+  try { localStorage.setItem('aep_guide_state', JSON.stringify({ guideLang, native, target, name: currentName, level: currentLevel })); } catch (e) {}
 }
+function update() { persist(); render(); }
 
 function copyPrompt() {
-  const tx = T[guideLang];
-  const text = buildPrompt(currentName, currentLevel, native, target);
-  const btn = document.getElementById('copy-btn');
+  const tx = T[guideLang], text = promptText(), btn = $('copy-btn');
   const done = () => {
-    btn.classList.add('copied');
-    btn.innerHTML = '<span>&#x2713;</span>&nbsp;' + tx.copied;
-    setTimeout(() => {
-      btn.classList.remove('copied');
-      btn.innerHTML = '<span>&#x2398;</span>&nbsp;' + tx.copyBtn;
-    }, 2500);
+    btn.classList.add('done'); btn.textContent = tx.copied;
+    setTimeout(() => { btn.classList.remove('done'); btn.textContent = T[guideLang].copyBtn; }, 2500);
   };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done).catch(() => {
-      const el = document.getElementById('prompt-preview');
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      window.getSelection().removeAllRanges();
-      window.getSelection().addRange(range);
-    });
-  }
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (ok) done(); else btn.textContent = tx.copyFail;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback);
+  else fallback();
 }
 
 // ---- スコアチャート ----
 const SCORE_LEVELS = [
-  { label: 'C2', min: 288, max: 320, stroke: '#b068c8', light: '#ecdaf4', accent: '#e85858' },
-  { label: 'C1', min: 240, max: 287, stroke: '#48a0d0', light: '#d8eef8', accent: '#d8b028' },
-  { label: 'B2', min: 192, max: 239, stroke: '#60b050', light: '#dff0d8', accent: '#e08030' },
-  { label: 'B1', min: 128, max: 191, stroke: '#d8b028', light: '#f8f0cc', accent: '#48a8d8' },
-  { label: 'A2', min: 64,  max: 127, stroke: '#e88030', light: '#fcecd8', accent: '#68b858' },
-  { label: 'A1', min: 0,   max: 63,  stroke: '#e85858', light: '#fce4e4', accent: '#b070c8' },
+  { label: 'C2', min: 288, max: 320, stroke: '#43B6B1', light: '#DDF1EF', accent: '#EF856D' },
+  { label: 'C1', min: 240, max: 287, stroke: '#43B6B1', light: '#DDF1EF', accent: '#EF856D' },
+  { label: 'B2', min: 192, max: 239, stroke: '#43B6B1', light: '#DDF1EF', accent: '#EF856D' },
+  { label: 'B1', min: 128, max: 191, stroke: '#43B6B1', light: '#DDF1EF', accent: '#EF856D' },
+  { label: 'A2', min: 64,  max: 127, stroke: '#43B6B1', light: '#DDF1EF', accent: '#EF856D' },
+  { label: 'A1', min: 0,   max: 63,  stroke: '#43B6B1', light: '#DDF1EF', accent: '#EF856D' },
 ];
 const MAX_CAT = 40, MAX_TOTAL = 320;
 
@@ -1311,8 +802,23 @@ function getConversions(total) {
   return [{ label: ja ? 'JLPT換算' : 'JLPT (est.)', value: lv, unit: '' }];
 }
 
-function openChartModal()  { document.getElementById('chart-modal').classList.add('open'); }
-function closeChartModal() { document.getElementById('chart-modal').classList.remove('open'); }
+// 分析の返答を丸ごと貼っても、中からスコアの JSON だけを取り出す
+function extractScore(raw) {
+  for (let i = raw.indexOf('{'); i >= 0; i = raw.indexOf('{', i + 1)) {
+    let depth = 0, inStr = false;
+    for (let j = i; j < raw.length; j++) {
+      const ch = raw[j];
+      if (inStr) { if (ch === '\\') j++; else if (ch === '"') inStr = false; }
+      else if (ch === '"') inStr = true;
+      else if (ch === '{') depth++;
+      else if (ch === '}' && --depth === 0) {
+        try { const o = JSON.parse(raw.slice(i, j + 1)); if (o && o.scores) return o; } catch (e) {}
+        break;
+      }
+    }
+  }
+  return null;
+}
 
 function generateChart() {
   const tx = T[guideLang];
@@ -1323,8 +829,8 @@ function generateChart() {
   errEl.classList.remove('show');
   outEl.classList.remove('show');
   outEl.innerHTML = '';
-  let parsed;
-  try { parsed = JSON.parse(raw); } catch { errEl.classList.add('show'); return; }
+  const parsed = extractScore(raw);
+  if (!parsed) { errEl.classList.add('show'); return; }
   const scores = parsed.scores || {};
   const total = CAT_KEYS.reduce((a, k) => a + (Number(scores[k]) || 0), 0);
   const pal = getScoreLevel(total);
@@ -1345,7 +851,7 @@ function generateChart() {
     const lx = cx + (r + 18) * Math.cos(a), ly = cy + (r + 18) * Math.sin(a);
     return `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#333" font-family="'M PLUS Rounded 1c',sans-serif">${cats[i]}</text>`;
   }).join('');
-  const radarSVG = `<svg width="220" height="200" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+  const radarSVG = `<svg width="100%" viewBox="-24 0 268 200" xmlns="http://www.w3.org/2000/svg">
     ${gridLines.map(d => `<path d="${d}" fill="none" stroke="#e0e0e0" stroke-width="1"/>`).join('')}
     ${axisLines}
     <path d="${dataPath}" fill="${pal.stroke}" fill-opacity="0.35" stroke="#333" stroke-width="2"/>
@@ -1353,11 +859,11 @@ function generateChart() {
   </svg>`;
   const cefrRows = SCORE_LEVELS.map(l => {
     const act = l.label === pal.label;
-    return `<div style="font-size:${act ? '0.88rem' : '0.63rem'};font-weight:${act ? 800 : 700};color:${act ? 'white' : '#333'};background:${act ? pal.stroke : 'transparent'};border-radius:6px;padding:${act ? '2px 8px' : '1px 4px'};line-height:1.3;white-space:nowrap;">${l.label}</div>`;
+    return `<div style="font-size:${act ? '0.88rem' : '0.63rem'};font-weight:${act ? 800 : 700};color:#333;background:${act ? '#F3B53A' : 'transparent'};border-radius:6px;padding:${act ? '2px 8px' : '1px 4px'};line-height:1.3;white-space:nowrap;">${l.label}</div>`;
   }).join('');
   const convs = getConversions(total);
   const convCards = convs.map(cv =>
-    `<div class="sc-conv-card" style="border-color:${pal.stroke};"><div class="sc-conv-label">${cv.label}</div><div class="sc-conv-value" style="color:${pal.stroke};">${cv.value}${cv.unit ? `<span class="sc-conv-unit"> ${cv.unit}</span>` : ''}</div></div>`
+    `<div class="sc-conv-card" style="border-color:${pal.stroke};"><div class="sc-conv-label">${cv.label}</div><div class="sc-conv-value">${cv.value}${cv.unit ? `<span class="sc-conv-unit"> ${cv.unit}</span>` : ''}</div></div>`
   ).join('');
   const commentHTML = parsed.comment ? `<div class="sc-comment-box" style="border-color:${pal.stroke};"><div class="sc-comment-label" style="background:${pal.accent};">${tx.commentLabel}</div><div class="sc-comment-text">${esc(parsed.comment)}</div></div>` : '';
   outEl.innerHTML = `
@@ -1370,7 +876,7 @@ function generateChart() {
           <div class="sc-date">${esc(parsed.date || '')} · Session #${esc(parsed.session || '')}</div>
         </div>
         <div class="sc-bar-col"><div class="sc-bar-wrap">
-          <div class="sc-bar-pct" style="color:${pal.accent};">${Math.round(pct * 100)}<span style="font-size:0.5rem;">%</span></div>
+          <div class="sc-bar-pct">${Math.round(pct * 100)}<span style="font-size:0.5rem;">%</span></div>
           <div class="sc-bar-track" style="background:white;"><div class="sc-bar-fill" style="height:${Math.round(76 * pct)}px;background:${pal.accent};"></div></div>
         </div></div>
       </div>
@@ -1379,6 +885,7 @@ function generateChart() {
       ${commentHTML}
     </div>`;
   outEl.classList.add('show');
+  outEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 // ---- 初期化（URLパラメータ > localStorage > 既定値） ----
@@ -1400,38 +907,29 @@ function generateChart() {
   if (target === native) target = native === 'ja' ? 'en' : 'ja';
 
   window.addEventListener('DOMContentLoaded', () => {
-    const input = document.getElementById('username-input');
+    $('glang-btn').addEventListener('click', () => { guideLang = guideLang === 'ja' ? 'en' : 'ja'; update(); });
+    $('native-select').addEventListener('change', e => {
+      native = e.target.value;
+      if (target === native) target = native === 'ja' ? 'en' : 'ja'; // 母語と学ぶ言語は同じにしない
+      update();
+    });
+    $('target-select').addEventListener('change', e => { target = e.target.value; update(); });
+    document.querySelector('.tabs').addEventListener('click', e => {
+      const b = e.target.closest('[data-tab]');
+      if (b) showTab(b.dataset.tab);
+    });
+    $('copy-btn').addEventListener('click', copyPrompt);
+    const input = $('username-input');
     input.value = currentName;
-    input.addEventListener('input', () => {
-      currentName = input.value.trim() || 'CA';
-      persist();
-      render();
+    input.addEventListener('input', () => { currentName = input.value.trim() || 'CA'; update(); });
+    $('level-pills').addEventListener('click', e => {
+      const b = e.target.closest('[data-level]');
+      if (b) { currentLevel = b.dataset.level; update(); }
     });
-    // イベントデリゲーション（ピルはrenderで再生成されるためコンテナ側で拾う）
-    document.querySelector('.glang-bar').addEventListener('click', e => {
-      const b = e.target.closest('.glang-pill');
-      if (b) setGuideLang(b.dataset.glang);
-    });
-    document.getElementById('native-pills').addEventListener('click', e => {
-      const b = e.target.closest('button[data-native]');
-      if (b) setNative(b.dataset.native);
-    });
-    document.getElementById('target-pills').addEventListener('click', e => {
-      const b = e.target.closest('button[data-target]');
-      if (b) setTarget(b.dataset.target);
-    });
-    document.getElementById('level-pills').addEventListener('click', e => {
-      const b = e.target.closest('button[data-level]');
-      if (b) setLevel(b.dataset.level);
-    });
-    document.getElementById('copy-btn').addEventListener('click', copyPrompt);
-    document.getElementById('score-btn').addEventListener('click', openChartModal);
-    document.getElementById('modal-close').addEventListener('click', closeChartModal);
-    document.getElementById('gen-btn').addEventListener('click', generateChart);
-    document.getElementById('chart-modal').addEventListener('click', function (e) {
-      if (e.target === this) closeChartModal();
-    });
+    $('gen-btn').addEventListener('click', generateChart);
     render();
+    const h = location.hash.slice(1);
+    showTab(document.querySelector(`[data-tab="${CSS.escape(h)}"]`) ? h : 'use');
   });
 })();
 </script>

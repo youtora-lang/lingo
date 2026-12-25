@@ -112,6 +112,11 @@ Each app has these screens (toggled by adding/removing `.active` class):
 - 4択・スペリングとも、正解は自動で次へ、不正解は「次へ」で進む。
 - 確認画面は下から出す（`confirm()` は使わない）。キーボード表示中は `--vvh` と `body.kb-open` で高さを合わせる。
 
+### AEP ガイド（2026-12）
+
+- `aep_guide.html` / `aepmini_guide.html` は単独で動くページ。下のタブ（使い方・始め方・スコア）で切り替える。`#score` などで直接開ける。配色は青緑の背景、白いカード、珊瑚色の見出し、黄色のボタン。
+- AEP のプロンプトは `buildPrompt()`、mini は `buildCI()`。プロンプト内にアプリとスコアのページの URL、JSON の項目名がある。直したら、Claude アプリのプロジェクトの指示にも貼り直しが必要。
+
 ### localStorage keys
 
 Each app stores five keys, all prefixed with `CFG.prefix` (plus `{prefix}_before_idfix`, a one-time copy of words and progress kept by `repairDuplicateIds()` when it had to renumber words):

@@ -3,372 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#43B6B1">
 <title>AEP mini Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* 配色：青緑=背景、白=カード、珊瑚=見出し、黄=押すボタン・選択中、墨=文字。文字サイズは rem（端末の設定に追随） */
 :root {
   --font: 'M PLUS Rounded 1c', sans-serif;
-  --bg: #f5f0eb;
-  --card: #ffffff;
-  --border: #333;
-  --text: #333;
-  --mint: #78c8a8;
-  --mint-light: #d8f0e8;
-  --coral: #e87870;
-  --coral-light: #fce8e6;
-  --sky: #68b8e0;
-  --sky-light: #d8eef8;
-  --gold: #e8c040;
-  --gold-light: #f8f0cc;
-  --lavender: #b878d0;
-  --lavender-light: #ecdaf4;
-  --orange: #e89050;
-  --orange-light: #fcecd8;
-  --green: #5cb87a;
-  --green-light: #d6f0df;
+  --page: #43B6B1; --card: #fff; --cream: #F8F3EA; --line: #E6DDCF;
+  --coral: #EF856D; --pink: #FBE0D5; --yellow: #F3B53A; --yellow-lt: #FCEBC4;
+  --teal-dk: #1C7470; --teal-lt: #DDF1EF;
+  --text: #2B2B2B; --border: #333; --sub: #5F5A54;
 }
-/* 文字サイズは rem で指定し、端末のフォントサイズ設定に追随させる */
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  padding: 1.5rem 16px 3rem;
-  position: relative;
-  overflow-x: hidden;
-}
-body::before {
-  content: "★ ✦ ★ ✦ ★ ✦ ★ ✦ ★ ✦ ★";
-  position: fixed;
-  top: 10px; left: 0; right: 0;
-  text-align: center;
-  font-size: 0.69rem;
-  color: #ccc;
-  letter-spacing: 18px;
-  pointer-events: none;
-  z-index: 0;
-}
-.page-wrap { max-width: 520px; margin: 0 auto; position: relative; z-index: 1; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font); background: var(--page); color: var(--text); min-height: 100vh; padding: 14px 16px calc(100px + env(safe-area-inset-bottom)); font-weight: 700; line-height: 1.7; }
+.page-wrap { max-width: 520px; margin: 0 auto; }
+button, select, input, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
 
-/* --- Guide language toggle (page top) --- */
-.glang-bar {
-  display: flex; justify-content: center; gap: 8px;
-  margin-bottom: 18px;
-}
-.glang-pill {
-  border: 2px solid var(--border); border-radius: 99px;
-  padding: 0.3em 1.1em; font-family: var(--font);
-  font-size: 0.75rem; font-weight: 800; cursor: pointer;
-  background: white; color: var(--text);
-  transition: transform 0.1s, background 0.15s, color 0.15s;
-}
-.glang-pill:active { transform: scale(0.95); }
-.glang-pill.active { background: var(--border); color: white; }
+/* 上：言語の選択（どのタブでも同じ位置） */
+.top { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 14px; }
+.top label { flex: 1; min-width: 0; font-size: 0.72rem; font-weight: 800; }
+.top select { display: block; width: 100%; height: 44px; margin-top: 2px; padding: 0 30px 0 12px; border: 0; border-radius: 14px; font-size: 1rem; font-weight: 800; -webkit-appearance: none; appearance: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232B2B2B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.glang { height: 44px; padding: 0 12px; border: 2px solid var(--text); border-radius: 14px; background: transparent; font-size: 0.8rem; font-weight: 800; white-space: nowrap; }
 
-/* --- Language switcher (page top, no scroll needed) --- */
-.top-lang-switch { margin-top: 0; margin-bottom: 18px; }
+.hero { background: var(--card); border-radius: 46px 38px 50px 34px; padding: 22px 24px; margin-bottom: 30px; text-align: center; }
+.hero h1 { font-size: 1.5rem; font-weight: 800; line-height: 1.35; margin-bottom: 6px; }
+.hero h1 span { color: #C9523A; }
+.hero p { font-size: 0.9rem; }
 
-/* --- Hero --- */
-.hero { text-align: center; margin-bottom: 20px; }
-.hero-badge {
-  display: inline-block; background: var(--coral); color: white;
-  border: 2.5px solid var(--border); border-radius: 99px;
-  padding: 0.25em 1.4em; font-size: 0.69rem; font-weight: 800;
-  letter-spacing: 2px; margin-bottom: 10px;
-}
-.hero h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
-.hero h1 span.accent { color: var(--coral); -webkit-text-stroke: 1.5px var(--border); paint-order: stroke fill; }
-.hero p { font-size: 0.75rem; font-weight: 700; color: #888; line-height: 1.7; }
+.card { position: relative; background: var(--card); border-radius: 24px; padding: 32px 18px 20px; margin-bottom: 32px; }
+.card h2 { position: absolute; top: -17px; left: 18px; background: var(--coral); border-radius: 99px; padding: 3px 18px; font-size: 1rem; font-weight: 800; }
 
-/* --- Cards --- */
-.card {
-  background: var(--card); border: 2.5px solid var(--border);
-  border-radius: 20px; padding: 20px 22px;
-  margin-bottom: 16px; position: relative; overflow: hidden;
-}
-.card-tag {
-  position: absolute; top: -1px; left: 18px; color: white;
-  border: 2px solid var(--border); border-top: none;
-  border-radius: 0 0 10px 10px; font-size: 0.63rem; font-weight: 800;
-  padding: 0.25em 1em; letter-spacing: 1px;
-}
-.card h2 {
-  font-size: 1.125rem; font-weight: 800;
-  margin-bottom: 12px; margin-top: 8px; line-height: 1.4;
-  display: flex; align-items: center; gap: 8px;
-}
-.card h2 .dot {
-  width: 11px; height: 11px; border-radius: 99px;
-  border: 2px solid var(--border); display: inline-block; flex-shrink: 0;
-}
-.card.mint  .card-tag, .card.mint  .dot { background: var(--mint); }
-.card.sky   .card-tag, .card.sky   .dot { background: var(--sky); }
-.card.gold  .card-tag { background: var(--gold); color: #333; }
-.card.gold  .dot { background: var(--gold); }
-.card.lavender .card-tag, .card.lavender .dot { background: var(--lavender); }
-.card.orange .card-tag, .card.orange .dot { background: var(--orange); }
-.card.coral .card-tag, .card.coral .dot { background: var(--coral); }
-.card.green .card-tag, .card.green .dot { background: var(--green); }
+.steps { list-style: none; display: grid; gap: 18px; }
+.steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+.num { width: 32px; height: 32px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; font-weight: 800; }
+.steps h3 { font-size: 1rem; font-weight: 800; line-height: 32px; }
+.steps p, .text { font-size: 0.88rem; color: var(--sub); }
+.key { display: inline-block; background: var(--yellow-lt); border-radius: 8px; padding: 0 9px; color: var(--text); font-weight: 800; }
 
-/* mode blocks */
-.mode-block {
-  border: 2px dashed var(--border); border-radius: 14px;
-  padding: 14px 16px; margin-bottom: 12px;
-}
-.mode-block:last-child { margin-bottom: 0; }
-.mode-label {
-  display: inline-block; font-size: 0.63rem; font-weight: 800;
-  border: 2px solid var(--border); border-radius: 99px;
-  padding: 0.3em 1.2em; margin-bottom: 9px; color: white; letter-spacing: 1px;
-}
-.mode-block p { font-size: 0.9rem; font-weight: 700; line-height: 1.85; color: #444; }
-.trigger {
-  display: inline-block; background: var(--gold-light);
-  border: 1.5px solid var(--gold); border-radius: 8px;
-  padding: 0.1em 0.65em; font-size: 0.81rem; font-weight: 800;
-  color: #987800; margin: 0 2px;
-}
+.cmds { display: grid; }
+.cmds > div { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1.5px solid var(--line); font-size: 0.88rem; }
+.cmds > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.cmds .key { text-align: center; padding: 3px 6px; overflow-wrap: anywhere; }
 
-/* tip box */
-.tip-box {
-  background: var(--gold-light); border: 2px dashed var(--gold);
-  border-radius: 14px; padding: 12px 16px;
-  font-size: 0.81rem; font-weight: 700; color: #7a6000; line-height: 1.85; margin-top: 12px;
-}
-.tip-box strong { color: #987800; font-weight: 800; }
+.app-link { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 14px; border-radius: 16px; background: var(--cream); color: inherit; text-decoration: none; font-weight: 800; }
+.app-link img { width: 42px; height: 42px; border-radius: 10px; background: #fff; }
+.app-link span { flex: 1; }
+.app-link::after { content: ''; width: 9px; height: 9px; border: solid var(--text); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
 
-/* setup steps */
-.setup-step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
-.setup-step:last-child { margin-bottom: 0; }
-.setup-step-num {
-  width: 30px; height: 30px; border-radius: 99px;
-  background: var(--coral); border: 2px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.88rem; font-weight: 800; color: white;
-  flex-shrink: 0; margin-top: 1px;
-}
-.setup-step-body { flex: 1; min-width: 0; }
-.setup-step-title { font-size: 0.97rem; font-weight: 800; margin-bottom: 4px; line-height: 1.45; }
-.setup-step-desc { font-size: 0.84rem; font-weight: 700; color: #666; line-height: 1.9; }
-.setup-step-desc .hl {
-  display: inline-block; background: var(--coral-light);
-  border: 1px solid var(--coral); border-radius: 6px;
-  padding: 0 7px; color: var(--coral); font-weight: 800;
-}
-.setup-divider {
-  height: 1px;
-  background: repeating-linear-gradient(90deg, #ddd 0, #ddd 6px, transparent 6px, transparent 12px);
-  margin: 14px 0;
-}
+.field { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 10px; align-items: center; margin-top: 10px; font-size: 0.82rem; font-weight: 800; }
+.field input { width: 100%; height: 44px; padding: 0 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--cream); font-size: 1rem; font-weight: 700; }
+.levels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.levels button { height: 44px; border: 0; border-radius: 12px; background: var(--cream); font-size: 0.82rem; font-weight: 800; }
+.levels button.active { background: var(--yellow); }
 
-/* language select box (inside Getting Started) */
-.setup-box {
-  background: var(--coral-light); border: 2px dashed var(--coral);
-  border-radius: 14px; padding: 12px 14px; margin-top: 10px;
-}
-.setup-box-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-.setup-box-row:last-child { margin-bottom: 0; }
-.setup-box-label {
-  font-size: 0.72rem; font-weight: 800; color: var(--coral);
-  white-space: nowrap; min-width: 4.5em;
-}
-.pill-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
-.lang-pill {
-  border: 2px solid var(--border); border-radius: 99px;
-  padding: 0.35em 0.9em; font-family: var(--font);
-  font-size: 0.75rem; font-weight: 800; cursor: pointer;
-  background: white; color: var(--text);
-  transition: transform 0.1s, background 0.15s, color 0.15s;
-}
-.lang-pill:active { transform: scale(0.95); }
-.lang-pill.active { background: var(--coral); color: white; }
-.lang-pill.disabled { opacity: 0.35; pointer-events: none; }
+.main-btn { display: block; width: 100%; min-height: 54px; margin-top: 12px; padding: 8px 16px; border: 0; border-radius: 18px; background: var(--yellow); font-size: 1rem; font-weight: 800; }
+.main-btn:active { transform: translateY(1px); }
+.main-btn.done { background: var(--teal-lt); }
+details { margin-top: 12px; }
+summary { font-size: 0.85rem; font-weight: 800; cursor: pointer; padding: 6px 0; color: var(--teal-dk); }
+.prompt-box { background: var(--cream); border-radius: 14px; padding: 14px; font: 0.75rem/1.7 monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; overflow-y: auto; }
+.prompt-box mark { background: var(--yellow-lt); color: inherit; font-weight: 700; }
+.note { font-size: 0.8rem; color: var(--sub); margin-top: 12px; }
+.note:empty { display: none; }
 
-/* prompt box */
-.prompt-box {
-  background: #1e1e2e; border: 2px solid var(--border);
-  border-radius: 14px; padding: 16px 18px;
-  font-family: monospace; font-size: 0.75rem; line-height: 1.8;
-  color: #cdd6f4; white-space: pre-wrap; word-break: break-word;
-  max-height: 340px; overflow-y: auto; margin-top: 12px;
-}
-.copy-btn {
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  margin-top: 12px; width: 100%; padding: 0.9em 1.5em;
-  border-radius: 99px; background: #1e1e2e; color: #cdd6f4;
-  border: 2.5px solid var(--border); font-family: var(--font);
-  font-size: 0.9rem; font-weight: 800; cursor: pointer; letter-spacing: 1px;
-  transition: background 0.15s, color 0.15s;
-}
-.copy-btn.copied { background: var(--mint); color: white; }
-
-/* app link */
-.app-link {
-  display: flex; align-items: center; gap: 14px;
-  background: white; border: 2px solid var(--border); border-radius: 16px;
-  padding: 12px 16px; margin-bottom: 12px; text-decoration: none;
-  transition: transform 0.12s, box-shadow 0.12s; box-shadow: 3px 3px 0 var(--border);
-}
-.app-link:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--border); }
-.app-link img {
-  width: 52px; height: 52px; border-radius: 12px;
-  border: 1.5px solid #ddd; background: white; flex-shrink: 0;
-}
-.app-link .app-name { font-size: 1rem; font-weight: 800; color: var(--text); }
-.app-link .app-sub { font-size: 0.81rem; font-weight: 700; color: #888; margin-top: 3px; }
-.app-note {
-  font-size: 0.75rem; font-weight: 700; color: #888; line-height: 1.8; margin-top: 10px;
-}
-
-.footer { text-align: center; margin-top: 30px; font-size: 0.72rem; font-weight: 700; color: #bbb; letter-spacing: 1px; }
+/* 下：タブ（いつも同じ位置） */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--page); }
+.tabs > div { display: flex; gap: 4px; max-width: 520px; margin: 0 auto; padding: 5px; border-radius: 22px; background: #fff; }
+.tabs button { flex: 1; height: 52px; border: 0; border-radius: 18px; background: transparent; font-size: 0.95rem; font-weight: 800; color: var(--sub); }
+.tabs button.active { background: var(--yellow); color: var(--text); }
+[data-page][hidden] { display: none; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 </style>
 </head>
 <body>
 <div class="page-wrap">
-
-  <!-- Guide language toggle -->
-  <div class="glang-bar">
-    <button class="glang-pill active" data-glang="ja">日本語</button>
-    <button class="glang-pill" data-glang="en">English</button>
+  <div class="top">
+    <label><span id="lbl-native"></span><select id="native-select"></select></label>
+    <label><span id="lbl-target"></span><select id="target-select"></select></label>
+    <button class="glang" id="glang-btn"></button>
   </div>
 
-  <!-- Language switcher (moved to page top: switchable without scrolling) -->
-  <div class="setup-box top-lang-switch">
-    <div class="setup-box-row">
-      <span class="setup-box-label" id="lbl-native"></span>
-      <div class="pill-group" id="native-pills"></div>
-    </div>
-    <div class="setup-box-row">
-      <span class="setup-box-label" id="lbl-target"></span>
-      <div class="pill-group" id="target-pills"></div>
-    </div>
-  </div>
+  <main data-page="use">
+    <div class="hero"><h1 id="hero-title"></h1><p id="intro"></p></div>
+    <section class="card">
+      <h2 id="flow-title"></h2>
+      <ol class="steps" id="flow-list"></ol>
+    </section>
+    <section class="card">
+      <h2 id="tips-title"></h2>
+      <p class="text" id="tips-body"></p>
+    </section>
+  </main>
 
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-badge"><span id="guide-badge">AEP MINI GUIDE</span></div>
-    <h1 id="hero-title"></h1>
-    <p id="hero-sub"></p>
-  </div>
-
-  <!-- Overview -->
-  <div class="card mint">
-    <div class="card-tag">OVERVIEW</div>
-    <h2><span class="dot"></span><span id="ov-title"></span></h2>
-    <div class="mode-block" style="background: var(--mint-light); border-color: var(--mint);">
-      <p id="ov-body"></p>
-    </div>
-  </div>
-
-  <!-- How it works -->
-  <div class="card orange">
-    <div class="card-tag">HOW IT WORKS</div>
-    <h2><span class="dot"></span><span id="modes-title"></span></h2>
-    <div class="mode-block">
-      <div class="mode-label" style="background: var(--orange);" id="mode1-label"></div>
-      <p id="mode1-body"></p>
-    </div>
-    <div class="mode-block">
-      <div class="mode-label" style="background: var(--sky);" id="mode2-label"></div>
-      <p id="mode2-body"></p>
-    </div>
-    <div class="tip-box" id="tips-body"></div>
-  </div>
-
-  <!-- Getting Started -->
-  <div class="card coral">
-    <div class="card-tag">GETTING STARTED</div>
-    <h2><span class="dot"></span><span id="gs-title"></span></h2>
-
-    <div class="setup-step">
-      <div class="setup-step-num">1</div>
-      <div class="setup-step-body">
-        <div class="setup-step-title" id="st1-title"></div>
-        <div class="setup-step-desc" id="st1-desc"></div>
-      </div>
-    </div>
-
-    <div class="setup-divider"></div>
-
-    <div class="setup-step">
-      <div class="setup-step-num">2</div>
-      <div class="setup-step-body">
-        <div class="setup-step-title" id="st2-title"></div>
-        <div class="setup-step-desc" id="st2-desc"></div>
-      </div>
-    </div>
-
-    <div class="setup-divider"></div>
-
-    <div class="setup-step">
-      <div class="setup-step-num">3</div>
-      <div class="setup-step-body">
-        <div class="setup-step-title" id="st3-title"></div>
-        <div class="setup-step-desc" id="st3-desc"></div>
-      </div>
-    </div>
-
-    <div class="setup-divider"></div>
-
-    <div class="setup-step">
-      <div class="setup-step-num">4</div>
-      <div class="setup-step-body">
-        <div class="setup-step-title" id="st4-title"></div>
-        <div class="setup-step-desc" id="st4-desc"></div>
-      </div>
-    </div>
-
-    <div class="setup-divider"></div>
-
-    <div class="setup-step">
-      <div class="setup-step-num">5</div>
-      <div class="setup-step-body">
-        <div class="setup-step-title" id="st5-title"></div>
-        <div class="setup-step-desc" id="st5-desc"></div>
-      </div>
-    </div>
-
-    <div class="setup-divider"></div>
-
-    <div class="setup-step">
-      <div class="setup-step-num">6</div>
-      <div class="setup-step-body">
-        <div class="setup-step-title" id="st6-title"></div>
-        <div class="setup-step-desc" id="st6-desc"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Custom Instructions -->
-  <div class="card lavender">
-    <div class="card-tag">INSTRUCTIONS</div>
-    <h2><span class="dot"></span><span id="ci-title"></span></h2>
-    <div class="setup-step-desc" style="margin-bottom:4px;" id="ci-note"></div>
-    <div class="prompt-box" id="ci-box"></div>
-    <button class="copy-btn" id="copy-btn"></button>
-  </div>
-
-  <!-- lingo app card -->
-  <div class="card green">
-    <div class="card-tag">LINGO APP</div>
-    <h2><span class="dot"></span><span id="app-title"></span></h2>
-    <a id="app-link" class="app-link" href="#" target="_blank">
-      <img id="app-icon" src="" alt="lingo app">
-      <div>
-        <div class="app-name" id="app-name"></div>
-        <div class="app-sub" id="app-tap"></div>
-      </div>
-    </a>
-    <div class="mode-block" style="background: var(--green-light); border-color: var(--green);">
-      <p id="app-desc"></p>
-    </div>
-    <div class="app-note" id="app-note" style="display:none;"></div>
-  </div>
-
-  <div class="footer"><span id="footer-text"></span></div>
+  <main data-page="setup" hidden>
+    <section class="card" style="margin-top:32px">
+      <h2 id="gs-title"></h2>
+      <ol class="steps">
+        <li><span class="num">1</span><div><h3 id="st1-title"></h3><p id="st1-desc"></p></div></li>
+        <li><span class="num">2</span><div><h3 id="st2-title"></h3>
+          <button class="main-btn" id="copy-btn"></button>
+          <details><summary id="prompt-summary"></summary><div class="prompt-box" id="prompt-preview"></div></details></div></li>
+        <li><span class="num">3</span><div><h3 id="st3-title"></h3><p id="st3-desc"></p></div></li>
+        <li><span class="num">4</span><div><h3 id="st4-title"></h3><p id="st4-desc"></p></div></li>
+      </ol>
+      <p class="note" id="gs-note"></p>
+    </section>
+    <section class="card">
+      <h2 id="free-title"></h2>
+      <p class="text" id="free-body"></p>
+    </section>
+  </main>
 </div>
+<nav class="tabs"><div><button data-tab="use" id="tab-use"></button><button data-tab="setup" id="tab-setup"></button></div></nav>
 
 <script>
 'use strict';
@@ -593,202 +344,125 @@ ${F}
 // ---- ガイドUI文言 ----
 const T = {
   ja: {
-    title: c => `${c.project} mini ガイド`,
-    badge: c => `${c.project} MINI GUIDE`,
-    heroTitle: c => `<span class="accent">${c.project} mini</span><br>セットアップガイド`,
-    heroSub: 'lingoアプリへの単語・フレーズ登録を、もっと素早く。<br>このガイドを読めば、今日から使えます。',
-    ovTitle: c => `${c.project} mini とは？`,
-    ovBody: c => `${c.project} mini は、<strong>lingoアプリ（${c.app}）への単語・フレーズ登録を素早く行うための補助ツール</strong>です。<br>Claude.ai のプロジェクト機能を使い、思いついた単語をその場でカード化。<strong>「${c.harvest}」</strong>と打つだけで、${c.app} にそのまま貼り付けられる JSON をまとめて出力します。`,
-    modesTitle: '2つのモード',
-    mode1Label: 'MODE 1 — 登録単語確認モード',
-    mode1Body: c => `単語・フレーズを入力すると、意味・発音（読み）・例文・例文訳をカード表示します。<br>同時に「未出力リスト」に貯めていきます。思いついたものをどんどん打ちましょう。`,
-    mode2Label: 'MODE 2 — JSON出力モード',
-    mode2Body: c => `<span class="trigger">${c.harvest}</span> と入力すると、それまで貯めた単語を<strong>${c.app}用のJSON</strong>でまとめて出力します。<br>あとはそのJSONを ${c.app} に貼り付けるだけ！`,
-    tipsBody: c => `<strong>使うときのコツ：</strong><br>・発音・読みの表記は生成AIによる出力のため、まれに誤りを含む可能性があります。不安な場合は辞書等でご確認ください。<br>・会話が非常に長くなった場合、未出力リストの記憶が不正確になる可能性があります。定期的に「${c.harvest}」と打ってJSON出力し、リストを整理することをおすすめします。`,
-    gsTitle: 'Claude.ai でのセットアップ',
-    lblNative: '母語',
-    lblTarget: '学ぶ言語',
-    st1Title: '言語を選ぶ',
-    st1Desc: c => `ページ上部のセレクターで、あなたの<strong>母語</strong>と<strong>学ぶ言語</strong>を選んでください。<br>このガイドの手順と Custom instructions が自動で切り替わります。`,
-    st2Title: 'Claude.ai を開く',
-    st2Desc: c => `ブラウザまたはアプリで <span class="hl">claude.ai</span> を開き、ログインします。`,
-    st3Title: '新規プロジェクトを作成する',
-    st3Desc: c => `サイドバーの <span class="hl">プロジェクト</span> から <span class="hl">＋新規プロジェクト</span> をタップ。<br>プロジェクト名は <span class="hl">${c.project} mini</span> など好きな名前でOK。`,
-    st4Title: 'Custom instructions をコピーする',
-    st4Desc: c => `下の <span class="hl">INSTRUCTIONS</span> ボックスの内容を <span class="hl">コピー</span> ボタンでクリップボードにコピーします。`,
-    st5Title: 'プロジェクトの指示に貼り付けて保存',
-    st5Desc: c => `プロジェクトの <span class="hl">指示を設定</span>（Custom instructions）を開き、<br>コピーした内容を貼り付けて保存します。`,
-    st6Title: c => `単語を打って、「${c.harvest}」で出力`,
-    st6Desc: c => `プロジェクト内で <span class="hl">新規チャット</span> を開き、単語を入力。まずは「${c.sampleInput}」と打ってみましょう。<br>区切りたくなったら <span class="hl">${c.harvest}</span> と打てば JSON が出力されます。`,
-    ciTitle: 'Custom instructions（全文）',
-    ciNote: '下記をコピーして、Claude.ai のプロジェクト「指示を設定」に貼り付けてください。',
-    copyBtn: 'Custom instructions をコピー',
-    copied: 'コピーしました！',
-    copyFail: 'コピーに失敗しました。手動で選択してコピーしてください。',
-    appTitle: c => `${c.project} mini × ${c.app} 連携`,
-    appTap: 'タップしてアプリを開く →',
-    appDesc: c => `単語・フレーズを1つずつ入力してカードで確認し、区切りたくなったら <strong>「${c.harvest}」</strong> と入力すると、これまで登録した単語・フレーズをまとめてJSONで出力します。そのJSONを${c.app}の設定画面から取り込むだけで、フラッシュカード練習がスタート！`,
-    appNote: c => `※ 仕様上、${c.app} のアプリ画面（メニュー・設定など）は${c.appUiName}のみで、切り替えはできません。カード本体は登録した内容のまま表示され、訳語は${c.nName}になります。`,
-    footer: c => `${c.project} mini — quick word capture for lingo apps`,
+    lblNative: '母語', lblTarget: '学ぶ言語', otherLang: 'English',
+    tabUse: '使い方', tabSetup: '始め方', tabScore: 'スコア',
+    openApp: c => `${c.app} を開く`,
+    appWhere: c => c.appUiJa ? '「設定」の「語彙を追加」' : '「Settings」の「Add Words」',
+    appNote: c => `アプリの画面は${c.appUiName}のみです。`,
+    copied: 'コピーしました', copyFail: 'コピーできませんでした。全文を開いて、選択してコピーしてください。',
+    title: c => `${c.project} mini Guide`,
+    heroTitle: c => `<span>${c.project} mini</span>`,
+    intro: c => `気になった単語を送るだけで、${c.app}に入れる単語データを作れます。`,
+    flowTitle: '使い方',
+    flow: c => [
+      ['単語を送る', '意味、発音、例文のカードが届きます。思いついた順に、いくつでも送れます。'],
+      [`${key(c.harvest)} と送る`, 'それまでの単語が、まとめて届きます。'],
+      [`${c.app}に入れる`, `届いた返答を丸ごとコピーして、${T.ja.appWhere(c)}に貼ります。`],
+    ],
+    tipsTitle: '気をつけること',
+    tipsBody: c => `発音や読みは、まれに間違うことがあります。気になるときは辞書で確認してください。<br>会話が長くなる前に、こまめに ${key(c.harvest)} で書き出すと確実です。`,
+    gsTitle: '始め方（最初の1回だけ）',
+    st1Title: '言語を選ぶ', st1Desc: '一番上で、母語と学ぶ言語を選びます。',
+    st2Title: '指示文をコピーする', copyBtn: '指示文をコピー', promptSummary: '全文を見る',
+    st3Title: 'Claudeに貼る', st3Desc: c => `Claudeで新しいプロジェクトを作り（名前は「${c.project} mini」など）、プロジェクトの指示に貼って保存します。`,
+    st4Title: '単語を送る', st4Desc: c => `プロジェクトで新規チャットを開き、${key(c.sampleInput)} と送ってみてください。`,
+    gsNote: '言語を変えたときは、コピーし直して貼り替えてください。',
+    freeTitle: '無料プランでも使えます', freeBody: '作れるプロジェクトは5つまでで、使える量に上限があります。（2026年12月時点）',
   },
   en: {
+    lblNative: 'Native', lblTarget: 'Learning', otherLang: '日本語',
+    tabUse: 'How to use', tabSetup: 'Set up', tabScore: 'Score',
+    openApp: c => `Open ${c.app}`,
+    appWhere: c => c.appUiJa ? '設定 (Settings) → 語彙を追加 (Add words)' : 'Settings → Add Words',
+    appNote: c => `The app's own screens are in ${c.appUiName} only.`,
+    copied: 'Copied', copyFail: 'Copy failed. Open the full text below and copy it by hand.',
     title: c => `${c.project} mini Guide`,
-    badge: c => `${c.project} MINI GUIDE`,
-    heroTitle: c => `<span class="accent">${c.project} mini</span><br>Setup Guide`,
-    heroSub: 'Faster word & phrase capture for your lingo app.<br>Read this guide and start today.',
-    ovTitle: c => `What is ${c.project} mini?`,
-    ovBody: c => `${c.project} mini is <strong>a helper tool for quickly registering words and phrases into your lingo app (${c.app})</strong>.<br>Using a Claude.ai project, it turns each word you think of into a card on the spot — and when you type <strong>"${c.harvest}"</strong>, it exports everything as JSON you can paste straight into ${c.app}.`,
-    modesTitle: 'Two modes',
-    mode1Label: 'MODE 1 — WORD CARD MODE',
-    mode1Body: c => `Type a word or phrase and it shows a card with the meaning, pronunciation (reading), an example sentence, and its translation.<br>Each word is also stored in a "pending list" — keep typing whatever comes to mind.`,
-    mode2Label: 'MODE 2 — JSON EXPORT MODE',
-    mode2Body: c => `Type <span class="trigger">${c.harvest}</span> and it exports everything collected so far as <strong>JSON for ${c.app}</strong>.<br>Then just paste that JSON into ${c.app}!`,
-    tipsBody: c => `<strong>Tips:</strong><br>・Pronunciations and readings are AI-generated and may occasionally contain errors — check a dictionary if unsure.<br>・In very long conversations the pending list may become unreliable. Type "${c.harvest}" regularly to export and keep the list tidy.`,
-    gsTitle: 'Setup on Claude.ai',
-    lblNative: 'Native',
-    lblTarget: 'Learning',
-    st1Title: 'Choose your languages',
-    st1Desc: c => `Use the selector at the top of the page to pick your <strong>native language</strong> and the <strong>language you're learning</strong>.<br>The steps and Custom instructions below update automatically.`,
-    st2Title: 'Open Claude.ai',
-    st2Desc: c => `Open <span class="hl">claude.ai</span> in your browser or app and log in.`,
-    st3Title: 'Create a new project',
-    st3Desc: c => `In the sidebar, open <span class="hl">Projects</span> and tap <span class="hl">+ New project</span>.<br>Any name works — <span class="hl">${c.project} mini</span>, for example.`,
-    st4Title: 'Copy the Custom instructions',
-    st4Desc: c => `Copy the contents of the <span class="hl">INSTRUCTIONS</span> box below with the <span class="hl">Copy</span> button.`,
-    st5Title: 'Paste into the project instructions and save',
-    st5Desc: c => `Open the project's <span class="hl">Set instructions</span> (Custom instructions),<br>paste what you copied, and save.`,
-    st6Title: c => `Type words, then export with "${c.harvest}"`,
-    st6Desc: c => `Open a <span class="hl">new chat</span> inside the project and type a word — try "${c.sampleInput}" first.<br>Whenever you want to wrap up, type <span class="hl">${c.harvest}</span> to get the JSON.`,
-    ciTitle: 'Custom instructions (full text)',
-    ciNote: 'Copy the text below into your Claude.ai project\'s "Set instructions".',
-    copyBtn: 'Copy Custom instructions',
-    copied: 'Copied!',
-    copyFail: 'Copy failed. Please select and copy manually.',
-    appTitle: c => `${c.project} mini × ${c.app}`,
-    appTap: 'Tap to open the app →',
-    appDesc: c => `Enter words and phrases one by one and check them as cards. Whenever you like, type <strong>"${c.harvest}"</strong> to export everything registered so far as JSON. Import that JSON in ${c.app}'s settings screen and your flashcard practice is ready to go!`,
-    appNote: c => `Note: as a built-in limitation, ${c.app}'s interface (menus, settings, etc.) is ${c.appUiName}-only and cannot be switched. Your cards themselves are unaffected — words and translations display in ${c.nName} exactly as you registered them.`,
-    footer: c => `${c.project} mini — quick word capture for lingo apps`,
+    heroTitle: c => `<span>${c.project} mini</span>`,
+    intro: c => `Send the words you want to remember and get them ready for ${c.app}.`,
+    flowTitle: 'How to use',
+    flow: c => [
+      ['Send a word', 'You get a card with the meaning, pronunciation and an example. Send as many as you like.'],
+      [`Send ${key(c.harvest)}`, 'You get all your words so far in one reply.'],
+      [`Add them to ${c.app}`, `Copy the whole reply and paste it into ${T.en.appWhere(c)}.`],
+    ],
+    tipsTitle: 'Good to know',
+    tipsBody: c => `Pronunciations and readings can occasionally be wrong, so check a dictionary if unsure.<br>Send ${key(c.harvest)} regularly, before the conversation gets too long.`,
+    gsTitle: 'Set up (just once)',
+    st1Title: 'Choose your languages', st1Desc: 'Pick them at the very top.',
+    st2Title: 'Copy the instructions', copyBtn: 'Copy instructions', promptSummary: 'See the full text',
+    st3Title: 'Paste them into Claude', st3Desc: c => `Create a new project in Claude (call it "${c.project} mini", for example), paste into the project instructions, and save.`,
+    st4Title: 'Send a word', st4Desc: c => `Open a new chat in the project and try ${key(c.sampleInput)}.`,
+    gsNote: 'If you change your languages, copy the instructions again and replace the old ones.',
+    freeTitle: 'Works on the free plan', freeBody: 'You can have up to five projects, and usage is limited. (As of December 2026)',
   },
 };
 
 // ---- 描画 ----
+const key = s => `<span class="key">${s}</span>`;
+const $ = id => document.getElementById(id);
 function ctx() {
-  const t = TARGETS[target];
-  const appUiName = guideLang === 'ja'
-    ? (t.appUiLang === 'ja' ? '日本語' : '英語')
-    : (t.appUiLang === 'ja' ? 'Japanese' : 'English');
-  return {
-    app: t.app, appUrl: t.appUrl, icon: t.icon,
-    project: t.project,
-    harvest: HARVEST[native],
-    sampleInput: native === 'ja' ? 'こんにちは' : 'Hello',
-    appUiName,
-    nName: NATIVE_NAMES[guideLang][native],
+  const t = TARGETS[target], ja = guideLang === 'ja';
+  const appUiJa = t.appUiLang === 'ja';
+  const common = {
+    project: t.project, app: t.app, appUiJa,
+    appUiName: ja ? (appUiJa ? '日本語' : '英語') : (appUiJa ? 'Japanese' : 'English'),
   };
+  return { ...common, harvest: HARVEST[native], sampleInput: native === 'ja' ? 'こんにちは' : 'Hello' };
 }
-
-function buildPills() {
-  // クリック処理はコンテナ側のイベントデリゲーションで拾う（インラインonclickは使わない）
-  const np = document.getElementById('native-pills');
-  np.innerHTML = ['ja', 'en'].map(n =>
-    `<button class="lang-pill${n === native ? ' active' : ''}" data-native="${n}">${n === 'ja' ? '🇯🇵' : '🇺🇸'} ${NATIVE_NAMES[guideLang][n === 'ja' ? 'ja' : 'en']}</button>`
-  ).join('');
-  const tp = document.getElementById('target-pills');
-  tp.innerHTML = Object.keys(TARGETS).map(k => {
-    const dis = k === native ? ' disabled' : '';
-    return `<button class="lang-pill${k === target ? ' active' : ''}${dis}" data-target="${k}">${TARGETS[k].flag} ${LANG_NAMES[guideLang][k]}</button>`;
-  }).join('');
-}
+const promptText = () => buildCI(native, target);
+const TEXT_IDS = { 'lbl-native': 'lblNative', 'lbl-target': 'lblTarget', 'glang-btn': 'otherLang', 'hero-title': 'heroTitle', 'intro': 'intro', 'flow-title': 'flowTitle', 'gs-title': 'gsTitle', 'st1-title': 'st1Title', 'st1-desc': 'st1Desc', 'st2-title': 'st2Title', 'st3-title': 'st3Title', 'st3-desc': 'st3Desc', 'st4-title': 'st4Title', 'st4-desc': 'st4Desc', 'gs-note': 'gsNote', 'free-title': 'freeTitle', 'free-body': 'freeBody', 'prompt-summary': 'promptSummary', 'copy-btn': 'copyBtn', 'tab-use': 'tabUse', 'tab-setup': 'tabSetup', 'tips-title': 'tipsTitle', 'tips-body': 'tipsBody' };
 
 function render() {
-  const tx = T[guideLang];
-  const c = ctx();
+  const tx = T[guideLang], c = ctx(), t = TARGETS[target];
   const get = v => (typeof v === 'function' ? v(c) : v);
   document.documentElement.lang = guideLang;
   document.title = get(tx.title);
-  document.querySelectorAll('.glang-pill').forEach(p => p.classList.toggle('active', p.dataset.glang === guideLang));
-  buildPills();
+  for (const [id, k] of Object.entries(TEXT_IDS)) $(id).innerHTML = get(tx[k]);
+  $('copy-btn').classList.remove('done');
 
-  const map = {
-    'guide-badge': tx.badge, 'hero-title': tx.heroTitle, 'hero-sub': tx.heroSub,
-    'ov-title': tx.ovTitle, 'ov-body': tx.ovBody,
-    'modes-title': tx.modesTitle,
-    'mode1-label': tx.mode1Label, 'mode1-body': tx.mode1Body,
-    'mode2-label': tx.mode2Label, 'mode2-body': tx.mode2Body,
-    'tips-body': tx.tipsBody,
-    'gs-title': tx.gsTitle,
-    'lbl-native': tx.lblNative, 'lbl-target': tx.lblTarget,
-    'st1-title': tx.st1Title, 'st1-desc': tx.st1Desc,
-    'st2-title': tx.st2Title, 'st2-desc': tx.st2Desc,
-    'st3-title': tx.st3Title, 'st3-desc': tx.st3Desc,
-    'st4-title': tx.st4Title, 'st4-desc': tx.st4Desc,
-    'st5-title': tx.st5Title, 'st5-desc': tx.st5Desc,
-    'st6-title': tx.st6Title, 'st6-desc': tx.st6Desc,
-    'ci-title': tx.ciTitle, 'ci-note': tx.ciNote,
-    'app-title': tx.appTitle, 'app-tap': tx.appTap, 'app-desc': tx.appDesc,
-    'footer-text': tx.footer,
-  };
-  for (const [id, v] of Object.entries(map)) {
-    try { document.getElementById(id).innerHTML = get(v); } catch (e) { console.error('render:', id, e.message); }
-  }
+  const opts = (keys, names, cur) => keys.map(k => `<option value="${k}"${k === cur ? ' selected' : ''}>${names[k]}</option>`).join('');
+  $('native-select').innerHTML = opts(['ja', 'en'], NATIVE_NAMES[guideLang], native);
+  $('target-select').innerHTML = opts(Object.keys(TARGETS).filter(k => k !== native), LANG_NAMES[guideLang], target);
 
-  document.getElementById('ci-box').textContent = buildCI(native, target);
-  document.getElementById('copy-btn').innerHTML = '<span>&#x2398;</span>&nbsp;' + tx.copyBtn;
-  document.getElementById('copy-btn').classList.remove('copied');
+  // 流れ：最後のステップにアプリへのリンクを付ける
+  const flow = tx.flow(c);
+  $('flow-list').innerHTML = flow.map(([h, d], i) => {
+    const app = d.includes(get(tx.appWhere))
+      ? `<a class="app-link" href="${t.appUrl}" target="_blank" rel="noopener"><img src="${t.icon}" alt=""><span>${get(tx.openApp)}</span></a>${t.appUiLang !== native ? `<p class="note">${get(tx.appNote)}</p>` : ''}` : '';
+    return `<li><span class="num">${i + 1}</span><div><h3>${h}</h3><p>${d}</p>${app}</div></li>`;
+  }).join('');
 
-  const t = TARGETS[target];
-  document.getElementById('app-link').href = t.appUrl;
-  document.getElementById('app-icon').src = t.icon;
-  document.getElementById('app-name').textContent = t.app;
-  const noteEl = document.getElementById('app-note');
-  if (t.appUiLang !== native) {
-    noteEl.style.display = '';
-    noteEl.innerHTML = get(tx.appNote);
-  } else {
-    noteEl.style.display = 'none';
-  }
+  $('prompt-preview').textContent = promptText();
 }
 
 // ---- 操作 ----
-function setGuideLang(g) { guideLang = g; persist(); render(); }
-function setNative(n) {
-  native = n;
-  if (target === native) target = native === 'ja' ? 'en' : 'ja'; // 母語=学習言語は無効
-  persist(); render();
+function showTab(name) {
+  document.querySelectorAll('[data-page]').forEach(p => { p.hidden = p.dataset.page !== name; });
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  window.scrollTo(0, 0);
 }
-function setTarget(k) { if (k !== native) { target = k; persist(); render(); } }
 function persist() {
   try { localStorage.setItem('aepmini_guide_state', JSON.stringify({ guideLang, native, target })); } catch (e) {}
 }
+function update() { persist(); render(); }
 
-function copyInstructions() {
-  const tx = T[guideLang];
-  const text = buildCI(native, target);
-  const btn = document.getElementById('copy-btn');
+function copyPrompt() {
+  const tx = T[guideLang], text = promptText(), btn = $('copy-btn');
   const done = () => {
-    btn.classList.add('copied');
-    btn.innerHTML = '<span>&#x2713;</span>&nbsp;' + tx.copied;
-    setTimeout(() => {
-      btn.classList.remove('copied');
-      btn.innerHTML = '<span>&#x2398;</span>&nbsp;' + tx.copyBtn;
-    }, 1800);
+    btn.classList.add('done'); btn.textContent = tx.copied;
+    setTimeout(() => { btn.classList.remove('done'); btn.textContent = T[guideLang].copyBtn; }, 2500);
   };
-  const fallbackCopy = () => {
+  const fallback = () => {
     const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) { alert(tx.copyFail); }
-    document.body.removeChild(ta);
+    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (ok) done(); else btn.textContent = tx.copyFail;
   };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
-  } else {
-    fallbackCopy();
-  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback);
+  else fallback();
 }
 
 // ---- 初期化（URLパラメータ > localStorage > 既定値） ----
@@ -806,22 +480,23 @@ function copyInstructions() {
   if (q.get('native') === 'ja' || q.get('native') === 'en') native = q.get('native');
   if (q.get('target') in TARGETS) target = q.get('target');
   if (target === native) target = native === 'ja' ? 'en' : 'ja';
+
   window.addEventListener('DOMContentLoaded', () => {
-    // イベントデリゲーション（ピルはrenderで再生成されるためコンテナ側で拾う）
-    document.querySelector('.glang-bar').addEventListener('click', e => {
-      const b = e.target.closest('.glang-pill');
-      if (b) setGuideLang(b.dataset.glang);
+    $('glang-btn').addEventListener('click', () => { guideLang = guideLang === 'ja' ? 'en' : 'ja'; update(); });
+    $('native-select').addEventListener('change', e => {
+      native = e.target.value;
+      if (target === native) target = native === 'ja' ? 'en' : 'ja'; // 母語と学ぶ言語は同じにしない
+      update();
     });
-    document.getElementById('native-pills').addEventListener('click', e => {
-      const b = e.target.closest('button[data-native]');
-      if (b) setNative(b.dataset.native);
+    $('target-select').addEventListener('change', e => { target = e.target.value; update(); });
+    document.querySelector('.tabs').addEventListener('click', e => {
+      const b = e.target.closest('[data-tab]');
+      if (b) showTab(b.dataset.tab);
     });
-    document.getElementById('target-pills').addEventListener('click', e => {
-      const b = e.target.closest('button[data-target]');
-      if (b) setTarget(b.dataset.target);
-    });
-    document.getElementById('copy-btn').addEventListener('click', copyInstructions);
+    $('copy-btn').addEventListener('click', copyPrompt);
     render();
+    const h = location.hash.slice(1);
+    showTab(document.querySelector(`[data-tab="${CSS.escape(h)}"]`) ? h : 'use');
   });
 })();
 </script>
