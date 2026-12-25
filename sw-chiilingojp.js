@@ -4,7 +4,8 @@
 // v4: chiilingo と同じデザイン（chiilingo-theme.css / chiilingo-theme.js）を適用
 // v5: 単語番号の重なりを修正、ホーム・設定・単語追加を簡単に
 // v6: 操作ボタンを画面の下の決まった位置に統一
-const CACHE = 'chiilingojp-v6';
+// v7: 配色を全ページ共通（緑の背景＋黄色のボタン）に変更
+const CACHE = 'chiilingojp-v7';
 const ASSETS = ['./chiilingojp.html', './lingo-core.js', './lingo.css', './chiilingo-theme.css', './chiilingo-theme.js'];
 
 // インストール: 本体とコアをプリキャッシュ（失敗しても SW 自体は継続）

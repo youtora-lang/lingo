@@ -5,7 +5,7 @@
   "scope": "./chiilingo.html",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#DDEEF8",
+  "theme_color": "#00A786",
   "icons": [
     {
       "src": "./chiilingo-icon-1024.png",

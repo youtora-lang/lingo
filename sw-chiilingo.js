@@ -8,7 +8,8 @@
 // v8: テーマを lingo シリーズ4アプリ共通に変更（chiilingo の見た目は同じ）
 // v9: 単語番号の重なりを修正、ホーム・設定・単語追加を簡単に
 // v10: 操作ボタンを画面の下の決まった位置に統一
-const CACHE = 'chiilingo-v10';
+// v11: 配色を全ページ共通（緑の背景＋黄色のボタン）に変更
+const CACHE = 'chiilingo-v11';
 const ASSETS = ['./chiilingo.html', './lingo-core.js', './lingo.css', './chiilingo-theme.css', './chiilingo-theme.js'];
 
 // インストール: 本体とコアをプリキャッシュ（失敗しても SW 自体は継続）

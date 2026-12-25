@@ -35,11 +35,11 @@
     }
   }
 
-  // ステータスバーの色を、表示中ページのテーマ色に合わせる
+  // ステータスバーの色を、背景色に合わせる
   function syncThemeColor(){
     const m=document.querySelector('meta[name="theme-color"]');
     if(!m)return;
-    const c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    const c=getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
     if(c&&m.content!==c)m.content=c;
   }
 

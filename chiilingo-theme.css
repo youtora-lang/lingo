@@ -1,8 +1,7 @@
 /* ============================================================
    chiilingo-theme.css — chiilingo のデザイン。lingo シリーズ4アプリ共通（lingo.css の後に読み込む）
    AEP Score Chart の雰囲気に合わせたテーマ。
-   ページごとに1色のテーマ（AEPの A1〜C2 カードのように）。1ページで使う色は
-   「その色の濃淡 + 白 + 墨色（太い枠線）」だけ。正解/不正解の緑・オレンジは判定表示だけに使う。
+   配色は全ページ共通：緑の背景に、白いカード・黄色のボタン・赤の差し色・墨色の太い線。
    絵文字は chiilingo-theme.js で取り除き、必要な所は下の線画アイコンで置き換える。
    4アプリの html がすべて読み込むので、ここを直すと全アプリに反映される。
    機能・画面構造は lingo-core.js のまま（ここでは見た目だけを上書き）。
@@ -17,50 +16,27 @@
   --gold-lt:var(--accent);--gold-bg:var(--tint);
   --accent-green:var(--accent-deep);--accent-mustard:var(--accent);--accent-pink:var(--tint-deep);
   --bg-deep:var(--tint-deep);
-  /* 正解・不正解だけは意味のある色として残す（彩度控えめ） */
-  --correct:#5FA86A;--correct-pale:#E1F1E1;
-  --wrong:#DE7356;--wrong-pale:#FBE6DE;
   --line:2.5px;--radius-lg:24px;--radius-md:16px;
   --num-font:'Fredoka','Nunito',sans-serif;
-  /* 既定（ホーム）＝水色、差し色＝黄 */
-  --bg:#DDEEF8;--tint:#C3E0F2;--tint-deep:#96C8E8;--accent:#4FA0D6;--accent-deep:#2A6E9E;--on-accent:#FFFFFF;
-  --pop:#E0B53F;--pop-deep:#8A6A12;--on-pop:#2B2B2B;--pop-lt:#F6EED2;
+  /* ── 配色（全ページ共通） ──
+     緑=背景、白=カード、黄=主役のボタン・選択中、赤=小さな差し色、墨=線と文字。
+     --page はページの背景。--bg / --tint / --pop-lt はカードの中の淡い面に使う */
+  --page:#00A786;--page-deep:#008A70;
+  --bg:#FFF7E1;--tint:#FDE7AE;--tint-deep:#F9C653;
+  --accent:#00A786;--accent-deep:#006B57;--on-accent:#FFFFFF;
+  --pop:#F9C653;--pop-deep:#8A6410;--on-pop:#2B2B2B;--pop-lt:#FFF2CF;
+  --spot:#EC5B40;
+  /* 正解=緑、不正解=赤（配色の中の色をそのまま使う） */
+  --correct:#00A786;--correct-pale:#D8F2EA;
+  --wrong:#EC5B40;--wrong-pale:#FCE2DB;
 }
-
-/* ── ページごとのテーマ色と差し色（AEPスコアチャートと同じく、補色寄りの1色を差し色に） ──
-   ホーム=水色/黄  レポート=オレンジ/緑  単語一覧=黄/青  設定=緑/オレンジ
-   フラッシュ=紫/赤  4択=黄/青  スペリング=ピンク/紫
-   差し色の使い所：ピルのドット・進捗バー・メインのボタン・今日の棒・習熟ドット・選択中のトグル
-   差し色の薄い色（--pop-lt）：各ページに1〜2か所だけ置く（下の「差し色の薄い色」の節）
-   結果画面（いい調子！など）=青/黄 */
-:root:has(#reportScreen.active){
-  --bg:#F8E9DA;--tint:#F1D3B5;--tint-deep:#E8B485;--accent:#E08A3C;--accent-deep:#A35A17;--on-accent:#FFFFFF;
-  --pop:#5FA05A;--pop-deep:#3D7139;--on-pop:#FFFFFF;--pop-lt:#E1EEDC;}
-:root:has(#wordlistScreen.active){
-  --bg:#F6EED2;--tint:#EEDFA8;--tint-deep:#E2C977;--accent:#E0B53F;--accent-deep:#8A6A12;--on-accent:#2B2B2B;
-  --pop:#4A8BC7;--pop-deep:#2D6098;--on-pop:#FFFFFF;--pop-lt:#DCE8F5;}
-:root:has(#settingsScreen.active){
-  --bg:#E1EEDC;--tint:#CCE3C4;--tint-deep:#A6CD98;--accent:#5FA05A;--accent-deep:#3D7139;--on-accent:#FFFFFF;
-  --pop:#E08A3C;--pop-deep:#A35A17;--on-pop:#FFFFFF;--pop-lt:#F8E9DA;}
-:root:has(#fcScreen.active){
-  --bg:#E9E1F1;--tint:#D7C8E8;--tint-deep:#BCA3D9;--accent:#9468C2;--accent-deep:#64408F;--on-accent:#FFFFFF;
-  --pop:#D95F5B;--pop-deep:#9C3A38;--on-pop:#FFFFFF;--pop-lt:#F9E3E1;}
-:root:has(#quizScreen.active){
-  --bg:#F6EED2;--tint:#EEDFA8;--tint-deep:#E2C977;--accent:#E0B53F;--accent-deep:#8A6A12;--on-accent:#2B2B2B;
-  --pop:#4A8BC7;--pop-deep:#2D6098;--on-pop:#FFFFFF;--pop-lt:#DCE8F5;}
-:root:has(#spellScreen.active){
-  --bg:#F8E2E6;--tint:#F0C9D0;--tint-deep:#E3A0AC;--accent:#D9607A;--accent-deep:#9C3A4F;--on-accent:#FFFFFF;
-  --pop:#9468C2;--pop-deep:#64408F;--on-pop:#FFFFFF;--pop-lt:#E9E1F1;}
-:root:has(#sessResultScreen.active){
-  --bg:#DCE8F5;--tint:#C3D8EF;--tint-deep:#97BCE3;--accent:#3F7FC4;--accent-deep:#24578F;--on-accent:#FFFFFF;
-  --pop:#E0B53F;--pop-deep:#8A6A12;--on-pop:#2B2B2B;--pop-lt:#F6EED2;}
 
 /* lingo.css は :root{ ... } の中に入れ子で書かれているため、同じ詳細度で後勝ちにする */
 :root{
 
-body{background:var(--bg);transition:background 0.25s;}
+body{background:var(--page);}
 body::before{display:none;}
-@media(min-width:600px){body{background:var(--tint);}.screen{background:var(--bg);}}
+@media(min-width:600px){body{background:var(--page-deep);}.screen{background:var(--page);}}
 
 /* ── 共通：袋文字の数字（AEPのスコア風） ── */
 .stat-val,.report-stat-val,.sess-score,#ticketCountDisplay{
@@ -81,15 +57,15 @@ body::before{display:none;}
 /* ── タイトル：ドット付きのピル ── */
 .app-title-wrap{margin-bottom:22px;}
 .title-dot{display:none;}
-.app-title{background:var(--accent);border:var(--line) solid var(--border);color:var(--on-accent);
+.app-title{background:var(--pop);border:var(--line) solid var(--border);color:var(--on-pop);
   padding:6px 18px;letter-spacing:0.12em;gap:10px;}
 .app-title::before,.app-title::after,.gold-tag::before,.gold-tag::after,.phrase-label::before,.phrase-label::after{
-  content:'';width:8px;height:8px;border-radius:50%;border:2px solid var(--border);background:var(--pop);flex-shrink:0;}
+  content:'';width:8px;height:8px;border-radius:50%;border:2px solid var(--border);background:var(--spot);flex-shrink:0;}
 
 /* ── ラベルのピル（カード上のタグ） ── */
 .gold-tag{display:inline-flex;align-items:center;gap:7px;background:var(--tint);border:2px solid var(--border);
   color:var(--ink);font-size:11px;padding:3px 10px;letter-spacing:0.04em;}
-.gold-tag::before,.gold-tag::after{width:6px;height:6px;border-width:1.5px;background:var(--pop);}
+.gold-tag::before,.gold-tag::after{width:6px;height:6px;border-width:1.5px;background:var(--spot);}
 #fcTagBack{background:#fff!important;border-color:var(--border)!important;color:var(--ink)!important;}
 
 /* ── Phrase of the Day ── */
@@ -99,7 +75,7 @@ body::before{display:none;}
 .phrase-label{position:absolute;top:-15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;
   background:var(--card);border:var(--line) solid var(--border);border-radius:99px;padding:4px 14px;
   color:var(--ink);font-size:10px;letter-spacing:0.14em;white-space:nowrap;}
-.phrase-label::before,.phrase-label::after{width:6px;height:6px;border-width:1.5px;background:var(--pop);}
+.phrase-label::before,.phrase-label::after{width:6px;height:6px;border-width:1.5px;background:var(--spot);}
 .phrase-actions{position:absolute;top:10px;right:12px;}
 .phrase-icon-btn{width:32px;height:32px;border:2px solid var(--border);background:var(--card);color:var(--ink);}
 .phrase-icon-btn:active{background:var(--tint-deep);}
@@ -114,11 +90,11 @@ body::before{display:none;}
 .ticket-title{color:var(--ink);}
 .ticket-sub{color:var(--ink-mid);}
 
-/* ── スタッツ（AEPのTOEIC枠風：白地＋青の破線） ── */
+/* ── スタッツ（白地＋墨色の線） ── */
 .stat-grid{gap:12px;}
 .stat-card,.stat-card.hl,.stat-card.hl-gold,
 .report-stat,.report-stat.hl,.report-stat.hl2,.report-stat.hl3,.report-stat.hl4{
-  background:var(--card);border:var(--line) dashed var(--accent);border-radius:var(--radius-md);
+  background:var(--card);border:var(--line) solid var(--border);border-radius:var(--radius-md);
   text-align:center;padding:12px 10px 11px;}
 .stat-card .stat-label,.stat-card.hl .stat-label,.stat-card.hl-gold .stat-label,
 .report-stat .report-stat-label,.report-stat[class*=hl] .report-stat-label{color:var(--ink);opacity:0.75;}
@@ -133,8 +109,8 @@ body::before{display:none;}
 .section-title,.report-graph-title{color:var(--ink);opacity:0.8;letter-spacing:0.08em;}
 .prog-key{color:var(--ink);}
 .prog-bar{height:12px;background:var(--card);border:2px solid var(--border);}
-.fill-master{background:var(--accent-deep);}
-.fill-learning{background:var(--accent);}
+.fill-master{background:var(--accent);}
+.fill-learning{background:var(--pop);}
 .fill-new{background:var(--tint-deep);}
 
 /* ── モード選択・スタート ── */
@@ -144,10 +120,10 @@ body::before{display:none;}
 .start-btn{background:var(--pop);color:var(--on-pop);border:var(--line) solid var(--border);border-radius:18px;letter-spacing:0.04em;}
 
 /* ── セッション画面のヘッダー ── */
-.fc-header{background:var(--bg);border-bottom:none;padding:14px 16px 6px;}
+.fc-header{background:var(--page);border-bottom:none;padding:14px 16px 6px;}
 .fc-title{letter-spacing:0.06em;}
 .fc-close{border:2px solid var(--border);background:var(--card);color:var(--ink);}
-.prog-wrap{background:var(--bg);border-bottom:none;padding:6px 16px 4px;}
+.prog-wrap{background:var(--page);border-bottom:none;padding:6px 16px 4px;}
 .prog-bar-thin{height:12px;background:var(--card);border:2px solid var(--border);}
 .prog-bar-fill{background:var(--pop);}
 .prog-nums{color:var(--ink-mid);}
@@ -209,10 +185,10 @@ body::before{display:none;}
 #wlSearchInput,#wlSortSelect{border-width:var(--line)!important;border-radius:14px!important;}
 .wl-filter{border:2px solid var(--border);}
 .wl-filter.active{background:var(--pop);color:var(--on-pop);border-color:var(--border);}
-.wf-master,.wi-master{background:var(--accent-deep);}
-.wf-learning,.wi-learning{background:var(--accent);}
-.wf-new,.wi-new{background:var(--tint-deep);border:1.5px solid var(--accent);}
-.wl-filter.active .wf-dot{border:1.5px solid var(--card);}
+.wf-dot,.wi-dot{border:1.5px solid var(--border);}
+.wf-master,.wi-master{background:var(--accent);}
+.wf-learning,.wi-learning{background:var(--pop);}
+.wf-new,.wi-new{background:var(--card);}
 .word-item{border:2px solid var(--border);border-radius:var(--radius-md);}
 .wi-toggle{border:2px solid var(--border);background:var(--card);}
 .wi-toggle.on{background:var(--pop);color:var(--on-pop);border-color:var(--border);}
@@ -221,7 +197,7 @@ body::before{display:none;}
 .report-stat-row{gap:12px;}
 .report-bar-bg{background:var(--bg);border-radius:8px;}
 .report-bar-fill{background:var(--accent);border-radius:8px 8px 0 0;}
-.report-bar-fill.today{background:var(--pop);}
+.report-bar-fill.today{background:var(--spot);}
 
 /* ── 設定 ── */
 .set-section-title{color:var(--ink);opacity:0.7;padding-left:4px;}
@@ -278,8 +254,8 @@ body::before{display:none;}
 .prog-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
 .prog-legend b{color:var(--ink);}
 .prog-legend span::before{content:'';width:10px;height:10px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;background:var(--card);}
-.prog-legend .lg-master::before{background:var(--accent-deep);}
-.prog-legend .lg-learning::before{background:var(--accent);}
+.prog-legend .lg-master::before{background:var(--accent);}
+.prog-legend .lg-learning::before{background:var(--pop);}
 /* 設定の「その他」（畳んだ部分） */
 .set-more{margin-bottom:12px;}
 .set-more summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;background:var(--card);border:var(--line) solid var(--border);border-radius:20px;padding:14px 16px;font-size:calc(var(--fs-other) - 1px);font-weight:900;color:var(--ink);}
@@ -290,7 +266,7 @@ body::before{display:none;}
 
 
 /* ── 差し色の薄い色（--pop-lt）を、各ページに1〜2か所だけ置く ──
-   メインの色・デザインは変えず、面の一部だけを差し色の薄い色にする（入れすぎない） */
+   カードの中の一部だけに置く（入れすぎない） */
 /* ホーム：今日のフレーズの例文（左右対称の場所だけに置く） */
 .phrase-ex,.phrase-ex-jp{background:var(--pop-lt);}
 /* レポート：グラフの空き部分 */
@@ -310,9 +286,9 @@ body::before{display:none;}
 /* ── スクロールしても上に固定する部分 ──
    ホーム：一番上の「chiilingo」/ 単語一覧：検索窓と絞り込みボタン（.wl-sticky は chiilingo-theme.js で作る）
    本文の箱（.dash-body / .wl-body）の中でスクロールし、その上端に固定する */
-#dashScreen .app-title-wrap{position:sticky;top:-18px;z-index:6;background:var(--bg);
+#dashScreen .app-title-wrap{position:sticky;top:-18px;z-index:6;background:var(--page);
   margin:-18px -16px 22px;padding:14px 16px 10px;}
-.wl-sticky{position:sticky;top:-18px;z-index:6;background:var(--bg);
+.wl-sticky{position:sticky;top:-18px;z-index:6;background:var(--page);
   margin:-18px -16px 12px;padding:14px 16px 2px;}
 
 
@@ -330,12 +306,12 @@ body::before{display:none;}
 .main-btn,.start-btn,.dock .s-btn,.dock .action-btn{height:56px;padding:0 10px;font-family:inherit;font-size:calc(var(--fs-other) + 1px);font-weight:900;border:var(--line) solid var(--border);border-radius:18px;cursor:pointer;}
 .main-btn{width:100%;background:var(--pop);color:var(--on-pop);transition:none;}
 .main-btn:active{transform:translateY(2px);}
-.main-btn:disabled{background:var(--card);color:var(--ink-lt);border-color:var(--tint-deep);cursor:default;transform:none;}
+.main-btn:disabled{background:rgba(255,255,255,0.6);color:var(--ink-mid);border-color:var(--ink-mid);cursor:default;transform:none;}
 .dock .s-btn{flex:1 0 56px;background:var(--card);color:var(--ink-mid);}
 .dock .s-btn:disabled{opacity:0.4;cursor:default;}
 .dock .speak-btn{position:static;width:56px;height:56px;border-width:var(--line)!important;border-radius:18px;flex-shrink:0;}
 .dock .speak-btn::before{width:24px;height:24px;}
-.dock .speak-btn:disabled{opacity:0.3;cursor:default;}
+.dock .speak-btn:disabled{opacity:0.45;cursor:default;}
 .dock .action-row{gap:10px;transition:none;}
 .dock .mode-row{margin:0;}
 .dock .mode-btn{padding:8px 6px;}
@@ -348,7 +324,7 @@ body::before{display:none;}
 .ex-area-front,.ex-area-back{height:auto!important;min-height:64px;}
 .quiz-question{flex:1 1 0;min-height:190px;height:auto;max-height:340px;}
 .quiz-choices{margin-top:auto;}
-#spellFeedback{text-align:center;font-size:calc(var(--fs-other) + 1px);font-weight:900;overflow-wrap:anywhere;}
+#spellFeedback{align-self:center;max-width:100%;background:var(--card);border:2px solid var(--border);border-radius:16px;padding:6px 18px;text-align:center;font-size:calc(var(--fs-other) + 1px);font-weight:900;overflow-wrap:anywhere;}
 #spellFeedback:empty{display:none;}
 #spellInput{width:100%;height:52px;padding:0 14px;border-radius:var(--radius-md);font-family:inherit;font-size:max(16px,var(--fs-other));background:var(--card);color:var(--ink);outline:none;}
 .sess-result{padding-bottom:12px;}
@@ -360,7 +336,8 @@ body::before{display:none;}
 /* 縦が短い画面：4択がスクロールなしで収まるように、例文をしまって詰める */
 @media(max-height:680px){.quiz-choices{gap:7px;}.quiz-choice{padding:9px 14px;}}
 @media(max-height:620px){
-  #quizScreen .quiz-question{min-height:112px;padding:10px 16px;}
+  #quizScreen .quiz-question{min-height:96px;padding:8px 16px;}
+  #quizScreen .quiz-choice{padding:7px 14px;}
   #quizExArea{display:none!important;}
 }
 /* キーボード表示中：タブと例文をしまい、答える場所を広く取る */
@@ -372,5 +349,14 @@ body.kb-open .fc-header{padding-top:8px;}
 body.kb-open .prog-nums{display:none;}
 body.kb-open .card-area{padding-top:4px;}
 body.kb-open .dock{padding-bottom:10px;}
+
+
+/* ── 緑の背景にじかに置く文字は、読みやすいように墨色にする ── */
+.prog-nums,.set-section-title,.missed-section-title,.report-no-data,.report-week,.sess-sub,
+.set-body > div[style*="text-align:center"],#wordListItems > div[style]{color:var(--ink)!important;opacity:1;}
+.prog-nums{font-weight:900;}
+.prog-nums .counter-row{background:var(--card);border:2px solid var(--border);border-radius:99px;padding:2px 12px;}
+.prog-nums .counter{color:var(--ink);}
+.prog-nums{margin-top:8px;}
 
 }
