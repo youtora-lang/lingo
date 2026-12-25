@@ -15,7 +15,7 @@
 // ============================================================
 
 const CFG=window.LINGO_CONFIG;
-const CORE_VERSION='2026-07-05 19:23';
+const CORE_VERSION='2026-12-25 23:52';
 // 表示名から suffix（lingo / lingojp）を取り除くための正規表現
 const SUFFIX_RE=new RegExp(CFG.suffix+'$','i');
 
@@ -33,9 +33,8 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   ticketBannerSub:x=>`残り${x}枚 ／ 再開することに意義がある 🌱`,
   ticketCount:x=>`${x}枚`,
   ticketUnknown:'？枚',
-  statUnitMastered:'語 定着済み',statUnitStreak:'日連続',
+  statUnitStreak:'日連続',
   sectionProgress:'全体進捗',
-  progKeyMaster:'✓ 定着済み',progKeyLearning:'🟡 学習中',progKeyNew:'🔵 未学習',
   modeFlash:'フラッシュ',modeQuiz:'4択クイズ',modeSpell:'スペリング',
   startSession:'セッションを始める →',
   toastAddWords:'⚠️ 語彙を追加してください',
@@ -86,20 +85,16 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   wiMetaMastered:'定着済み',wiMetaLearning:m=>`${m}回正解`,wiMetaNew:'未学習',
   toastExcluded:'除外しました',toastUnexcluded:'除外を解除しました',
   // 設定
-  secApp:'アプリ設定',
   appNameLabel:'アプリ名',appNameSub:`「〇〇${cfg.suffix}」の〇〇部分を入力`,
-  fontSizeLabel:'文字サイズ',fontSizeSub:'スコープごとに個別設定。「アプリ全体」を選ぶと他は無効になります。',
-  fsScopeGlobal:'アプリ全体',fsScopeCard:'カード内',fsScopeChoice:'4択選択肢',fsScopeWl:'単語一覧',fsScopeOther:'その他',
-  fsS:'小',fsM:'中',fsL:'大',fsCustom:'個別',
-  secStudy:'学習設定',
+  fontSizeLabel:'文字サイズ',
+  fsS:'小',fsM:'中',fsL:'大',
+  secStudy:'学習設定',secMore:'その他（バックアップなど）',
   directionLabel:'出題方向',directionSub:'表面に出す言語',
-  dailyGoalLabel:'1日の目標語数',dailyGoalSub:'ダッシュボードのスタートボタンに表示',
   sessionSizeLabel:'1セッションの出題数',sessionSizeSub:'1回に出題される語数',
-  autoSpeakLabel:'カード表示時に読み上げ',autoSpeakSub:'英→日のフラッシュ・4択のみ',
+  autoSpeakLabel:'カード表示時に読み上げ',autoSpeakSub:`${t}→${n}のフラッシュ・4択のみ`,
   optOff:'オフ',optOn:'オン',
   secAddWords:'語彙を追加',
-  addWordsNote:'AEPの出力JSONをそのまま貼り付けてください。<br><span style="color:var(--ink-lt);">id・numは自動生成。同じ単語は上書きされます。</span>',
-  addWordsPlaceholder:'[{"w":"catch a cold","jp":"風邪をひく",...}]',
+  addWordsNote:'1行に1語、「単語、訳」の形で貼り付けてください。<br><span style="color:var(--ink-lt);">AEPの出力JSONもそのまま使えます。同じ単語は上書きされます。</span>',
   btnAddWords:'➕ 追加する',btnReplaceAll:'全置換',
   wordsCount:x=>`現在 ${x}語 登録中`,
   wordsNone:'（語彙未登録）',
@@ -108,6 +103,8 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   toastEmptyText:'⚠️ テキストが空です',
   toastBadJson:'⚠️ JSONの形式が正しくありません',
   toastNeedArray:'⚠️ 配列形式で入力してください',
+  toastBadLines:'「単語、訳」の形で入力してください',
+  toastSkippedLines:x=>`／読み取れない${x}行を残しました`,
   secTickets:'🎟️ 特別休暇チケット',
   ticketInfoHtml:`<strong>3日続けると「特別休暇チケット」が1枚もらえます。</strong><br>
         チケットは持ち越せるので、連休も取れます。<br><br>
@@ -150,9 +147,8 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   ticketBannerSub:x=>`Left: ${x} ticket(s) ／ Starting again is what counts 🌱`,
   ticketCount:x=>`${x} ticket(s)`,
   ticketUnknown:'? ticket(s)',
-  statUnitMastered:'words mastered',statUnitStreak:'day streak',
+  statUnitStreak:'day streak',
   sectionProgress:'Progress',
-  progKeyMaster:'✓ Mastered',progKeyLearning:'🟡 Learning',progKeyNew:'🔵 New',
   modeFlash:'Flash',modeQuiz:'Quiz',modeSpell:'Spelling',
   startSession:'Start Session →',
   toastAddWords:'⚠️ Please add words first',
@@ -198,27 +194,21 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   wlSearchPlaceholder:'Search words...',
   wlFilterAll:'All',wlFilterMaster:'Mastered',wlFilterLearning:'Learning',wlFilterNew:'New',wlFilterExcluded:'Skip',
   sortNumAsc:'Added order',sortNumDesc:'Newest first',sortStatusMaster:'Mastered→New',sortStatusNew:'New→Mastered',
-  // ※以下2つと除外トーストは旧chiilingojpで未翻訳（日本語のまま）だった。
-  //   挙動維持のため意図的にそのままにしている。英訳するならここを直すだけ。
-  wlEmptySearch:q=>`「${q}」に一致する単語はありません`,
-  wlEmpty:'単語がありません',
+  wlEmptySearch:q=>`No words match "${q}"`,
+  wlEmpty:'No words yet',
   wiMetaMastered:'Mastered',wiMetaLearning:m=>`${m} correct`,wiMetaNew:'New',
-  toastExcluded:'除外しました',toastUnexcluded:'除外を解除しました',
+  toastExcluded:'Skipped',toastUnexcluded:'Back in rotation',
   // settings
-  secApp:'App Settings',
-  appNameLabel:'App Name',appNameSub:`Prefix for "〇〇${cfg.suffix}"`,
-  fontSizeLabel:'Font Size',fontSizeSub:'Per-scope settings. "All" overrides others.',
-  fsScopeGlobal:'All',fsScopeCard:'Card',fsScopeChoice:'Choice',fsScopeWl:'Words',fsScopeOther:'Other',
-  fsS:'S',fsM:'M',fsL:'L',fsCustom:'Custom',
-  secStudy:'Study Settings',
+  appNameLabel:'App Name',appNameSub:`The part before "${cfg.suffix}"`,
+  fontSizeLabel:'Font Size',
+  fsS:'S',fsM:'M',fsL:'L',
+  secStudy:'Study Settings',secMore:'More (name, tickets, backup, reset)',
   directionLabel:'Direction',directionSub:'Language shown on front',
-  dailyGoalLabel:'Daily Goal',dailyGoalSub:'Shown on the start button',
   sessionSizeLabel:'Session Size',sessionSizeSub:'Words per session',
   autoSpeakLabel:'Auto-speak',autoSpeakSub:'Flash & Quiz (target→native only)',
   optOff:'Off',optOn:'On',
   secAddWords:'Add Words',
-  addWordsNote:'Paste JSON data here.<br><span style="color:var(--ink-lt);">IDs are auto-generated. Duplicates will be overwritten.</span>',
-  addWordsPlaceholder:'[{"w":"こんにちは","jp":"Hello",...}]',
+  addWordsNote:'One word per line: word, meaning<br><span style="color:var(--ink-lt);">AEP JSON output works too. Duplicates will be overwritten.</span>',
   btnAddWords:'➕ Add',btnReplaceAll:'Replace All',
   wordsCount:x=>`Total: ${x} words`,
   wordsNone:'(no words yet)',
@@ -227,6 +217,8 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   toastEmptyText:'⚠️ Nothing to import',
   toastBadJson:'⚠️ Invalid JSON format',
   toastNeedArray:'⚠️ Please enter an array',
+  toastBadLines:'Please use: word, meaning',
+  toastSkippedLines:x=>` / ${x} unreadable line(s) left in the box`,
   secTickets:'🎟️ Rest Tickets',
   ticketInfoHtml:`<strong>Study 3 days in a row to earn 1 Rest Ticket.</strong><br>
         Tickets carry over, so you can take multiple days off.<br><br>
@@ -262,6 +254,9 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
 };},
 };
 const T=STRINGS[CFG.uiLang](CFG);
+// 語彙追加欄の記入例（学習言語ごと）
+const ADD_SAMPLE=({'en-US':'catch a cold、風邪をひく\nborrow、借りる','fr-FR':'bonjour、こんにちは\nmerci、ありがとう',
+  'ko-KR':'사랑、愛\n학교、学校','ja-JP':'こんにちは, hello\n水, water'})[CFG.ttsLang]||'';
 
 // ============================================================
 // 2. 画面HTML（旧 chiilingo.html の <body> をテンプレート化したもの）
@@ -282,6 +277,21 @@ function renderBodyHTML(){return `
       <div class="title-dot"></div>
     </div>
 
+    <div class="mode-row">
+      <button class="mode-btn selected" id="modeFlash" onclick="selectMode('flash',this)"><span class="mode-icon">📇</span>${T.modeFlash}</button>
+      <button class="mode-btn" id="modeQuiz" onclick="selectMode('quiz',this)"><span class="mode-icon">🔤</span>${T.modeQuiz}</button>
+      <button class="mode-btn" id="modeSpell" onclick="selectMode('spell',this)"><span class="mode-icon">✏️</span>${T.modeSpell}</button>
+    </div>
+    <button class="start-btn" id="startSessionBtn" onclick="startSession()">${T.startSession}</button>
+
+    <div class="ticket-banner" id="ticketBanner" style="display:none">
+      <div class="ticket-emoji">🎟️</div>
+      <div class="ticket-text">
+        <div class="ticket-title" id="ticketTitle">${T.ticketBannerTitleShort}</div>
+        <div class="ticket-sub" id="ticketSub">${T.ticketBannerSub(0)}</div>
+      </div>
+    </div>
+
     <div class="phrase-card">
       <div class="phrase-header">
         <span class="phrase-label">Phrase of the Day</span>
@@ -297,49 +307,21 @@ function renderBodyHTML(){return `
       <div class="phrase-ex-jp" id="phraseExJp"></div>
     </div>
 
-    <div class="ticket-banner" id="ticketBanner" style="display:none">
-      <div class="ticket-emoji">🎟️</div>
-      <div class="ticket-text">
-        <div class="ticket-title" id="ticketTitle">${T.ticketBannerTitleShort}</div>
-        <div class="ticket-sub" id="ticketSub">${T.ticketBannerSub(0)}</div>
+    <div class="section-card prog-card">
+      <div class="prog-top">
+        <div class="section-title">${T.sectionProgress}</div>
+        <div class="streak-pill"><span id="streakCount">0</span> ${T.statUnitStreak}</div>
+      </div>
+      <div class="prog-bar prog-all">
+        <div class="prog-fill fill-master" id="progMasterFill" style="width:0%"></div>
+        <div class="prog-fill fill-learning" id="progLearningFill" style="width:0%"></div>
+      </div>
+      <div class="prog-legend">
+        <span class="lg-master">${T.wlFilterMaster} <b id="progMasterNum">0</b></span>
+        <span class="lg-learning">${T.wlFilterLearning} <b id="progLearningNum">0</b></span>
+        <span class="lg-new">${T.wlFilterNew} <b id="progNewNum">0</b></span>
       </div>
     </div>
-
-    <div class="stat-grid">
-      <div class="stat-card hl">
-        <div class="stat-label">MASTERED ✓</div>
-        <div class="stat-val" id="masteredCount">0</div>
-        <div class="stat-unit">${T.statUnitMastered}</div>
-      </div>
-      <div class="stat-card hl-gold">
-        <div class="stat-label">STREAK 🔥</div>
-        <div class="stat-val" id="streakCount">0</div>
-        <div class="stat-unit">${T.statUnitStreak}</div>
-      </div>
-    </div>
-
-    <div class="section-card">
-      <div class="section-title">${T.sectionProgress}</div>
-      <div class="prog-row">
-        <div class="prog-header"><span class="prog-key">${T.progKeyMaster}</span><span class="prog-num" id="progMasterNum">0/0</span></div>
-        <div class="prog-bar"><div class="prog-fill fill-master" id="progMasterFill" style="width:0%"></div></div>
-      </div>
-      <div class="prog-row" style="margin-top:10px">
-        <div class="prog-header"><span class="prog-key">${T.progKeyLearning}</span><span class="prog-num" id="progLearningNum">0/0</span></div>
-        <div class="prog-bar"><div class="prog-fill fill-learning" id="progLearningFill" style="width:0%"></div></div>
-      </div>
-      <div class="prog-row" style="margin-top:10px">
-        <div class="prog-header"><span class="prog-key">${T.progKeyNew}</span><span class="prog-num" id="progNewNum">0/0</span></div>
-        <div class="prog-bar"><div class="prog-fill fill-new" id="progNewFill" style="width:100%"></div></div>
-      </div>
-    </div>
-
-    <div class="mode-row">
-      <button class="mode-btn selected" id="modeFlash" onclick="selectMode('flash',this)"><span class="mode-icon">📇</span>${T.modeFlash}</button>
-      <button class="mode-btn" id="modeQuiz" onclick="selectMode('quiz',this)"><span class="mode-icon">🔤</span>${T.modeQuiz}</button>
-      <button class="mode-btn" id="modeSpell" onclick="selectMode('spell',this)"><span class="mode-icon">✏️</span>${T.modeSpell}</button>
-    </div>
-    <button class="start-btn" id="startSessionBtn" onclick="startSession()">${T.startSession}</button>
   </div>
 </div>
 
@@ -555,63 +537,6 @@ function renderBodyHTML(){return `
   </div>
   <div class="set-body">
 
-    <div class="set-section-title" style="margin-bottom:10px">${T.secApp}</div>
-    <div class="set-card">
-      <div class="set-row">
-        <div><div class="set-label">${T.appNameLabel}</div><div class="set-sub">${T.appNameSub}</div></div>
-        <div style="display:flex;align-items:center;gap:2px;">
-          <input class="set-input" type="text" id="appNameInput" placeholder="${CFG.appNameDefault}" style="min-width:120px;max-width:160px;text-align:right;" onchange="saveAppName(this.value)">
-          <span style="font-size:14px;font-weight:900;color:var(--ink-mid);">${CFG.suffix}</span>
-        </div>
-      </div>
-      <div class="set-row" style="flex-direction:column;align-items:stretch;gap:10px;border-bottom:none;padding-bottom:4px;">
-        <div><div class="set-label">${T.fontSizeLabel}</div><div class="set-sub">${T.fontSizeSub}</div></div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div class="fs-scope-row" id="fs-row-global">
-            <div class="fs-scope-label">${T.fsScopeGlobal}</div>
-            <div class="fs-selector">
-              <button class="fs-btn fs-global-btn" data-scope="global" data-fs="small" onclick="setFontSizeScope('global','small',this)">${T.fsS}</button>
-              <button class="fs-btn fs-global-btn active" data-scope="global" data-fs="medium" onclick="setFontSizeScope('global','medium',this)">${T.fsM}</button>
-              <button class="fs-btn fs-global-btn" data-scope="global" data-fs="large" onclick="setFontSizeScope('global','large',this)">${T.fsL}</button>
-              <button class="fs-btn fs-global-btn" data-scope="global" data-fs="off" onclick="setFontSizeScope('global','off',this)">${T.fsCustom}</button>
-            </div>
-          </div>
-          <div class="fs-scope-row fs-scope-btn" id="fs-row-card">
-            <div class="fs-scope-label">${T.fsScopeCard}</div>
-            <div class="fs-selector">
-              <button class="fs-btn" data-scope="card" data-fs="small" onclick="setFontSizeScope('card','small',this)">${T.fsS}</button>
-              <button class="fs-btn active" data-scope="card" data-fs="medium" onclick="setFontSizeScope('card','medium',this)">${T.fsM}</button>
-              <button class="fs-btn" data-scope="card" data-fs="large" onclick="setFontSizeScope('card','large',this)">${T.fsL}</button>
-            </div>
-          </div>
-          <div class="fs-scope-row fs-scope-btn" id="fs-row-choice">
-            <div class="fs-scope-label">${T.fsScopeChoice}</div>
-            <div class="fs-selector">
-              <button class="fs-btn" data-scope="choice" data-fs="small" onclick="setFontSizeScope('choice','small',this)">${T.fsS}</button>
-              <button class="fs-btn active" data-scope="choice" data-fs="medium" onclick="setFontSizeScope('choice','medium',this)">${T.fsM}</button>
-              <button class="fs-btn" data-scope="choice" data-fs="large" onclick="setFontSizeScope('choice','large',this)">${T.fsL}</button>
-            </div>
-          </div>
-          <div class="fs-scope-row fs-scope-btn" id="fs-row-wl">
-            <div class="fs-scope-label">${T.fsScopeWl}</div>
-            <div class="fs-selector">
-              <button class="fs-btn" data-scope="wl" data-fs="small" onclick="setFontSizeScope('wl','small',this)">${T.fsS}</button>
-              <button class="fs-btn active" data-scope="wl" data-fs="medium" onclick="setFontSizeScope('wl','medium',this)">${T.fsM}</button>
-              <button class="fs-btn" data-scope="wl" data-fs="large" onclick="setFontSizeScope('wl','large',this)">${T.fsL}</button>
-            </div>
-          </div>
-          <div class="fs-scope-row fs-scope-btn" id="fs-row-other">
-            <div class="fs-scope-label">${T.fsScopeOther}</div>
-            <div class="fs-selector">
-              <button class="fs-btn" data-scope="other" data-fs="small" onclick="setFontSizeScope('other','small',this)">${T.fsS}</button>
-              <button class="fs-btn active" data-scope="other" data-fs="medium" onclick="setFontSizeScope('other','medium',this)">${T.fsM}</button>
-              <button class="fs-btn" data-scope="other" data-fs="large" onclick="setFontSizeScope('other','large',this)">${T.fsL}</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="set-section-title" style="margin-bottom:10px">${T.secStudy}</div>
     <div class="set-card">
       <div class="set-row">
@@ -620,10 +545,6 @@ function renderBodyHTML(){return `
           <option value="en2jp">${T.tagT2N}</option>
           <option value="jp2en">${T.tagN2T}</option>
         </select>
-      </div>
-      <div class="set-row">
-        <div><div class="set-label">${T.dailyGoalLabel}</div><div class="set-sub">${T.dailyGoalSub}</div></div>
-        <input class="set-input" type="number" id="dailyGoalInput" min="1" max="200" placeholder="10" onchange="saveSetting('dailyGoal',parseInt(this.value)||10)">
       </div>
       <div class="set-row">
         <div><div class="set-label">${T.sessionSizeLabel}</div><div class="set-sub">${T.sessionSizeSub}</div></div>
@@ -636,18 +557,39 @@ function renderBodyHTML(){return `
           <option value="on">${T.optOn}</option>
         </select>
       </div>
+      <div class="set-row">
+        <div><div class="set-label">${T.fontSizeLabel}</div></div>
+        <div class="fs-selector">
+          <button class="fs-btn" data-scope="global" data-fs="small" onclick="setFontSizeScope('global','small',this)">${T.fsS}</button>
+          <button class="fs-btn active" data-scope="global" data-fs="medium" onclick="setFontSizeScope('global','medium',this)">${T.fsM}</button>
+          <button class="fs-btn" data-scope="global" data-fs="large" onclick="setFontSizeScope('global','large',this)">${T.fsL}</button>
+        </div>
+      </div>
     </div>
 
     <div class="set-section-title" style="margin-bottom:10px">${T.secAddWords}</div>
     <div class="set-card">
       <div class="set-note">${T.addWordsNote}</div>
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
-        <textarea class="modal-textarea" id="wordsImportTextarea" placeholder='${T.addWordsPlaceholder}' style="height:90px;margin-bottom:0;"></textarea>
+        <textarea class="modal-textarea" id="wordsImportTextarea" placeholder="${ADD_SAMPLE}" style="height:90px;margin-bottom:0;"></textarea>
         <div style="display:flex;gap:8px;">
           <button class="modal-btn modal-btn-primary" style="flex:2;" onclick="importWords('add')">${T.btnAddWords}</button>
           <button class="modal-btn modal-btn-cancel" style="flex:1;" onclick="importWords('reset')">${T.btnReplaceAll}</button>
         </div>
         <div style="font-size:11px;color:var(--ink-lt);font-weight:600;text-align:center;" id="wordsCountLabel"></div>
+      </div>
+    </div>
+
+    <details class="set-more" id="setMore">
+      <summary>${T.secMore}</summary>
+    <div class="set-section-title" style="margin-bottom:10px">${T.appNameLabel}</div>
+    <div class="set-card">
+      <div class="set-row">
+        <div><div class="set-sub">${T.appNameSub}</div></div>
+        <div style="display:flex;align-items:center;gap:2px;">
+          <input class="set-input" type="text" id="appNameInput" placeholder="${CFG.appNameDefault}" style="min-width:120px;max-width:160px;text-align:right;" onchange="saveAppName(this.value)">
+          <span style="font-size:14px;font-weight:900;color:var(--ink-mid);">${CFG.suffix}</span>
+        </div>
       </div>
     </div>
 
@@ -678,6 +620,8 @@ function renderBodyHTML(){return `
     <div class="set-card">
       <button class="reset-btn" onclick="confirmReset()">${T.btnResetAll}</button>
     </div>
+
+    </details>
 
     <div style="text-align:center;padding:16px 0 8px;font-size:11px;color:var(--ink-lt);font-weight:700;letter-spacing:0.06em;">
       <span id="lastUpdatedLabel">Last updated: ${CORE_VERSION} JST</span><br>
@@ -741,7 +685,27 @@ const LS={progress:CFG.prefix+'_progress',settings:CFG.prefix+'_settings',histor
 const WORDS_DEFAULT=[];
 function loadWords(){try{const s=localStorage.getItem(LS.words);return s?JSON.parse(s):WORDS_DEFAULT;}catch(e){return WORDS_DEFAULT;}}
 function saveWords(a){localStorage.setItem(LS.words,JSON.stringify(a));}
-function makeId(w){return w.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)+'_'+Date.now().toString(36).slice(-4);}
+// 文字・数字は言語を問わず残し、usedIds と重ならない番号にする
+// （以前はハングルや日本語が消え、同時に追加した単語がすべて同じ番号になっていた）
+function makeId(w,usedIds=new Set()){
+  const base=w.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'_').replace(/^_|_$/g,'').slice(0,40)+'_'+Date.now().toString(36).slice(-4);
+  let id=base,n=2;while(usedIds.has(id))id=base+'_'+n++;
+  usedIds.add(id);return id;
+}
+// 番号が重なっている単語に新しい番号を振り直す。混ざった学習記録は分けられないので未学習に戻す。
+// 単語・例文・学習履歴（連続日数）・チケットはそのまま。直す前の単語と記録は {prefix}_before_idfix に控える。
+function repairDuplicateIds(){
+  const count={};WORDS.forEach(w=>{count[w.id]=(count[w.id]||0)+1;});
+  const dup=new Set(Object.keys(count).filter(id=>count[id]>1));
+  if(!dup.size)return;
+  const prog=loadProgress();
+  const backup=CFG.prefix+'_before_idfix';
+  try{if(!localStorage.getItem(backup))localStorage.setItem(backup,JSON.stringify({words:WORDS,progress:prog}));}catch(e){}
+  const usedIds=new Set(Object.keys(count));
+  WORDS=WORDS.map(w=>dup.has(String(w.id))?{...w,id:makeId(w.w,usedIds)}:w);
+  dup.forEach(id=>{delete prog[id];});
+  saveWords(WORDS);saveProgress(prog);
+}
 let WORDS=loadWords();
 
 // 設定
@@ -993,14 +957,12 @@ function updateDash(){
   const lc=WORDS.filter(w=>getStatus(w.id,prog)==='learning').length;
   const nc=WORDS.filter(w=>getStatus(w.id,prog)==='new').length;
   checkAndUseTicket();
-  document.getElementById('masteredCount').textContent=mc;
   document.getElementById('streakCount').textContent=getStreak();
-  document.getElementById('progMasterNum').textContent=`${mc}/${total}`;
-  document.getElementById('progLearningNum').textContent=`${lc}/${total}`;
-  document.getElementById('progNewNum').textContent=`${nc}/${total}`;
-  document.getElementById('progMasterFill').style.width=`${total?Math.round(mc/total*100):0}%`;
-  document.getElementById('progLearningFill').style.width=`${total?Math.round(lc/total*100):0}%`;
-  document.getElementById('progNewFill').style.width=`${total?Math.round(nc/total*100):100}%`;
+  document.getElementById('progMasterNum').textContent=mc;
+  document.getElementById('progLearningNum').textContent=lc;
+  document.getElementById('progNewNum').textContent=nc;
+  document.getElementById('progMasterFill').style.width=`${total?mc/total*100:0}%`;
+  document.getElementById('progLearningFill').style.width=`${total?lc/total*100:0}%`;
   document.getElementById('startSessionBtn').textContent=T.startSession;
   applyAppTitle((s.appName||CFG.appNameDefault).replace(SUFFIX_RE,'')+CFG.suffix);
   showTicketBanner();
@@ -1461,54 +1423,81 @@ function loadSettingsUI(){
   const s=loadSettings();
   document.getElementById('sessionSizeInput').value=s.sessionSize;
   document.getElementById('directionInput').value=s.direction;
-  document.getElementById('dailyGoalInput').value=s.dailyGoal||10;
   document.getElementById('autoSpeakInput').value=s.autoSpeak||'off';
   document.getElementById('appNameInput').value=(s.appName||'').replace(SUFFIX_RE,'');
   const sizes=s.fontSizes||{global:'medium'};
-  // 各スコープのactiveボタンを反映
-  ['global','card','choice','wl','other'].forEach(scope=>{
+  // 以前の版で「個別」を選んでいた場合は表示をそのまま保ち、どのボタンも選択状態にしない
+  ['global'].forEach(scope=>{
     const val=sizes[scope]||'medium';
     document.querySelectorAll(`[data-scope="${scope}"]`).forEach(b=>b.classList.toggle('active',b.dataset.fs===val));
   });
   document.getElementById('ticketCountDisplay').textContent=getTicketDisplay();
+  document.getElementById('setMore').open=false;
   updateWordsCountLabel();
 }
 function updateWordsCountLabel(){const el=document.getElementById('wordsCountLabel');if(el)el.textContent=WORDS.length?T.wordsCount(WORDS.length):T.wordsNone;}
 
+// 「単語、訳」を1行ずつ読み取る。区切りはタブ・「、」・「,」。
+// 訳や単語の中にも区切り文字が入ることがあるので、右側が訳語側の文字で始まる最初の区切りを使う。
+function parseWordLines(raw){
+  const JA=/^[\u3040-\u30ff\u3400-\u9fff々〜～（「『]/;
+  const nativeIsJa=CFG.uiLang==='ja';
+  const items=[],badLines=[];
+  raw.split(/\r?\n/).forEach(line=>{
+    const s=line.trim();if(!s)return;
+    let cut=s.indexOf('\t');
+    if(cut<0){
+      const seps=[...s.matchAll(/[、，,]/g)].map(m=>m.index).filter(i=>i>0&&s.slice(i+1).trim());
+      cut=seps.find(i=>JA.test(s.slice(i+1).trim())===nativeIsJa)??seps[0]??-1;
+    }
+    const w=s.slice(0,Math.max(cut,0)).trim(),jp=cut>0?s.slice(cut+1).trim():'';
+    if(w&&jp)items.push({w,jp,keepExtra:true});else badLines.push(line);
+  });
+  return {items,badLines};
+}
 function importWords(mode){
   const raw=document.getElementById('wordsImportTextarea').value.trim();
   if(!raw){showToast(T.toastEmptyText);return;}
-  let incoming;try{incoming=JSON.parse(raw);}catch(e){showToast(T.toastBadJson);return;}
-  if(!Array.isArray(incoming)||!incoming.length){showToast(T.toastNeedArray);return;}
+  let incoming,badLines=[];
+  if(/^[\[{]/.test(raw)){
+    try{incoming=JSON.parse(raw);}catch(e){showToast(T.toastBadJson);return;}
+    if(!Array.isArray(incoming)||!incoming.length){showToast(T.toastNeedArray);return;}
+  }else{
+    ({items:incoming,badLines}=parseWordLines(raw));
+    if(!incoming.length){showToast(T.toastBadLines);return;}
+  }
   if(mode==='reset'){
     openModal('replaceConfirmModal');
-    document.getElementById('replaceConfirmModal')._pendingData=incoming;
+    document.getElementById('replaceConfirmModal')._pendingData={incoming,badLines};
     return;
   }
-  _doImportWords(incoming,'add');
+  _doImportWords(incoming,'add',badLines);
 }
 function confirmReplace(){
   const modal=document.getElementById('replaceConfirmModal');
-  const incoming=modal._pendingData;
+  const pending=modal._pendingData;
   closeModal('replaceConfirmModal');
-  if(incoming)_doImportWords(incoming,'reset');
+  if(pending)_doImportWords(pending.incoming,'reset',pending.badLines);
 }
-function _doImportWords(incoming,mode){
+function _doImportWords(incoming,mode,badLines=[]){
   const existing=mode==='reset'?[]:[...WORDS];
   const maxNum=existing.length?Math.max(...existing.map(w=>w.num||0)):0;
   let added=0,updated=0;
+  const usedIds=new Set(existing.map(w=>w.id));
   incoming.forEach(item=>{
     if(!item.w||!item.jp)return;
     const ei=existing.findIndex(w=>w.w===item.w);
-    const id=ei>=0?existing[ei].id:makeId(item.w);
+    const id=ei>=0?existing[ei].id:makeId(item.w,usedIds);
     const entry={id,w:item.w,jp:item.jp,num:0,ph:item.ph||'',ex:item.ex||'',exJp:item.exJp||''};
+    // 「単語、訳」だけの行で上書きするときは、登録済みの読み・例文を残す
+    if(ei>=0&&item.keepExtra)['ph','ex','exJp'].forEach(k=>{entry[k]=existing[ei][k]||'';});
     if(ei>=0){entry.num=existing[ei].num;existing[ei]=entry;updated++;}else{entry.num=maxNum+added+1;existing.push(entry);added++;}
   });
   saveWords(existing);WORDS=existing;
-  document.getElementById('wordsImportTextarea').value='';
+  document.getElementById('wordsImportTextarea').value=badLines.join('\n');
   document.getElementById('wordsCountLabel').textContent=T.importResultLabel(WORDS.length,added,updated);
   updateDash();renderWordList();
-  showToast(T.toastImported(added,updated));
+  showToast(T.toastImported(added,updated)+(badLines.length?T.toastSkippedLines(badLines.length):''));
 }
 
 function exportData(){
@@ -1528,7 +1517,7 @@ function doImport(){
     if(data.progress)localStorage.setItem(LS.progress,data.progress);
     if(data.history)localStorage.setItem(LS.history,data.history);
     if(data.settings)localStorage.setItem(LS.settings,data.settings);
-    if(data.words){localStorage.setItem(LS.words,data.words);WORDS=loadWords();}
+    if(data.words){localStorage.setItem(LS.words,data.words);WORDS=loadWords();repairDuplicateIds();}
     if(data.tickets)localStorage.setItem(LS.tickets,data.tickets);
     closeModal('importModal');showToast(T.toastRestored);updateDash();renderWordList();
   }catch(e){showToast(T.toastRestoreFailed);}
@@ -1546,7 +1535,7 @@ function handleImportFile(event){
       if(data.progress)localStorage.setItem(LS.progress,data.progress);
       if(data.history)localStorage.setItem(LS.history,data.history);
       if(data.settings)localStorage.setItem(LS.settings,data.settings);
-      if(data.words){localStorage.setItem(LS.words,data.words);WORDS=loadWords();}
+      if(data.words){localStorage.setItem(LS.words,data.words);WORDS=loadWords();repairDuplicateIds();}
       if(data.tickets)localStorage.setItem(LS.tickets,data.tickets);
       closeModal('importModal');showToast(T.toastRestored);updateDash();renderWordList();
     }catch(e){showToast(T.toastRestoreFailed);}
@@ -1581,6 +1570,7 @@ function toggleExclude(id,btn){
 // 初期化
 try{speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}catch(e){}
 (function(){const s=loadSettings();applyFontSizes(s.fontSizes);})();
+repairDuplicateIds();
 updateDash();
 // Service Worker 登録（iOS PWA キャッシュ対策）
 if('serviceWorker' in navigator){

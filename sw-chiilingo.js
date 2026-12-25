@@ -6,7 +6,8 @@
 // v6: 差し色の薄い色を各ページに配置（chiilingo-theme.css）
 // v7: ホームのタイトルと単語一覧の検索・絞り込みをスクロール時に固定
 // v8: テーマを lingo シリーズ4アプリ共通に変更（chiilingo の見た目は同じ）
-const CACHE = 'chiilingo-v8';
+// v9: 単語番号の重なりを修正、ホーム・設定・単語追加を簡単に
+const CACHE = 'chiilingo-v9';
 const ASSETS = ['./chiilingo.html', './lingo-core.js', './lingo.css', './chiilingo-theme.css', './chiilingo-theme.js'];
 
 // インストール: 本体とコアをプリキャッシュ（失敗しても SW 自体は継続）

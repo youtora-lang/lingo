@@ -237,7 +237,7 @@ body::before{display:none;}
 .reset-btn{border:var(--line) solid var(--wrong);color:var(--wrong);border-radius:var(--radius-md);}
 
 /* ── トースト・モーダル ── */
-.toast{bottom:calc(96px + env(safe-area-inset-bottom));background:var(--ink);border:2px solid var(--ink);}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom));background:var(--ink);border:2px solid var(--ink);white-space:normal;width:max-content;max-width:88vw;text-align:center;border-radius:22px;}
 .modal-box{border:3px solid var(--border);border-radius:24px;}
 .modal-textarea{border:2px solid var(--border);background:var(--bg);}
 .modal-btn{border:var(--line) solid var(--border);border-radius:14px;}
@@ -270,12 +270,25 @@ body::before{display:none;}
 /* 絵文字だけだった飾りは非表示 */
 .sess-emoji,.ticket-emoji{display:none;}
 .sess-result{padding-top:48px;}
-/* 進捗の凡例：絵文字の丸の代わりに、バーと同じ色の丸を付ける */
-.prog-key{display:inline-flex;align-items:center;gap:7px;}
-.prog-row .prog-key::before{content:'';width:10px;height:10px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;}
-.prog-row:nth-child(2) .prog-key::before{background:var(--accent-deep);}
-.prog-row:nth-child(3) .prog-key::before{background:var(--accent);}
-.prog-row:nth-child(4) .prog-key::before{background:var(--tint-deep);}
+/* ホームの進捗：1本のバー＋凡例＋連続日数 */
+.prog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.prog-top .section-title{margin-bottom:0;}
+.streak-pill{background:var(--pop-lt);border:2px solid var(--border);border-radius:99px;padding:3px 12px;font-size:calc(var(--fs-other) - 2px);font-weight:900;color:var(--ink);white-space:nowrap;}
+.prog-all{display:flex;height:16px;background:var(--card);}
+.prog-all .prog-fill{border-radius:0;}
+.prog-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:11px;font-size:calc(var(--fs-other) - 2px);font-weight:800;color:var(--ink-mid);}
+.prog-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.prog-legend b{color:var(--ink);}
+.prog-legend span::before{content:'';width:10px;height:10px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;background:var(--card);}
+.prog-legend .lg-master::before{background:var(--accent-deep);}
+.prog-legend .lg-learning::before{background:var(--accent);}
+/* 設定の「その他」（畳んだ部分） */
+.set-more{margin-bottom:12px;}
+.set-more summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;background:var(--card);border:var(--line) solid var(--border);border-radius:20px;padding:14px 16px;font-size:calc(var(--fs-other) - 1px);font-weight:900;color:var(--ink);}
+.set-more summary::-webkit-details-marker{display:none;}
+.set-more summary::after{content:'';width:9px;height:9px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);flex-shrink:0;margin:-4px 4px 0 0;transition:transform 0.2s;}
+.set-more[open] summary{margin-bottom:18px;}
+.set-more[open] summary::after{transform:rotate(-135deg);margin-top:4px;}
 
 
 /* ── 差し色の薄い色（--pop-lt）を、各ページに1〜2か所だけ置く ──

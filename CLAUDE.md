@@ -96,18 +96,18 @@ plus `node --check lingo-core.js` for syntax.
 ### Screens
 
 Each app has these screens (toggled by adding/removing `.active` class):
-- `dashScreen` — home with streak, phrase of the day, start session
+- `dashScreen` — home: mode + start button on top, then phrase of the day, then one progress bar with the streak
 - `fcScreen` — flashcard mode (flip animation)
 - `quizScreen` — 4-choice quiz
 - `spellScreen` — typing/spelling mode
 - `sessResultScreen` — post-session summary
 - `reportScreen` — weekly bar chart
 - `wordlistScreen` — searchable/filterable word list
-- `settingsScreen` — all user preferences
+- `settingsScreen` — study settings and add-words; app name, tickets, backup and reset are folded under `#setMore`（その他）
 
 ### localStorage keys
 
-Each app stores five keys, all prefixed with `CFG.prefix`:
+Each app stores five keys, all prefixed with `CFG.prefix` (plus `{prefix}_before_idfix`, a one-time copy of words and progress kept by `repairDuplicateIds()` when it had to renumber words):
 - `{prefix}_words` — JSON array of word objects
 - `{prefix}_progress` — JSON object keyed by word id
 - `{prefix}_history` — JSON array of study events (capped at 400)
@@ -120,7 +120,7 @@ Each app stores five keys, all prefixed with `CFG.prefix`:
 
 ```js
 { id, w, jp, num, ph, ex, exJp }
-// id: derived from w via makeId()
+// id: derived from w via makeId(); must be unique (progress is keyed by it). makeId keeps letters of any script
 // w: target language text
 // jp: Japanese translation (chiilingojp: English translation)
 // num: sort order (1-based, append-only)
@@ -129,7 +129,7 @@ Each app stores five keys, all prefixed with `CFG.prefix`:
 // exJp: example sentence in jp-side language (optional)
 ```
 
-Words are imported as a JSON array via the settings screen textarea. Duplicate detection is by `w` field (exact match).
+Words are imported via the settings screen textarea, either as a JSON array or as plain lines (`単語、訳`, one per line; see `parseWordLines()`). Plain lines keep the existing ph/ex/exJp when they overwrite a word; unreadable lines stay in the textarea. Duplicate detection is by `w` field (exact match).
 
 ### Progress / mastery model
 
@@ -150,12 +150,11 @@ Uses Web Speech API (`speechSynthesis`). The function is named `speakEn(text)` r
 
 ### Font sizes
 
-Font sizes are controlled via CSS custom properties (`--fs-*`). Values are stored in `settings.fontSizes` and applied on load via `applyFontSizes()` (class toggles on `<body>`).
+The settings screen offers only 小/中/大 for the whole app (`fontSizes.global`). Per-scope sizes saved by older versions (`global:'off'`) are still applied until the user picks a size. Font sizes are controlled via CSS custom properties (`--fs-*`). Values are stored in `settings.fontSizes` and applied on load via `applyFontSizes()` (class toggles on `<body>`).
 
 ### Known quirks (intentionally preserved)
 
-- `chiilingojp` の一部文言は旧版から日本語のまま（単語一覧の空メッセージ、除外トースト2種）。`STRINGS.en` 内にコメントで明記。直すならそこを書き換えるだけ。
-- 設定画面の「カード表示時に読み上げ」の説明文は ja 版では常に「英→日の…」（フランス語・韓国語でも同文）。旧版からの仕様。
+- `settings.dailyGoal` は保存データに残っているが、どの画面でも使われていなかったため設定項目は外した（2026-12）。
 
 ## 旧 SYNC_BASE / sync check について（2026-07 廃止）
 
