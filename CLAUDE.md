@@ -105,6 +105,13 @@ Each app has these screens (toggled by adding/removing `.active` class):
 - `wordlistScreen` — searchable/filterable word list
 - `settingsScreen` — study settings and add-words; app name, tickets, backup and reset are folded under `#setMore`（その他）
 
+### 操作ボタンの配置（2026-12）
+
+- どの画面も「上=見るところ（ここだけスクロール）／下=押すところ（`.dock`）」。画面は `.screen` を表示領域に固定し、`.nav` と `.dock` の位置は動かさない。
+- 学習画面の `.dock` は左下=読み上げ（`.speak-btn`、使えないときは消さずに disabled）、右下=進むボタン（`.main-btn`、高さ56px）で3モード共通。新しい操作を足すときもこの位置を崩さない。
+- 4択・スペリングとも、正解は自動で次へ、不正解は「次へ」で進む。
+- 確認画面は下から出す（`confirm()` は使わない）。キーボード表示中は `--vvh` と `body.kb-open` で高さを合わせる。
+
 ### localStorage keys
 
 Each app stores five keys, all prefixed with `CFG.prefix` (plus `{prefix}_before_idfix`, a one-time copy of words and progress kept by `repairDuplicateIds()` when it had to renumber words):

@@ -177,7 +177,8 @@ body::before{display:none;}
 
 /* ── 4択 ── */
 .quiz-choice{border:var(--line) solid var(--border);border-radius:var(--radius-md);}
-.quiz-choice:hover:not(:disabled){border-color:var(--border);background:var(--tint);}
+@media(hover:hover){.quiz-choice:hover:not(:disabled){border-color:var(--border);background:var(--tint);}}
+.quiz-choice:active:not(:disabled){background:var(--tint);}
 .quiz-num{background:var(--tint);border:2px solid var(--border);color:var(--ink);}
 .quiz-choice.correct{border-color:var(--border);}
 .quiz-choice.wrong{border-color:var(--border);}
@@ -189,8 +190,6 @@ body::before{display:none;}
 #spellInput:focus{border-color:var(--accent)!important;}
 #spellInput.correct{border-color:var(--correct)!important;}
 #spellInput.wrong{border-color:var(--wrong)!important;}
-#spellScreen .card-area button[onclick="submitSpelling()"]{background:var(--pop)!important;color:var(--on-pop);border-width:var(--line)!important;}
-#spellSkipBtn{border-width:var(--line)!important;}
 
 /* ── 結果画面：AEPの「20 / 320」の枠風 ── */
 .sess-result{padding-top:36px;}
@@ -219,7 +218,6 @@ body::before{display:none;}
 .wi-toggle.on{background:var(--pop);color:var(--on-pop);border-color:var(--border);}
 
 /* ── レポート ── */
-#reportBody > div:first-child button{border-width:var(--line)!important;}
 .report-stat-row{gap:12px;}
 .report-bar-bg{background:var(--bg);border-radius:8px;}
 .report-bar-fill{background:var(--accent);border-radius:8px 8px 0 0;}
@@ -237,7 +235,7 @@ body::before{display:none;}
 .reset-btn{border:var(--line) solid var(--wrong);color:var(--wrong);border-radius:var(--radius-md);}
 
 /* ── トースト・モーダル ── */
-.toast{bottom:calc(96px + env(safe-area-inset-bottom));background:var(--ink);border:2px solid var(--ink);white-space:normal;width:max-content;max-width:88vw;text-align:center;border-radius:22px;}
+.toast{bottom:auto;top:calc(14px + env(safe-area-inset-top));background:var(--ink);border:2px solid var(--ink);white-space:normal;width:max-content;max-width:88vw;text-align:center;border-radius:22px;}
 .modal-box{border:3px solid var(--border);border-radius:24px;}
 .modal-textarea{border:2px solid var(--border);background:var(--bg);}
 .modal-btn{border:var(--line) solid var(--border);border-radius:14px;}
@@ -311,11 +309,68 @@ body::before{display:none;}
 
 /* ── スクロールしても上に固定する部分 ──
    ホーム：一番上の「chiilingo」/ 単語一覧：検索窓と絞り込みボタン（.wl-sticky は chiilingo-theme.js で作る）
-   本文の箱（.dash-body / .wl-body）が overflow を持つと固定が効かないため、ページ全体のスクロールに任せる */
-.dash-body,.wl-body{overflow:visible;}
-#dashScreen .app-title-wrap{position:sticky;top:0;z-index:6;background:var(--bg);
+   本文の箱（.dash-body / .wl-body）の中でスクロールし、その上端に固定する */
+#dashScreen .app-title-wrap{position:sticky;top:-18px;z-index:6;background:var(--bg);
   margin:-18px -16px 22px;padding:14px 16px 10px;}
-.wl-sticky{position:sticky;top:0;z-index:6;background:var(--bg);
+.wl-sticky{position:sticky;top:-18px;z-index:6;background:var(--bg);
   margin:-18px -16px 12px;padding:14px 16px 2px;}
+
+
+/* ── 操作ボタンは画面の下に固定 ──
+   どの画面も「上=見るところ（ここだけスクロール）／下=押すところ（.dock）」の2段。
+   学習画面は左下=読み上げ、右下=進むボタンで、位置も大きさも共通 */
+.screen{position:fixed;top:var(--vvt,0px);left:0;right:0;height:var(--vvh,100vh);height:var(--vvh,100dvh);min-height:0;overflow:hidden;}
+@media(min-width:600px){.screen{left:50%;right:auto;transform:translateX(-50%);}}
+.dash-body,.wl-body,.set-body,.sess-result{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+.nav{position:relative;flex-shrink:0;}
+.dock{order:50;flex-shrink:0;width:100%;max-width:392px;margin:0 auto;padding:10px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;}
+.nav ~ .dock{padding-bottom:12px;}
+.dock-row{display:flex;gap:10px;}
+.dock-main{position:relative;flex:1;height:56px;}
+.main-btn,.start-btn,.dock .s-btn,.dock .action-btn{height:56px;padding:0 10px;font-family:inherit;font-size:calc(var(--fs-other) + 1px);font-weight:900;border:var(--line) solid var(--border);border-radius:18px;cursor:pointer;}
+.main-btn{width:100%;background:var(--pop);color:var(--on-pop);transition:none;}
+.main-btn:active{transform:translateY(2px);}
+.main-btn:disabled{background:var(--card);color:var(--ink-lt);border-color:var(--tint-deep);cursor:default;transform:none;}
+.dock .s-btn{flex:1 0 56px;background:var(--card);color:var(--ink-mid);}
+.dock .s-btn:disabled{opacity:0.4;cursor:default;}
+.dock .speak-btn{position:static;width:56px;height:56px;border-width:var(--line)!important;border-radius:18px;flex-shrink:0;}
+.dock .speak-btn::before{width:24px;height:24px;}
+.dock .speak-btn:disabled{opacity:0.3;cursor:default;}
+.dock .action-row{gap:10px;transition:none;}
+.dock .mode-row{margin:0;}
+.dock .mode-btn{padding:8px 6px;}
+/* 学習画面：カードは空いている高さに合わせて伸び縮みする */
+.prog-nums{align-items:center;}
+.prog-nums .counter{font-size:inherit;}
+.card-area{min-height:0;overflow-y:auto;padding:10px 16px 4px;}
+.flashcard{flex:1 1 0;min-height:230px;max-height:480px;position:relative;}
+.flashcard-inner{position:absolute;inset:0;height:auto;}
+.ex-area-front,.ex-area-back{height:auto!important;min-height:64px;}
+.quiz-question{flex:1 1 0;min-height:190px;height:auto;max-height:340px;}
+.quiz-choices{margin-top:auto;}
+#spellFeedback{text-align:center;font-size:calc(var(--fs-other) + 1px);font-weight:900;overflow-wrap:anywhere;}
+#spellFeedback:empty{display:none;}
+#spellInput{width:100%;height:52px;padding:0 14px;border-radius:var(--radius-md);font-family:inherit;font-size:max(16px,var(--fs-other));background:var(--card);color:var(--ink);outline:none;}
+.sess-result{padding-bottom:12px;}
+.sess-result > *{flex-shrink:0;}
+.report-week{text-align:center;font-size:calc(var(--fs-other) + 1px);font-weight:900;margin-bottom:14px;}
+/* 確認画面も下から出す */
+.modal-overlay{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100vh);height:var(--vvh,100dvh);align-items:flex-end;padding:16px 16px calc(16px + env(safe-area-inset-bottom));}
+.modal-btn{min-height:52px;}
+/* 縦が短い画面：4択がスクロールなしで収まるように、例文をしまって詰める */
+@media(max-height:680px){.quiz-choices{gap:7px;}.quiz-choice{padding:9px 14px;}}
+@media(max-height:620px){
+  #quizScreen .quiz-question{min-height:112px;padding:10px 16px;}
+  #quizExArea{display:none!important;}
+}
+/* キーボード表示中：タブと例文をしまい、答える場所を広く取る */
+body.kb-open .nav{display:none;}
+body.kb-open #spellScreen .ex-area-front,body.kb-open #spellScreen .pip-row{display:none!important;}
+body.kb-open .quiz-question{min-height:44px;padding:4px 16px;}
+body.kb-open .quiz-question .gold-tag{display:none;}
+body.kb-open .fc-header{padding-top:8px;}
+body.kb-open .prog-nums{display:none;}
+body.kb-open .card-area{padding-top:4px;}
+body.kb-open .dock{padding-bottom:10px;}
 
 }

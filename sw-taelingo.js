@@ -3,7 +3,8 @@
 // v3: アイコン退行修正（星条旗→韓国国旗）に伴い、既存ユーザーへの再配信のためキャッシュ名を更新
 // v4: chiilingo と同じデザイン（chiilingo-theme.css / chiilingo-theme.js）を適用
 // v5: 単語番号の重なりを修正、ホーム・設定・単語追加を簡単に
-const CACHE = 'taelingo-v5';
+// v6: 操作ボタンを画面の下の決まった位置に統一
+const CACHE = 'taelingo-v6';
 const ASSETS = ['./taelingo.html', './lingo-core.js', './lingo.css', './chiilingo-theme.css', './chiilingo-theme.js'];
 
 // インストール: 本体とコアをプリキャッシュ（失敗しても SW 自体は継続）

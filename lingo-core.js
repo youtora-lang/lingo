@@ -15,7 +15,7 @@
 // ============================================================
 
 const CFG=window.LINGO_CONFIG;
-const CORE_VERSION='2026-12-25 23:52';
+const CORE_VERSION='2026-12-26 00:04';
 // 表示名から suffix（lingo / lingojp）を取り除くための正規表現
 const SUFFIX_RE=new RegExp(CFG.suffix+'$','i');
 
@@ -48,11 +48,12 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   titleRetrySpell:x=>`• RETRY SPELLING（${x}問）•`,
   remainCards:x=>`残り${x}枚`,remainQs:x=>`残り${x}問`,
   btnAgain:'もう一度',btnGotIt:'覚えた！',
-  flipBtn:'タップして答えを見る',
+  flipBtn:'答えを見る',
+  quizPick:'答えを選んでください',spellCheck:'答え合わせ',
   masteryMastered:'✅ 定着済み',
   masteryLearning:m=>`学習中（${m}回正解）`,
   masteryNew:'初めて見る単語',
-  confirmEnd:'セッションを終了しますか？',
+  confirmEnd:'セッションを終了しますか？',confirmEndSub:'ここまでの正解・不正解は記録されています。',btnEnd:'終了する',btnKeepGoing:'続ける',
   // スペリング
   spellPlaceholder:`${t}でスペルを入力...`,
   spellNext:'次へ →',
@@ -66,7 +67,7 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   copyBtn:'📋 結果をClaudeに貼り付け用コピー',
   retryBtnInit:'✕ の単語だけもう一度',
   retryBtn:x=>`✕ の${x}語をもう一度`,
-  backToDash:'ダッシュボードへ戻る',
+  backToDash:'ホームへ戻る',
   copyReport:a=>`【${a.appName} 学習報告】${a.date}\n─────────────────\nセッション結果：${a.ok}/${a.deckLen}（正答率${a.pct}%）\n○ わかった：${a.ok}語　✕ もう一度：${a.ng}語\n─────────────────\n全体進捗：${a.mc}/${a.total}語 定着済み（${a.mcPct}%）\n連続学習：${a.streak}日🔥\n${a.missedCount?'\n要復習の単語：\n'+a.missed:'\n全問正解！完璧です🎉'}`,
   toastCopied:'📋 コピーしました！',
   // レポート
@@ -162,11 +163,12 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   titleRetrySpell:x=>`• RETRY SPELLING (${x}) •`,
   remainCards:x=>`Left: ${x}`,remainQs:x=>`Left: ${x}`,
   btnAgain:'Again',btnGotIt:'Got it!',
-  flipBtn:'Tap to reveal',
+  flipBtn:'Show answer',
+  quizPick:'Choose the answer',spellCheck:'Check',
   masteryMastered:'✅ Mastered',
   masteryLearning:m=>`Learning (${m} correct)`,
   masteryNew:'New word',
-  confirmEnd:'End this session?',
+  confirmEnd:'End this session?',confirmEndSub:'Your answers so far have been saved.',btnEnd:'End',btnKeepGoing:'Keep going',
   // spelling
   spellPlaceholder:`Type the ${t}...`,
   spellNext:'Next →',
@@ -180,7 +182,7 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   copyBtn:'📋 Copy for Claude',
   retryBtnInit:'Retry missed words',
   retryBtn:x=>`Retry ${x} missed word(s)`,
-  backToDash:'Back to Dashboard',
+  backToDash:'Back to Home',
   copyReport:a=>`[${a.appName} Study Report] ${a.date}\n─────────────────\nSession: ${a.ok}/${a.deckLen} (${a.pct}% correct)\n✓ Got it: ${a.ok}  ✕ Again: ${a.ng}\n─────────────────\nOverall: ${a.mc}/${a.total} mastered (${a.mcPct}%)\nStreak: ${a.streak} days 🔥\n${a.missedCount?'\nReview these:\n'+a.missed:'\nPerfect session! 🎉'}`,
   toastCopied:'📋 Copied!',
   // report
@@ -277,12 +279,6 @@ function renderBodyHTML(){return `
       <div class="title-dot"></div>
     </div>
 
-    <div class="mode-row">
-      <button class="mode-btn selected" id="modeFlash" onclick="selectMode('flash',this)"><span class="mode-icon">📇</span>${T.modeFlash}</button>
-      <button class="mode-btn" id="modeQuiz" onclick="selectMode('quiz',this)"><span class="mode-icon">🔤</span>${T.modeQuiz}</button>
-      <button class="mode-btn" id="modeSpell" onclick="selectMode('spell',this)"><span class="mode-icon">✏️</span>${T.modeSpell}</button>
-    </div>
-    <button class="start-btn" id="startSessionBtn" onclick="startSession()">${T.startSession}</button>
 
     <div class="ticket-banner" id="ticketBanner" style="display:none">
       <div class="ticket-emoji">🎟️</div>
@@ -323,6 +319,14 @@ function renderBodyHTML(){return `
       </div>
     </div>
   </div>
+  <div class="dock dock-home">
+    <div class="mode-row">
+      <button class="mode-btn selected" id="modeFlash" onclick="selectMode('flash',this)"><span class="mode-icon">📇</span>${T.modeFlash}</button>
+      <button class="mode-btn" id="modeQuiz" onclick="selectMode('quiz',this)"><span class="mode-icon">🔤</span>${T.modeQuiz}</button>
+      <button class="mode-btn" id="modeSpell" onclick="selectMode('spell',this)"><span class="mode-icon">✏️</span>${T.modeSpell}</button>
+    </div>
+    <button class="start-btn" id="startSessionBtn" onclick="startSession()">${T.startSession}</button>
+  </div>
 </div>
 
 <!-- FLASHCARD -->
@@ -333,13 +337,12 @@ function renderBodyHTML(){return `
   </div>
   <div class="prog-wrap">
     <div class="prog-bar-thin"><div class="prog-bar-fill" id="fcProgFill" style="width:0%"></div></div>
-    <div class="prog-nums"><span id="fcProgLabel">1/20</span><span id="fcProgRemain">${T.remainCards(20)}</span></div>
+    <div class="prog-nums"><span id="fcProgLabel">1/20</span><span class="counter-row"><span class="counter"><i class="c-dot c-ok"></i><span id="fcOkCount">0</span> OK</span><span class="counter"><i class="c-dot c-ng"></i><span id="fcNgCount">0</span> ${T.btnAgain}</span></span><span id="fcProgRemain">${T.remainCards(20)}</span></div>
   </div>
   <div class="card-area">
     <div class="flashcard" onclick="flipCard()">
       <div class="flashcard-inner" id="cardInner">
         <div class="fc-face fc-front">
-          <button class="speak-btn" id="speakBtn" onclick="speakWord(event)">🔊</button>
           <div class="gold-tag" id="fcTag">${T.tagT2N}</div>
           <div class="pip-row" id="masteryPips" style="margin-top:8px;margin-bottom:0;"></div>
           <div class="fc-word-block">
@@ -349,7 +352,6 @@ function renderBodyHTML(){return `
           <div class="ex-area-front" id="exAreaFront"><div class="ex-text" id="wordEx"></div></div>
         </div>
         <div class="fc-face fc-back">
-          <button class="speak-btn" id="speakBtnBack" onclick="speakWordBack(event)" style="display:none;border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);color:white;">🔊</button>
           <div class="gold-tag" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);font-size:11px;" id="fcTagBack">${T.tagN2T}</div>
           <div class="pip-row" id="masteryPipsBack" style="margin-top:8px;margin-bottom:0;"></div>
           <div class="fc-back-top">
@@ -364,16 +366,17 @@ function renderBodyHTML(){return `
         </div>
       </div>
     </div>
-    <div class="btn-stack">
-      <button class="flip-btn" id="flipBtn" onclick="flipCard()">${T.flipBtn}</button>
-      <div class="action-row" id="actionRow">
-        <button class="action-btn btn-ng" onclick="judge(false)">${T.btnAgain}</button>
-        <button class="action-btn btn-ok" onclick="judge(true)">${T.btnGotIt}</button>
+  </div>
+  <div class="dock">
+    <div class="dock-row">
+      <button class="speak-btn" id="speakBtn" onclick="playSpeak('speakBtn')">🔊</button>
+      <div class="dock-main">
+        <button class="main-btn flip-btn" id="flipBtn" onclick="flipCard()">${T.flipBtn}</button>
+        <div class="action-row" id="actionRow">
+          <button class="action-btn btn-ng" onclick="judge(false)">${T.btnAgain}</button>
+          <button class="action-btn btn-ok" onclick="judge(true)">${T.btnGotIt}</button>
+        </div>
       </div>
-    </div>
-    <div class="counter-row">
-      <div class="counter"><div class="c-dot c-ok"></div><span id="fcOkCount">0</span> OK</div>
-      <div class="counter"><div class="c-dot c-ng"></div><span id="fcNgCount">0</span> ${T.btnAgain}</div>
     </div>
   </div>
 </div>
@@ -386,11 +389,10 @@ function renderBodyHTML(){return `
   </div>
   <div class="prog-wrap">
     <div class="prog-bar-thin"><div class="prog-bar-fill" id="quizProgFill" style="width:0%"></div></div>
-    <div class="prog-nums"><span id="quizProgLabel">1/20</span><span id="quizProgRemain">${T.remainQs(20)}</span></div>
+    <div class="prog-nums"><span id="quizProgLabel">1/20</span><span class="counter-row"><span class="counter"><i class="c-dot c-ok"></i><span id="quizOkCount">0</span> OK</span><span class="counter"><i class="c-dot c-ng"></i><span id="quizNgCount">0</span> ${T.btnAgain}</span></span><span id="quizProgRemain">${T.remainQs(20)}</span></div>
   </div>
   <div class="card-area">
     <div class="quiz-question" style="position:relative;">
-      <button class="speak-btn" id="quizSpeakBtn" onclick="speakQuizWord()" style="position:absolute;top:10px;right:10px;">🔊</button>
       <div class="gold-tag" id="quizTag">${T.tagT2N}</div>
       <div class="pip-row" id="quizMasteryPips" style="justify-content:center;margin-top:8px;margin-bottom:0;"></div>
       <div class="fc-word-block">
@@ -400,9 +402,13 @@ function renderBodyHTML(){return `
       <div class="ex-area-front" id="quizExArea" style="display:none;width:100%;height:76px;justify-content:center;"><div class="ex-text" id="quizWordEx"></div></div>
     </div>
     <div class="quiz-choices" id="quizChoices"></div>
-    <div class="counter-row">
-      <div class="counter"><div class="c-dot c-ok"></div><span id="quizOkCount">0</span> OK</div>
-      <div class="counter"><div class="c-dot c-ng"></div><span id="quizNgCount">0</span> ${T.btnAgain}</div>
+  </div>
+  <div class="dock">
+    <div class="dock-row">
+      <button class="speak-btn" id="quizSpeakBtn" onclick="playSpeak('quizSpeakBtn')">🔊</button>
+      <div class="dock-main">
+        <button class="main-btn" id="quizMainBtn" onclick="nextQuiz()" disabled>${T.quizPick}</button>
+      </div>
     </div>
   </div>
 </div>
@@ -415,11 +421,10 @@ function renderBodyHTML(){return `
   </div>
   <div class="prog-wrap">
     <div class="prog-bar-thin"><div class="prog-bar-fill" id="spellProgFill" style="width:0%"></div></div>
-    <div class="prog-nums"><span id="spellProgLabel">1/20</span><span id="spellProgRemain">${T.remainQs(20)}</span></div>
+    <div class="prog-nums"><span id="spellProgLabel">1/20</span><span class="counter-row"><span class="counter"><i class="c-dot c-ok"></i><span id="spellOkCount">0</span> OK</span><span class="counter"><i class="c-dot c-ng"></i><span id="spellNgCount">0</span> ${T.btnAgain}</span></span><span id="spellProgRemain">${T.remainQs(20)}</span></div>
   </div>
   <div class="card-area">
-    <div class="quiz-question" style="position:relative;height:300px;">
-      <button class="speak-btn" id="spellSpeakBtn" onclick="speakSpell()" style="position:absolute;top:10px;right:10px;">🔊</button>
+    <div class="quiz-question" style="position:relative;">
       <div class="gold-tag">${T.tagN2T}</div>
       <div class="fc-word-block" style="width:100%">
         <div class="pip-row" id="spellMasteryPips" style="justify-content:center;margin-top:8px;margin-bottom:0;"></div>
@@ -430,28 +435,16 @@ function renderBodyHTML(){return `
       </div>
     </div>
 
-    <!-- 入力欄 -->
-    <div style="width:100%;max-width:360px;flex-shrink:0;">
-      <div id="spellFeedback" style="min-height:24px;text-align:center;font-size:calc(var(--fs-other) - 1px);font-weight:800;margin-bottom:6px;"></div>
-      <div style="display:flex;gap:8px;">
-        <input id="spellInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-          placeholder="${T.spellPlaceholder}"
-          style="flex:1;padding:12px 14px;border:2px solid var(--border);border-radius:14px;font-family:inherit;font-size:var(--fs-other);background:var(--card);color:var(--ink);outline:none;"
-          onkeydown="if(event.key==='Enter')submitSpelling()">
-        <button onclick="submitSpelling()"
-          style="padding:12px 16px;background:var(--gold-lt);border:2px solid var(--border);border-radius:14px;font-family:inherit;font-size:var(--fs-other);font-weight:900;cursor:pointer;">
-          →
-        </button>
+  </div>
+  <div class="dock">
+    <div id="spellFeedback"></div>
+    <input id="spellInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+      placeholder="${T.spellPlaceholder}" onkeydown="if(event.key==='Enter'&&!event.isComposing)spellMain()">
+    <div class="dock-row">
+      <button class="speak-btn" id="spellSpeakBtn" onclick="playSpeak('spellSpeakBtn')">🔊</button>
+      <div class="dock-main">
+        <button class="main-btn" id="spellMainBtn" onmousedown="event.preventDefault()" onclick="spellMain()">${T.spellCheck}</button>
       </div>
-      <button id="spellSkipBtn" onclick="skipSpelling()"
-        style="display:none;width:100%;margin-top:8px;padding:10px;background:var(--card);border:2px solid var(--border);border-radius:14px;font-family:inherit;font-size:calc(var(--fs-other) - 1px);font-weight:800;color:var(--ink-mid);cursor:pointer;">
-        ${T.spellNext}
-      </button>
-    </div>
-
-    <div class="counter-row">
-      <div class="counter"><div class="c-dot c-ok"></div><span id="spellOkCount">0</span> OK</div>
-      <div class="counter"><div class="c-dot c-ng"></div><span id="spellNgCount">0</span> ${T.btnAgain}</div>
     </div>
   </div>
 </div>
@@ -468,10 +461,10 @@ function renderBodyHTML(){return `
       <div id="missedList"></div>
     </div>
     <button class="copy-btn" onclick="copyResult()">${T.copyBtn}</button>
-    <div class="sess-btns">
-      <button class="s-btn s-btn-retry" id="retryBtn" onclick="retryMissed()">${T.retryBtnInit}</button>
-      <button class="s-btn s-btn-dash" onclick="goToDash()">${T.backToDash}</button>
-    </div>
+  </div>
+  <div class="dock">
+    <button class="s-btn s-btn-retry" id="retryBtn" onclick="retryMissed()">${T.retryBtnInit}</button>
+    <button class="main-btn s-btn-dash" onclick="goToDash()">${T.backToDash}</button>
   </div>
 </div>
 
@@ -485,6 +478,7 @@ function renderBodyHTML(){return `
     <button class="nav-btn" onclick="showTab('settings',this)"><span class="nav-icon">⚙️</span>${T.navSettings}</button>
   </div>
   <div class="dash-body" id="reportBody"></div>
+  <div class="dock" id="reportDock"></div>
 </div>
 
 <!-- 単語一覧 -->
@@ -631,6 +625,18 @@ function renderBodyHTML(){return `
 </div>
 
 <div class="toast" id="toast"></div>
+<!-- セッション終了の確認 -->
+<div class="modal-overlay hidden" id="endModal">
+  <div class="modal-box">
+    <div class="modal-title">${T.confirmEnd}</div>
+    <div class="modal-sub">${T.confirmEndSub}</div>
+    <div class="modal-btns">
+      <button class="modal-btn modal-btn-cancel" onclick="closeModal('endModal');goToDash()">${T.btnEnd}</button>
+      <button class="modal-btn modal-btn-primary" onclick="closeModal('endModal')">${T.btnKeepGoing}</button>
+    </div>
+  </div>
+</div>
+
 <!-- 全置換確認 -->
 <div class="modal-overlay hidden" id="replaceConfirmModal">
   <div class="modal-box">
@@ -1000,6 +1006,7 @@ function makePips(cid,mastery,isBack){
   for(let i=0;i<5;i++){const d=document.createElement('div');d.className='pip'+(i<mastery?' filled':'')+(isBack?'':' pip-front');c.appendChild(d);}
 }
 
+let flippedAt=0;
 function renderFC(){
   isFlipped=false;
   document.getElementById('cardInner').classList.remove('flipped');
@@ -1017,10 +1024,7 @@ function renderFC(){
   if(!isJp2En && s.autoSpeak==='on'){
     setTimeout(()=>speakEn(q.w), 500);
   }
-  const sb=document.getElementById('speakBtn');
-  sb.style.display=isJp2En?'none':'flex';sb.classList.remove('speaking');sb.textContent='🔊';sb._word=q.w;
-  const sbBack=document.getElementById('speakBtnBack');
-  sbBack.style.display=isJp2En?'flex':'none';sbBack.classList.remove('speaking');sbBack.textContent='🔊';sbBack._word=q.w;
+  setSpeak('speakBtn',q.w,!isJp2En);  // 訳語が表の間は答えになるので押せない。めくったら使える
   // 前面例文
   const ft=isJp2En?(q.exJp||''):(q.ex||'');
   document.getElementById('wordEx').textContent=ft;
@@ -1039,28 +1043,24 @@ function renderFC(){
   document.getElementById('fcNgCount').textContent=sessionNg;
 }
 
-function speakWordBack(e){
-  e.stopPropagation();
-  const btn=document.getElementById('speakBtnBack');
-  btn.classList.add('speaking');btn.textContent='🔉';
-  speakEn(btn._word||'');
-  setTimeout(()=>{btn.classList.remove('speaking');btn.textContent='🔊';},1500);
-}
 function flipCard(){
-  if(isFlipped)return;isFlipped=true;
+  if(isFlipped)return;isFlipped=true;flippedAt=Date.now();
+  document.getElementById('speakBtn').disabled=false;
   document.getElementById('cardInner').classList.add('flipped');
   document.getElementById('flipBtn').classList.add('hidden');
   document.getElementById('actionRow').classList.add('show');
   // jp2enかつautoSpeakオンのとき、裏面（英語面）が出たタイミングで読み上げ（B: 500ms）
   const s=loadSettings();
   if(s.direction==='jp2en' && s.autoSpeak==='on'){
-    const word=document.getElementById('speakBtnBack')._word||'';
+    const word=document.getElementById('speakBtn')._word||'';
     setTimeout(()=>speakEn(word), 500);
   }
 }
 
 function judge(isOk){
-  if(!isFlipped)return;
+  // 「答えを見る」と同じ位置にあるので、二度押しで判定されないよう少しだけ待つ
+  if(!isFlipped||Date.now()-flippedAt<300)return;
+  isFlipped=false;flippedAt=Infinity;
   const q=sessionDeck[sessionCurrent];const prog=loadProgress();
   if(isOk){sessionOk++;}else{sessionNg++;sessionMissed.push(q);}
   recordResult(q,isOk,prog);sessionCurrent++;
@@ -1068,12 +1068,14 @@ function judge(isOk){
   if(sessionCurrent>=sessionDeck.length){setTimeout(()=>finishSession(),450);}else{setTimeout(()=>renderFC(),450);}
 }
 
-function speakWord(e){
-  e.stopPropagation();
-  const btn=document.getElementById('speakBtn');
-  btn.classList.add('speaking');btn.textContent='🔉';
-  speakEn(btn._word||'');
-  setTimeout(()=>{btn.classList.remove('speaking');btn.textContent='🔊';},1500);
+// 読み上げボタン（学習画面では常に左下。使えないときは同じ位置のまま薄くする）
+function setSpeak(id,word,enabled){
+  const b=document.getElementById(id);b._word=word;b.disabled=!enabled;b.classList.remove('speaking');
+}
+function playSpeak(id){
+  const b=document.getElementById(id);
+  b.classList.add('speaking');speakEn(b._word||'');
+  setTimeout(()=>b.classList.remove('speaking'),1500);
 }
 
 // クイズ
@@ -1088,7 +1090,8 @@ function renderQuiz(){
   document.getElementById('quizTag').textContent=isJp2En?T.tagN2T:T.tagT2N;
   document.getElementById('quizWordEn').textContent=isJp2En?q.jp:q.w;
   document.getElementById('quizWordPh').textContent=isJp2En?'':(q.ph||'');
-  const qsb=document.getElementById('quizSpeakBtn');qsb.style.display=isJp2En?'none':'block';qsb._word=q.w;
+  setSpeak('quizSpeakBtn',q.w,!isJp2En);
+  const main=document.getElementById('quizMainBtn');main.disabled=true;main.textContent=T.quizPick;
   // en2jpかつautoSpeakオンのとき読み上げ（B: 500ms）
   if(!isJp2En && s.autoSpeak==='on'){
     setTimeout(()=>speakEn(q.w), 500);
@@ -1130,17 +1133,20 @@ function selectQuizAnswer(btn,isCorrect,q){
   if(s.direction==='jp2en' && s.autoSpeak==='on'){
     setTimeout(()=>speakEn(q.w), 200);
   }
-  setTimeout(()=>{
-    quizCurrent++;
-    if(quizCurrent>=sessionDeck.length){
-      addHistory({date:localDateStr(),correct:quizOk,wrong:quizNg,total:sessionDeck.length});
-      sessionOk=quizOk;sessionNg=quizNg;sessionMissed=quizMissed;finishSession();
-    }else{
-      renderQuiz(); // visibility はrenderQuiz冒頭で復元
-    }
-  },600);
+  document.getElementById('quizSpeakBtn').disabled=false;
+  // 正解は自動で次へ。不正解は正しい答えを確認してから「次へ」で進む
+  const main=document.getElementById('quizMainBtn');
+  if(isCorrect){main.textContent=T.spellCorrect;setTimeout(nextQuiz,600);}
+  else{main.textContent=T.spellNext;main.disabled=false;}
 }
-function speakQuizWord(){speakEn(document.getElementById('quizSpeakBtn')._word||'');}
+function nextQuiz(){
+  if(!quizAnswered||!document.getElementById('quizScreen').classList.contains('active'))return;
+  quizCurrent++;
+  if(quizCurrent>=sessionDeck.length){
+    addHistory({date:localDateStr(),correct:quizOk,wrong:quizNg,total:sessionDeck.length});
+    sessionOk=quizOk;sessionNg=quizNg;sessionMissed=quizMissed;finishSession();
+  }else renderQuiz();
+}
 
 // ══ レポート ══
 function getWeekDates(weekOffset=0){
@@ -1198,18 +1204,15 @@ function renderReport(weekOffset=0){
     barsHtml+='</div>';
   }
 
-  const prevColor=canPrev?'var(--ink-mid)':'var(--ink-lt)';
-  const nextColor=canNext?'var(--ink-mid)':'var(--ink-lt)';
-  const prevCursor=canPrev?'pointer':'default';
-  const nextCursor=canNext?'pointer':'default';
   const noData=studiedDays===0?'<div class="report-no-data">'+T.noDataWeek+'</div>':'';
 
+  document.getElementById('reportDock').innerHTML=
+    '<div class="dock-row">'+
+      '<button class="s-btn" onclick="renderReport('+(weekOffset-1)+')"'+(canPrev?'':' disabled')+'>'+T.prevWeek+'</button>'+
+      '<button class="s-btn" onclick="renderReport('+(weekOffset+1)+')"'+(canNext?'':' disabled')+'>'+T.nextWeek+'</button>'+
+    '</div>';
   body.innerHTML=
-    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">'+
-      '<button onclick="renderReport('+(weekOffset-1)+')" style="padding:6px 14px;border:2px solid var(--border);border-radius:99px;background:var(--card);font-family:inherit;font-size:calc(var(--fs-other) - 2px);font-weight:900;color:'+prevColor+';cursor:'+prevCursor+';">'+T.prevWeek+'</button>'+
-      '<div style="font-size:var(--fs-other);font-weight:900;color:var(--ink);">'+weekLabel+'</div>'+
-      '<button onclick="renderReport('+(weekOffset+1)+')" style="padding:6px 14px;border:2px solid var(--border);border-radius:99px;background:var(--card);font-family:inherit;font-size:calc(var(--fs-other) - 2px);font-weight:900;color:'+nextColor+';cursor:'+nextCursor+';">'+T.nextWeek+'</button>'+
-    '</div>'+
+    '<div class="report-week">'+weekLabel+'</div>'+
     '<div class="report-stat-row">'+
       '<div class="report-stat hl"><div class="report-stat-label">DAYS STUDIED</div><div class="report-stat-val">'+studiedDays+'<span style="font-size:calc(var(--fs-other) - 2px);opacity:0.7;"> / 7</span></div><div class="report-stat-unit">'+T.statDays+'</div></div>'+
       '<div class="report-stat hl4"><div class="report-stat-label">SESSIONS</div><div class="report-stat-val">'+totalSessions+'</div><div class="report-stat-unit">'+T.statSessions+'</div></div>'+
@@ -1224,12 +1227,6 @@ function renderReport(weekOffset=0){
 }
 let spellCurrent=0,spellOk=0,spellNg=0,spellMissed=[],spellAnswered=false;
 
-function speakSpell(){
-  const btn=document.getElementById('spellSpeakBtn');
-  btn.classList.add('speaking');btn.textContent='🔉';
-  speakEn(btn._word||'');
-  setTimeout(()=>{btn.classList.remove('speaking');btn.textContent='🔊';},1500);
-}
 function normalizeSpell(s){
   return s.toLowerCase().replace(/[\s\-''\u2019]/g,'');
 }
@@ -1237,10 +1234,10 @@ function normalizeSpell(s){
 function renderSpell(){
   spellAnswered=false;
   const inp=document.getElementById('spellInput');
-  inp.value='';inp.className='';inp.disabled=false;
+  inp.value='';inp.className='';inp.readOnly=false;
   document.getElementById('spellFeedback').textContent='';
   document.getElementById('spellFeedback').style.color='';
-  document.getElementById('spellSkipBtn').style.display='none';
+  document.getElementById('spellMainBtn').textContent=T.spellCheck;
 
   const q=sessionDeck[spellCurrent];
   const prog=loadProgress();
@@ -1248,8 +1245,7 @@ function renderSpell(){
   makePips('spellMasteryPips',mastery,false);
 
   document.getElementById('spellWordJp').textContent=q.jp||'—';
-  const spellBtn=document.getElementById('spellSpeakBtn');
-  spellBtn._word=q.w;spellBtn.classList.remove('speaking');spellBtn.textContent='🔊';
+  setSpeak('spellSpeakBtn',q.w,true);
   const exJp=q.exJp||'';
   const ea=document.getElementById('spellExArea');
   if(exJp){document.getElementById('spellWordExJp').textContent=exJp;ea.style.display='';}
@@ -1270,7 +1266,7 @@ function submitSpelling(){
   const inp=document.getElementById('spellInput');
   const q=sessionDeck[spellCurrent];
   const answer=inp.value.trim();
-  if(!answer)return;
+  if(!answer){inp.focus();return;}
 
   const isCorrect=normalizeSpell(answer)===normalizeSpell(q.w);
   spellAnswered=true;
@@ -1285,19 +1281,22 @@ function submitSpelling(){
     setTimeout(()=>advanceSpell(),700);
   }else{
     inp.className='wrong';
-    inp.disabled=true;
+    inp.readOnly=true;  // disabled にするとキーボードが閉じて画面が動くため
     document.getElementById('spellFeedback').textContent=T.spellWrongAnswer(q.w);
     document.getElementById('spellFeedback').style.color='var(--wrong)';
-    document.getElementById('spellSkipBtn').style.display='block';
+    document.getElementById('spellMainBtn').textContent=T.spellNext;
     document.getElementById('spellNgCount').textContent=spellNg;
   }
 }
 
-function skipSpelling(){
-  advanceSpell();
+// 右下のボタン：回答前は答え合わせ、不正解のあとは次へ（正解は自動で次へ進む）
+function spellMain(){
+  if(!spellAnswered)submitSpelling();
+  else if(document.getElementById('spellInput').className==='wrong')advanceSpell();
 }
 
 function advanceSpell(){
+  if(!document.getElementById('spellScreen').classList.contains('active'))return;
   spellCurrent++;
   if(spellCurrent>=sessionDeck.length){
     addHistory({date:localDateStr(),correct:spellOk,wrong:spellNg,total:sessionDeck.length});
@@ -1352,7 +1351,7 @@ function copyResult(){
   showToast(T.toastCopied);
 }
 function goToDash(){updateDash();showScreen('dashScreen');}
-function endSession(){if(confirm(T.confirmEnd))goToDash();}
+function endSession(){document.activeElement?.blur();openModal('endModal');}
 
 // 単語一覧
 let currentFilter='all';
@@ -1565,6 +1564,18 @@ function toggleExclude(id,btn){
   prog[id].excluded=!prog[id].excluded;saveProgress(prog);
   const ex=prog[id].excluded;btn.classList.toggle('on',!ex);btn.textContent=ex?'✕':'✓';
   btn.closest('.word-item').classList.toggle('excluded',ex);showToast(ex?T.toastExcluded:T.toastUnexcluded);
+}
+
+// キーボードが出たとき、下のボタンが隠れないように画面の高さを見えている範囲に合わせる
+if(window.visualViewport){
+  const vv=window.visualViewport,root=document.documentElement;
+  const fit=()=>{
+    const open=vv.scale<1.05&&root.clientHeight-vv.height>120;
+    document.body.classList.toggle('kb-open',open);
+    if(open){root.style.setProperty('--vvh',vv.height+'px');root.style.setProperty('--vvt',vv.offsetTop+'px');}
+    else{root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');}
+  };
+  vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);
 }
 
 // 初期化

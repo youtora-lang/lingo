@@ -220,7 +220,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 /* 4択 */
 .quiz-choices{display:flex;flex-direction:column;gap:8px;width:100%;max-width:360px;flex-shrink:0;}
 .quiz-choice{width:100%;padding:13px 16px;background:var(--card);border:2px solid var(--border);border-radius:14px;font-family:inherit;font-size:var(--fs-choice);font-weight:800;color:var(--ink);cursor:pointer;transition:all 0.15s;text-align:left;display:flex;align-items:center;gap:10px;}
-.quiz-choice:hover:not(:disabled){border-color:var(--card-flip);background:var(--bg);transform:translateY(-1px);}
+@media(hover:hover){.quiz-choice:hover:not(:disabled){border-color:var(--card-flip);background:var(--bg);transform:translateY(-1px);}}
 .quiz-choice.correct{border-color:var(--correct);background:var(--correct-pale);color:#1A5A20;}
 .quiz-choice.wrong{border-color:var(--wrong);background:var(--wrong-pale);color:#7A2A00;}
 .quiz-choice:disabled{cursor:default;transform:none;}
