@@ -71,19 +71,6 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .app-title{background:var(--card-flip);border:2px solid var(--border);border-radius:99px;padding:7px 22px;font-size:calc(var(--fs-other) + 2px);font-weight:900;color:var(--white);letter-spacing:0.15em;font-family:'Nunito',sans-serif;display:flex;align-items:center;gap:8px;}
 .title-dot{width:8px;height:8px;border-radius:50%;background:var(--gold-lt);}
 
-/* Phrase of the Day */
-.phrase-card{background:var(--accent-cobalt);border:2px solid var(--border);border-radius:20px;padding:18px 20px 16px;margin-bottom:12px;position:relative;overflow:hidden;}
-.phrase-card::after{display:none;}
-.phrase-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-.phrase-label{font-size:calc(var(--fs-other) - 5px);font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.6);}
-.phrase-actions{display:flex;align-items:center;gap:8px;}
-.phrase-icon-btn{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);font-size:var(--fs-other);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;transition:all 0.2s;}
-.phrase-icon-btn:active{background:rgba(255,255,255,0.28);}
-.phrase-word{font-size:calc(var(--fs-other) * 2 + 4px);font-weight:900;color:var(--gold-lt);font-family:'Zen Maru Gothic',sans-serif;line-height:1.2;margin-bottom:3px;text-align:center;}
-.phrase-jp-word{font-size:calc(var(--fs-other) + 1px);font-weight:800;color:rgba(255,255,255,0.72);margin-bottom:12px;font-family:'Zen Maru Gothic',sans-serif;text-align:center;}
-.phrase-divider{height:1px;background:rgba(255,255,255,0.15);margin-bottom:12px;}
-.phrase-ex{font-size:calc(var(--fs-other) + 2px);font-weight:700;color:rgba(255,255,255,0.95);line-height:1.65;margin-bottom:5px;text-align:center;}
-.phrase-ex-jp{font-size:var(--fs-other);color:rgba(255,255,255,0.55);line-height:1.6;text-align:center;}
 
 /* レポート */
 .report-week-label{font-size:calc(var(--fs-other) - 3px);font-weight:900;color:var(--ink-lt);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;}

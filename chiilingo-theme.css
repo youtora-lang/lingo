@@ -59,7 +59,7 @@ body::before{display:none;}
 .title-dot{display:none;}
 .app-title{background:var(--pop);border:var(--line) solid var(--border);color:var(--on-pop);
   padding:6px 18px;letter-spacing:0.12em;gap:10px;}
-.app-title::before,.app-title::after,.gold-tag::before,.gold-tag::after,.phrase-label::before,.phrase-label::after{
+.app-title::before,.app-title::after,.gold-tag::before,.gold-tag::after{
   content:'';width:8px;height:8px;border-radius:50%;border:2px solid var(--border);background:var(--spot);flex-shrink:0;}
 
 /* ── ラベルのピル（カード上のタグ） ── */
@@ -68,22 +68,6 @@ body::before{display:none;}
 .gold-tag::before,.gold-tag::after{width:6px;height:6px;border-width:1.5px;background:var(--spot);}
 #fcTagBack{background:#fff!important;border-color:var(--border)!important;color:var(--ink)!important;}
 
-/* ── Phrase of the Day ── */
-.phrase-card{background:var(--card);border:var(--line) solid var(--border);border-radius:var(--radius-lg);
-  padding:26px 16px 16px;margin:24px 0 14px;overflow:visible;}
-.phrase-header{margin-bottom:6px;justify-content:flex-end;}
-.phrase-label{position:absolute;top:-15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;
-  background:var(--card);border:var(--line) solid var(--border);border-radius:99px;padding:4px 14px;
-  color:var(--ink);font-size:10px;letter-spacing:0.14em;white-space:nowrap;}
-.phrase-label::before,.phrase-label::after{width:6px;height:6px;border-width:1.5px;background:var(--spot);}
-.phrase-actions{position:absolute;top:10px;right:12px;}
-.phrase-icon-btn{width:32px;height:32px;border:2px solid var(--border);background:var(--card);color:var(--ink);}
-.phrase-icon-btn:active{background:var(--tint-deep);}
-.phrase-word{color:var(--accent-deep);margin-top:8px;}
-.phrase-jp-word{color:var(--ink-mid);margin-bottom:14px;}
-.phrase-divider{display:none;}
-.phrase-ex{background:var(--bg);border-radius:var(--radius-md) var(--radius-md) 0 0;padding:14px 14px 4px;margin:0;color:var(--ink);}
-.phrase-ex-jp{background:var(--bg);border-radius:0 0 var(--radius-md) var(--radius-md);padding:0 14px 14px;color:var(--ink-mid);}
 
 /* ── チケット ── */
 .ticket-banner{background:var(--card);border:var(--line) solid var(--border);border-radius:var(--radius-md);}
@@ -221,7 +205,7 @@ body::before{display:none;}
 
 
 /* ── 線画アイコン（絵文字の代わり。文字色に追従） ── */
-.nav-icon::before,.mode-icon::before,.speak-btn::before,#phraseSpeakBtn::before,.wi-speak::before,.ci-search::before{
+.nav-icon::before,.mode-icon::before,.speak-btn::before,.wi-speak::before,.ci-search::before{
   content:'';display:block;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;}
 .nav-icon::before{width:22px;height:22px;}
 .nav-btn:nth-child(1) .nav-icon{--ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 11l9-7 9 7'/><path d='M5 10v10h14V10'/><path d='M10 20v-6h4v6'/></svg>");}
@@ -233,11 +217,10 @@ body::before{display:none;}
 #modeFlash .mode-icon{--ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='7' width='14' height='13' rx='2.5'/><path d='M7 4h11.5A2.5 2.5 0 0 1 21 6.5V16'/></svg>");}
 #modeQuiz .mode-icon{--ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='5' cy='6' r='1.6'/><circle cx='5' cy='12' r='1.6'/><circle cx='5' cy='18' r='1.6'/><path d='M10 6h10M10 12h10M10 18h10'/></svg>");}
 #modeSpell .mode-icon{--ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20l1-4L16 5l3 3L8 19z'/><path d='M14 7l3 3'/></svg>");}
-.speak-btn,#phraseSpeakBtn,.wi-speak{--ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/><path d='M15.5 9a4 4 0 0 1 0 6'/><path d='M18.3 6.5a7.5 7.5 0 0 1 0 11'/></svg>");font-size:0!important;}
-.speak-btn::before,#phraseSpeakBtn::before{width:17px;height:17px;}
+.speak-btn,.wi-speak{--ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/><path d='M15.5 9a4 4 0 0 1 0 6'/><path d='M18.3 6.5a7.5 7.5 0 0 1 0 11'/></svg>");font-size:0!important;}
+.speak-btn::before{width:17px;height:17px;}
 .wi-speak{color:var(--ink-mid);}
 .wi-speak::before{width:18px;height:18px;}
-.phrase-icon-btn{font-size:15px;font-weight:900;}
 /* 検索窓の虫めがね（絵文字を消した span に線画を入れる） */
 .wl-body > div:first-child > span:first-child,.wl-sticky > div:first-child > span:first-child{--ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='10.5' cy='10.5' r='6'/><path d='M15 15l5 5'/></svg>");width:17px;height:17px;background:var(--ink-lt);
   -webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;}
@@ -248,12 +231,14 @@ body::before{display:none;}
 .prog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
 .prog-top .section-title{margin-bottom:0;}
 .streak-pill{background:var(--pop-lt);border:2px solid var(--border);border-radius:99px;padding:3px 12px;font-size:calc(var(--fs-other) - 2px);font-weight:900;color:var(--ink);white-space:nowrap;}
-.prog-all{display:flex;height:16px;background:var(--card);}
+.prog-card,.empty-card{margin:auto 0;padding:20px 18px;}
+#dashScreen .dash-body{display:flex;flex-direction:column;}
+.prog-all{display:flex;height:22px;background:var(--card);}
 .prog-all .prog-fill{border-radius:0;}
-.prog-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:11px;font-size:calc(var(--fs-other) - 2px);font-weight:800;color:var(--ink-mid);}
-.prog-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
-.prog-legend b{color:var(--ink);}
-.prog-legend span::before{content:'';width:10px;height:10px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;background:var(--card);}
+.prog-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;font-size:calc(var(--fs-other) - 2px);font-weight:800;color:var(--ink-mid);text-align:center;}
+.prog-legend b{display:block;font-family:var(--num-font);font-size:calc(var(--fs-other) * 2);line-height:1.25;font-weight:700;color:var(--ink);}
+.prog-legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--border);margin-right:5px;background:var(--card);}
+.empty-card p{text-align:center;font-size:var(--fs-other);font-weight:900;color:var(--ink);margin-bottom:14px;}
 .prog-legend .lg-master::before{background:var(--accent);}
 .prog-legend .lg-learning::before{background:var(--pop);}
 /* 設定の「その他」（畳んだ部分） */
@@ -268,7 +253,6 @@ body::before{display:none;}
 /* ── 差し色の薄い色（--pop-lt）を、各ページに1〜2か所だけ置く ──
    カードの中の一部だけに置く（入れすぎない） */
 /* ホーム：今日のフレーズの例文（左右対称の場所だけに置く） */
-.phrase-ex,.phrase-ex-jp{background:var(--pop-lt);}
 /* レポート：グラフの空き部分 */
 .report-bar-bg{background:var(--pop-lt);}
 /* 単語一覧：上=検索窓 */

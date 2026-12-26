@@ -15,7 +15,7 @@
 // ============================================================
 
 const CFG=window.LINGO_CONFIG;
-const CORE_VERSION='2026-12-26 08:28';
+const CORE_VERSION='2026-12-26 09:47';
 // 表示名から suffix（lingo / lingojp）を取り除くための正規表現
 const SUFFIX_RE=new RegExp(CFG.suffix+'$','i');
 
@@ -38,6 +38,7 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   modeFlash:'フラッシュ',modeQuiz:'4択クイズ',modeSpell:'スペリング',
   startSession:'セッションを始める →',
   toastAddWords:'⚠️ 語彙を追加してください',
+  emptyHome:'まだ単語がありません',emptyHomeBtn:'単語を追加する',
   // セッション共通
   tagT2N:`${t} → ${n}`,tagN2T:`${n} → ${t}`,
   titleFlash:x=>`• FLASH CARDS（${x}枚）•`,
@@ -153,6 +154,7 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   modeFlash:'Flash',modeQuiz:'Quiz',modeSpell:'Spelling',
   startSession:'Start Session →',
   toastAddWords:'⚠️ Please add words first',
+  emptyHome:'No words yet',emptyHomeBtn:'Add words',
   // session common
   tagT2N:`${t} → ${n}`,tagN2T:`${n} → ${t}`,
   titleFlash:x=>`• FLASH CARDS (${x}) •`,
@@ -288,22 +290,7 @@ function renderBodyHTML(){return `
       </div>
     </div>
 
-    <div class="phrase-card">
-      <div class="phrase-header">
-        <span class="phrase-label">Phrase of the Day</span>
-        <div class="phrase-actions">
-          <button class="phrase-icon-btn" id="phraseSpeakBtn" onclick="speakPhrase()">🔊</button>
-          <button class="phrase-icon-btn" onclick="renderPhraseOfDay(true)">↺</button>
-        </div>
-      </div>
-      <div class="phrase-word" id="phraseWord">—</div>
-      <div class="phrase-jp-word" id="phraseJpWord"></div>
-      <div class="phrase-divider"></div>
-      <div class="phrase-ex" id="phraseEx"></div>
-      <div class="phrase-ex-jp" id="phraseExJp"></div>
-    </div>
-
-    <div class="section-card prog-card">
+    <div class="section-card prog-card" id="progCard">
       <div class="prog-top">
         <div class="section-title">${T.sectionProgress}</div>
         <div class="streak-pill"><span id="streakCount">0</span> ${T.statUnitStreak}</div>
@@ -317,6 +304,10 @@ function renderBodyHTML(){return `
         <span class="lg-learning">${T.wlFilterLearning} <b id="progLearningNum">0</b></span>
         <span class="lg-new">${T.wlFilterNew} <b id="progNewNum">0</b></span>
       </div>
+    </div>
+    <div class="section-card empty-card" id="emptyCard" style="display:none">
+      <p>${T.emptyHome}</p>
+      <button class="main-btn" onclick="goAddWords()">${T.emptyHomeBtn}</button>
     </div>
   </div>
   <div class="dock dock-home">
@@ -900,19 +891,12 @@ function buildSessionDeck(prog){
   return shuffle(deck).slice(0,goal);
 }
 
-// Phrase of the Day
-function renderPhraseOfDay(random=false){
-  if(!WORDS.length){document.getElementById('phraseWord').textContent='add words';document.getElementById('phraseJpWord').textContent='and expressions';['phraseEx','phraseExJp'].forEach(id=>{document.getElementById(id).textContent='';document.getElementById(id).style.display='none';});return;}
-  const w=random?WORDS[Math.floor(Math.random()*WORDS.length)]:WORDS[(()=>{const t=new Date();return(t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate())%WORDS.length;})()];
-  document.getElementById('phraseWord').textContent=w.w||'—';
-  document.getElementById('phraseJpWord').textContent=w.jp||'';
-  document.getElementById('phraseEx').textContent=w.ex||'';
-  document.getElementById('phraseEx').style.display=w.ex?'':'none';
-  document.getElementById('phraseExJp').textContent=w.exJp||'';
-  document.getElementById('phraseExJp').style.display=w.exJp?'':'none';
-  document.getElementById('phraseSpeakBtn')._word=w.w;
+// ホームの「単語を追加する」：設定の追加欄を開く
+function goAddWords(){
+  showTab('settings',document.querySelector('#dashScreen .nav-btn:last-child'));
+  const ta=document.getElementById('wordsImportTextarea');
+  ta.scrollIntoView({block:'center'});ta.focus({preventScroll:true});
 }
-function speakPhrase(){speakEn(document.getElementById('phraseSpeakBtn')._word||'');}
 
 // TTS
 let _ttsTimeout=null;
@@ -972,7 +956,8 @@ function updateDash(){
   document.getElementById('startSessionBtn').textContent=T.startSession;
   applyAppTitle((s.appName||CFG.appNameDefault).replace(SUFFIX_RE,'')+CFG.suffix);
   showTicketBanner();
-  renderPhraseOfDay();
+  document.getElementById('progCard').style.display=total?'':'none';
+  document.getElementById('emptyCard').style.display=total?'none':'';
 }
 
 // セッション

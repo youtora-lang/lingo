@@ -96,7 +96,7 @@ plus `node --check lingo-core.js` for syntax.
 ### Screens
 
 Each app has these screens (toggled by adding/removing `.active` class):
-- `dashScreen` — home: mode + start button on top, then phrase of the day, then one progress bar with the streak
+- `dashScreen` — home: one progress card (bar, counts, streak) above; mode and start button in the bottom dock. With no words, an "add words" card replaces the progress
 - `fcScreen` — flashcard mode (flip animation)
 - `quizScreen` — 4-choice quiz
 - `spellScreen` — typing/spelling mode
