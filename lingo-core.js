@@ -15,7 +15,13 @@
 // ============================================================
 
 const CFG=window.LINGO_CONFIG;
-const CORE_VERSION='2026-12-26 11:04';
+// 画面の「表示サイズ」を大きくしている端末では横幅が 300px 台前半になり、部品が入りきらない。
+// 幅 360px 分を画面に収めて表示する（それ以上の幅の端末では何もしない）
+if(Math.min(screen.width,screen.height)<360){
+  const m=document.querySelector('meta[name="viewport"]');
+  if(m)m.content=m.content.replace(/width=device-width/,'width=360').replace(/,?\s*initial-scale=[\d.]+/,'');
+}
+const CORE_VERSION='2026-12-26 11:25';
 // 表示名から suffix（lingo / lingojp）を取り除くための正規表現
 const SUFFIX_RE=new RegExp(CFG.suffix+'$','i');
 

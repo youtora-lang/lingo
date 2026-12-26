@@ -261,15 +261,15 @@ body::before{display:none;}
 .prog-top .section-title{margin-bottom:0;}
 .streak-pill{background:var(--pink);border:2px solid var(--border);border-radius:99px;padding:3px 12px;font-size:calc(var(--fs-other) - 2px);font-weight:900;color:var(--ink);white-space:nowrap;}
 /* 上：アプリ名（スクロールしない） */
-.home-top{flex-shrink:0;padding-top:14px;}
+.home-top{flex-shrink:0;padding:14px 0 6px;}
 /* 大きめのスマホを基準にした大きさ（ブラウザ表示の高さ約740px、アプリ表示の約850〜930px）。
    高い画面では余白ではなく文字と部品を大きくする。小さい画面では縮めず、この部分をスクロールして見る */
 /* --x：画面の高さの余りを8等分した値。カードの中の余白に少しずつ足す */
-#dashScreen{--x:clamp(0px,calc((100vh - 745px) / 8),12px);}
-#dashScreen .dash-body{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:8px;}
+#dashScreen{--x:clamp(0px,calc((100vh - 730px) / 8),12px);}
+#dashScreen .dash-body{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:4px;}
 #dashScreen .dash-body > *{flex-shrink:0;margin-bottom:0;}
 /* おすすめの単語 */
-.sg-card{position:relative;background:var(--card);border:var(--line) solid var(--border);border-radius:var(--radius-lg);padding:calc(26px + var(--x)) 18px calc(16px + var(--x));text-align:center;}
+.sg-card{position:relative;background:var(--card);border:var(--line) solid var(--border);border-radius:var(--radius-lg);padding:calc(24px + var(--x)) 18px calc(14px + var(--x));text-align:center;}
 .sg-label{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--border);border-radius:99px;padding:3px 14px;font-size:calc(var(--fs-other) - 3px);font-weight:900;color:var(--ink);white-space:nowrap;}
 .sg-label::before,.sg-label::after{content:'';width:6px;height:6px;border-radius:50%;border:1.5px solid var(--border);background:var(--spot);flex-shrink:0;}
 .sg-level{position:absolute;top:10px;left:12px;height:32px;padding:0 24px 0 11px;border:2px solid var(--border);border-radius:99px;font-family:inherit;font-size:16px;font-weight:900;color:#fff;cursor:pointer;-webkit-appearance:none;appearance:none;
@@ -280,22 +280,22 @@ body::before{display:none;}
 .sg-word .wi-speak{position:absolute;top:10px;right:12px;width:32px;height:32px;border:2px solid var(--border);border-radius:50%;background:var(--card);color:var(--ink);}
 .sg-mean{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 10px;margin-top:4px;font-size:calc(var(--fs-other) - 1px);color:var(--ink-mid);font-weight:700;}
 .sg-mean b{font-size:calc(var(--fs-other) + 2px);color:var(--ink);}
-.sg-ex{margin-top:calc(12px + var(--x));padding:calc(13px + var(--x)) 14px;border-radius:16px;background:var(--aqua);font-size:calc(var(--fs-other) + 1px);font-weight:800;line-height:1.5;color:var(--ink);}
+.sg-ex{margin-top:calc(9px + var(--x));padding:calc(10px + var(--x)) 14px;border-radius:16px;background:var(--aqua);font-size:calc(var(--fs-other) + 1px);font-weight:800;line-height:1.5;color:var(--ink);}
 .sg-ex small{display:block;font-size:calc(var(--fs-other) - 1px);font-weight:700;color:var(--ink-mid);}
-.sg-btns{display:flex;gap:10px;margin-top:calc(13px + var(--x));}
+.sg-btns{display:flex;gap:10px;margin-top:calc(11px + var(--x));}
 .sg-btns button{flex:1;min-height:48px;padding:4px 10px;border:2px solid var(--border);border-radius:14px;font-family:inherit;font-size:var(--fs-other);font-weight:900;cursor:pointer;}
 .sg-btns .sg-next{flex:0 0 72px;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ink);}
 .sg-yes{background:var(--add);color:#fff;}
 .sg-done{padding-top:32px;}
 .sg-done p{font-size:var(--fs-other);font-weight:800;line-height:1.6;color:var(--ink);margin-bottom:10px;}
 /* 進捗：数字を大きく、バーと一緒に1枚で */
-.prog-card,.empty-card{padding:calc(15px + var(--x)) 18px calc(14px + var(--x));}
-.prog-top{margin-bottom:12px;}
+.prog-card,.empty-card{padding:calc(11px + var(--x)) 18px calc(10px + var(--x));}
+.prog-top{margin-bottom:8px;}
 .prog-all{display:flex;height:22px;background:var(--card);}
 .prog-all .prog-fill{border-radius:0;}
-.prog-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:13px;font-size:calc(var(--fs-other) - 2px);font-weight:800;color:var(--ink-mid);}
-.prog-legend span{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;}
-.prog-legend b{font-family:var(--num-font);font-size:calc(var(--fs-other) * 1.7);line-height:1.1;font-weight:700;color:var(--ink);}
+.prog-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;font-size:calc(var(--fs-other) - 2px);font-weight:800;color:var(--ink-mid);}
+.prog-legend span{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 5px;min-width:0;white-space:nowrap;}
+.prog-legend b{font-family:var(--num-font);font-size:calc(var(--fs-other) * 1.7);line-height:1.1;font-weight:700;color:var(--ink);flex-basis:100%;text-align:center;}
 .prog-legend span::before{content:'';width:10px;height:10px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;background:var(--card);}
 .empty-card p{text-align:center;font-size:var(--fs-other);font-weight:800;color:var(--ink);margin-bottom:10px;}
 .empty-card .main-btn{height:46px;background:var(--card);}
@@ -400,6 +400,8 @@ body::before{display:none;}
 }
 /* 高さのある画面（大きめのスマホのアプリ表示） */
 @media(min-height:840px){
+  #dashScreen .dash-body{gap:16px;padding-top:22px;padding-bottom:8px;}
+  .prog-top{margin-bottom:12px;}
   #dashScreen{--x:clamp(0px,calc((100vh - 860px) / 8),12px);}
   .sg-card{padding:calc(34px + var(--x)) 20px calc(20px + var(--x));}
   .sg-word{font-size:calc(var(--fs-other) * 2.6);min-height:46px;}
@@ -412,8 +414,7 @@ body::before{display:none;}
   .prog-card,.empty-card{padding:calc(20px + var(--x)) 20px;}
   .prog-all{height:24px;}
   .prog-legend{margin-top:16px;}
-  .prog-legend span{flex-wrap:wrap;}
-  .prog-legend b{flex-basis:100%;text-align:center;font-size:calc(var(--fs-other) * 2.1);}
+  .prog-legend b{font-size:calc(var(--fs-other) * 2.1);}
   .dock-home .mode-btn{padding:12px 6px;}
   .dock-home .start-btn{height:60px;}
 }

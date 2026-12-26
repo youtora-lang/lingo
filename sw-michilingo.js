@@ -7,7 +7,8 @@
 // v7: 配色を全ページ共通（緑の背景＋黄色のボタン）に変更
 // v8: ホームの Phrase of the Day を「おすすめの単語」に変更
 // v10: 更新をすぐ反映（ブラウザに残った古いファイルを使わず、サーバーに確認する）
-const CACHE = 'michilingo-v10';
+// v11: 画面の表示サイズが大きい端末でも収まるように調整
+const CACHE = 'michilingo-v11';
 const ASSETS = ['./michilingo.html', './lingo-core.js', './lingo-suggest.js', './lingo.css', './chiilingo-theme.css', './chiilingo-theme.js'];
 
 // インストール: 本体とコアをプリキャッシュ（失敗しても SW 自体は継続）
