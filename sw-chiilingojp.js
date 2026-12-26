@@ -6,14 +6,15 @@
 // v6: 操作ボタンを画面の下の決まった位置に統一
 // v7: 配色を全ページ共通（緑の背景＋黄色のボタン）に変更
 // v8: ホームの Phrase of the Day を「おすすめの単語」に変更
-const CACHE = 'chiilingojp-v9';
+// v10: 更新をすぐ反映（ブラウザに残った古いファイルを使わず、サーバーに確認する）
+const CACHE = 'chiilingojp-v10';
 const ASSETS = ['./chiilingojp.html', './lingo-core.js', './lingo-suggest.js', './lingo.css', './chiilingo-theme.css', './chiilingo-theme.js'];
 
 // インストール: 本体とコアをプリキャッシュ（失敗しても SW 自体は継続）
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {})
+    caches.open(CACHE).then(c => c.addAll(ASSETS.map(a => new Request(a, { cache: 'reload' })))).catch(() => {})
   );
 });
 
@@ -35,7 +36,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.open(CACHE).then(cache =>
       cache.match(e.request).then(cached => {
-        const networkFetch = fetch(e.request).then(res => {
+        const networkFetch = fetch(e.request.url, { cache: 'no-cache' }).then(res => {
           if (res.ok) cache.put(e.request, res.clone());
           return res;
         });
