@@ -21,7 +21,7 @@ if(Math.min(screen.width,screen.height)<360){
   const m=document.querySelector('meta[name="viewport"]');
   if(m)m.content=m.content.replace(/width=device-width/,'width=360').replace(/,?\s*initial-scale=[\d.]+/,'');
 }
-const CORE_VERSION='2026-12-26 11:25';
+const CORE_VERSION='2026-12-26 12:30';
 // 表示名から suffix（lingo / lingojp）を取り除くための正規表現
 const SUFFIX_RE=new RegExp(CFG.suffix+'$','i');
 
@@ -968,8 +968,8 @@ function answerSuggest(add){
 }
 // 単語を追加する画面（単語一覧・ホーム・設定から開く）
 function openAddWords(){
+  // 自動では入力欄を選ばない（キーボードが出て、説明が読めなくなるため）
   updateWordsCountLabel();openModal('addModal');
-  document.getElementById('wordsImportTextarea').focus({preventScroll:true});
 }
 
 // TTS
@@ -1430,7 +1430,7 @@ function copyResult(){
   navigator.clipboard.writeText(text).catch(()=>{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);});
   showToast(T.toastCopied);
 }
-function goToDash(){updateDash();showScreen('dashScreen');}
+function goToDash(){updateDash();showScreen('dashScreen');applyUpdate();}
 function endSession(){document.activeElement?.blur();openModal('endModal');}
 
 // 単語一覧
@@ -1664,7 +1664,7 @@ function showTab(tab,btn){
   showScreen(tabScreens[tab]);
   if(tab==='wordlist'){wlOpenId=null;const inp=document.getElementById('wlSearchInput');if(inp)inp.value='';renderWordList();}
   if(tab==='settings')loadSettingsUI();
-  if(tab==='dash')updateDash();
+  if(tab==='dash'){updateDash();applyUpdate();}
   if(tab==='report')renderReport(0);
 }
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
@@ -1677,6 +1677,18 @@ function toggleExclude(id){
   const prog=loadProgress();if(!prog[id])prog[id]={correct:0,wrong:0,lastSeen:null};
   prog[id].excluded=!prog[id].excluded;saveProgress(prog);
   renderWordList();showToast(prog[id].excluded?T.toastExcluded:T.toastUnexcluded);
+}
+
+// 新しい版が届いたら自動で切り替える。学習中や入力中は待ち、ホームを表示しているときだけ読み込み直す
+let updateReady=false;
+function applyUpdate(){
+  const idle=document.getElementById('dashScreen').classList.contains('active')&&!document.querySelector('.modal-overlay:not(.hidden)');
+  if(updateReady&&idle){updateReady=false;location.reload();}
+}
+if('serviceWorker' in navigator&&navigator.serviceWorker.controller){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{updateReady=true;applyUpdate();});
+  // 開いたままのアプリに戻ってきたときも、新しい版がないか確認する
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});});
 }
 
 // キーボードが出たとき、下のボタンが隠れないように画面の高さを見えている範囲に合わせる

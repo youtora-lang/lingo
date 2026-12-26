@@ -8,7 +8,8 @@
 // v8: ホームの Phrase of the Day を「おすすめの単語」に変更
 // v10: 更新をすぐ反映（ブラウザに残った古いファイルを使わず、サーバーに確認する）
 // v11: 画面の表示サイズが大きい端末でも収まるように調整
-const CACHE = 'chiilingojp-v11';
+// v12: 単語追加の画面をキーボード表示中も収まるように／新しい版へ自動で切り替え
+const CACHE = 'chiilingojp-v12';
 const ASSETS = ['./chiilingojp.html', './lingo-core.js', './lingo-suggest.js', './lingo.css', './chiilingo-theme.css', './chiilingo-theme.js'];
 
 // インストール: 本体とコアをプリキャッシュ（失敗しても SW 自体は継続）

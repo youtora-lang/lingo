@@ -114,6 +114,9 @@ Each app has these screens (toggled by adding/removing `.active` class):
 - 4択・スペリングとも、正解は自動で次へ、不正解は「次へ」で進む。
 - 確認画面は下から出す（`confirm()` は使わない）。キーボード表示中は `--vvh` と `body.kb-open` で高さを合わせる。
 
+- 入力画面（`#addModal` / `#importModal`）は、キーボード表示中は説明をしまい、題名・入力欄・ボタンが必ず見える高さに縮める。
+- 新しい版は `applyUpdate()` が自動で切り替える。Service Worker が入れ替わったあと、ホームを表示していて入力画面も開いていないときだけ読み込み直す（学習中は待つ）。そのため、公開のたびに sw のキャッシュ番号を上げること。
+
 ### AEP ガイド（2026-12）
 
 - `aep_guide.html` / `aepmini_guide.html` は単独で動くページ。下のタブ（使い方・始め方・スコア）で切り替える。`#score` などで直接開ける。配色は青緑の背景、白いカード、珊瑚色の見出し、黄色のボタン。

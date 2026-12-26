@@ -390,6 +390,7 @@ body::before{display:none;}
 .report-week{text-align:center;font-size:calc(var(--fs-other) + 1px);font-weight:900;margin-bottom:14px;}
 /* 確認画面も下から出す */
 .modal-overlay{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100vh);height:var(--vvh,100dvh);align-items:flex-end;padding:16px 16px calc(16px + env(safe-area-inset-bottom));}
+.modal-box{max-height:100%;overflow-y:auto;}
 .modal-btn{min-height:52px;}
 /* 縦が短い画面：4択がスクロールなしで収まるように、例文をしまって詰める */
 @media(max-height:680px){.quiz-choices{gap:7px;}.quiz-choice{padding:9px 14px;}}
@@ -420,6 +421,12 @@ body::before{display:none;}
 }
 /* キーボード表示中：タブと例文をしまい、答える場所を広く取る */
 body.kb-open .nav{display:none;}
+/* 入力画面は、題名・入力欄・ボタンが必ず見えるようにする（説明は閉じる。書き方は入力欄の例でわかる） */
+body.kb-open .modal-overlay{padding:8px 16px;}
+body.kb-open #addModal .modal-box,body.kb-open #importModal .modal-box{display:flex;flex-direction:column;padding:16px 18px;}
+body.kb-open #addModal .modal-box > *,body.kb-open #importModal .modal-box > *{flex-shrink:0;}
+body.kb-open #addModal .set-note,body.kb-open .add-foot{display:none;}
+body.kb-open #addModal .modal-textarea,body.kb-open #importModal .modal-textarea{flex:0 1 150px;height:150px;min-height:64px;margin:4px 0 12px;}
 body.kb-open #spellScreen .ex-area-front,body.kb-open #spellScreen .pip-row{display:none!important;}
 body.kb-open .quiz-question{min-height:44px;padding:4px 16px;}
 body.kb-open .quiz-question .gold-tag{display:none;}
