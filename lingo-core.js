@@ -39,8 +39,8 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   startSession:'セッションを始める →',
   toastAddWords:'⚠️ 語彙を追加してください',
   emptyHome:'おすすめを登録するか、自分の単語を追加してください',emptyHomeBtn:'自分の単語を追加する',
-  sgLevel:'レベル',sgSpeak:'読み上げ',sgNo:'登録しない',sgYes:'登録する',sgAdded:w=>`「${w}」を登録しました`,
-  sgDone:'このレベルのおすすめは、すべて見ました。左上でレベルを変えられます。',sgAgain:'登録しなかった単語をもう一度見る',
+  sgLevel:'レベル',sgSpeak:'読み上げ',sgNext:'次のおすすめ',sgYes:'登録する',sgAdded:w=>`「${w}」を登録しました`,
+  sgDone:'このレベルのおすすめは、すべて登録しました。左上でレベルを変えられます。',
   // セッション共通
   tagT2N:`${t} → ${n}`,tagN2T:`${n} → ${t}`,
   titleFlash:x=>`• FLASH CARDS（${x}枚）•`,
@@ -157,8 +157,8 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   startSession:'Start Session →',
   toastAddWords:'⚠️ Please add words first',
   emptyHome:'Add a suggested word above, or your own',emptyHomeBtn:'Add my own words',
-  sgLevel:'Level',sgSpeak:'Listen',sgNo:'No thanks',sgYes:'Add it',sgAdded:w=>`Added "${w}"`,
-  sgDone:"You've seen every word at this level. Change the level at the top left.",sgAgain:'Show the words I skipped',
+  sgLevel:'Level',sgSpeak:'Listen',sgNext:'Next word',sgYes:'Add it',sgAdded:w=>`Added "${w}"`,
+  sgDone:"You've added every word at this level. Change the level at the top left.",
   // session common
   tagT2N:`${t} → ${n}`,tagN2T:`${n} → ${t}`,
   titleFlash:x=>`• FLASH CARDS (${x}) •`,
@@ -306,13 +306,12 @@ function renderBodyHTML(){return `
         <div class="sg-mean"><span id="sgPh"></span><b id="sgJp"></b></div>
         <div class="sg-ex"><span id="sgEx"></span><small id="sgExJp"></small></div>
         <div class="sg-btns">
-          <button class="sg-no" onclick="answerSuggest(false)">${T.sgNo}</button>
           <button class="sg-yes" onclick="answerSuggest(true)">${T.sgYes}</button>
+          <button class="sg-next" onclick="answerSuggest(false)" aria-label="${T.sgNext}" title="${T.sgNext}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
       <div id="sgDone" class="sg-done" style="display:none">
         <p>${T.sgDone}</p>
-        <button class="sg-no" id="sgAgain" onclick="resetSuggest()">${T.sgAgain}</button>
       </div>
     </div>
 
@@ -918,8 +917,8 @@ function buildSessionDeck(prog){
 }
 
 // ── おすすめの単語（lingo-suggest.js）──
-// 選んだレベルのうち、未登録で「登録しない」も選んでいない単語を、日替わりの位置から順に1つ出す。
-// レベルと「登録しない」の記録は {prefix}_suggest に保存する（学習データとは別）。
+// 選んだレベルの未登録の単語を、日替わりの位置から順に1つ出す。矢印で次へ進み、一巡したら最初に戻る。
+// レベルと、この一巡で先送りした単語（skipped）は {prefix}_suggest に保存する（学習データとは別）。
 const SG_DATA=(window.LINGO_SUGGEST||{})[CFG.ttsLang]||{};
 const SG_KEY=CFG.prefix+'_suggest';
 let sgCurrent=null;
@@ -939,11 +938,15 @@ function renderSuggest(){
   document.getElementById('sgLevel').innerHTML=levels.map(l=>`<option${l===st.level?' selected':''}>${l}</option>`).join('');
   const all=suggestList(st.level),d=new Date(),start=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%all.length;
   const order=[...all.slice(start),...all.slice(0,start)];
-  const q=order.find(x=>!have.has(norm(x.w))&&!skipped.has(x.w));
+  const left=order.filter(x=>!have.has(norm(x.w)));
+  let q=left.find(x=>!skipped.has(x.w));
+  if(!q&&left.length){ // 一巡した：先送りの記録を消して最初から
+    const lv=new Set(all.map(x=>x.w));st.skipped=st.skipped.filter(w=>!lv.has(w));saveSuggest(st);q=left[0];
+  }
   sgCurrent=q||null;
   document.getElementById('sgBody').style.display=q?'':'none';
   document.getElementById('sgDone').style.display=q?'none':'';
-  if(!q){document.getElementById('sgAgain').style.display=all.some(x=>skipped.has(x.w)&&!have.has(norm(x.w)))?'':'none';return;}
+  if(!q)return;
   [['sgWord','w'],['sgPh','ph'],['sgJp','jp'],['sgEx','ex'],['sgExJp','exJp']].forEach(([id,k])=>{document.getElementById(id).textContent=q[k]||'';});
   // かなだけの単語は読みが同じなので出さない
   document.getElementById('sgPh').style.display=q.ph&&q.ph!==q.w?'':'none';
@@ -958,11 +961,6 @@ function answerSuggest(add){
     showToast(T.sgAdded(q.w));
   }else{const st=loadSuggest();st.skipped.push(q.w);saveSuggest(st);renderSuggest();}
 }
-function resetSuggest(){
-  const st=loadSuggest(),level=new Set(suggestList(st.level).map(x=>x.w));
-  st.skipped=st.skipped.filter(w=>!level.has(w));saveSuggest(st);renderSuggest();
-}
-
 // ホームの「単語を追加する」：設定の追加欄を開く
 function goAddWords(){
   showTab('settings',document.querySelector('#dashScreen .nav-btn:last-child'));

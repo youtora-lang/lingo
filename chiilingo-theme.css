@@ -253,8 +253,8 @@ body::before{display:none;}
 .sg-ex{margin-top:calc(12px + var(--x));padding:calc(13px + var(--x)) 14px;border-radius:16px;background:var(--pop-lt);font-size:calc(var(--fs-other) + 1px);font-weight:800;line-height:1.5;color:var(--ink);}
 .sg-ex small{display:block;font-size:calc(var(--fs-other) - 1px);font-weight:700;color:var(--ink-mid);}
 .sg-btns{display:flex;gap:10px;margin-top:calc(13px + var(--x));}
-.sg-btns button,.sg-done button{flex:1;min-height:48px;padding:4px 10px;border:2px solid var(--border);border-radius:14px;font-family:inherit;font-size:var(--fs-other);font-weight:900;cursor:pointer;}
-.sg-no{background:var(--card);color:var(--ink-mid);}
+.sg-btns button{flex:1;min-height:48px;padding:4px 10px;border:2px solid var(--border);border-radius:14px;font-family:inherit;font-size:var(--fs-other);font-weight:900;cursor:pointer;}
+.sg-btns .sg-next{flex:0 0 72px;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ink);}
 .sg-yes{background:var(--pop);color:var(--on-pop);}
 .sg-done{padding-top:32px;}
 .sg-done p{font-size:var(--fs-other);font-weight:800;line-height:1.6;color:var(--ink);margin-bottom:10px;}
