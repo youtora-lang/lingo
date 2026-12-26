@@ -40,7 +40,7 @@ const CORE_VERSION='2026-07-02 23:26'; // 例: この行を編集時点のJST日
 
 4アプリとも chiilingo のデザインで統一している。共通コアには手を入れず、各アプリの html から次の2ファイルを追加で読み込む（ここを直すと全アプリに反映される）:
 
-- **`chiilingo-theme.css`** — lingo.css の後に読み込む上書きスタイル。AEP Score Chart 風（太い墨色の枠、ドット付きピル、袋文字の数字、下部タブバー）。配色は全ページ共通で、緑の背景（`--page`）、白いカード、黄色の主役ボタン（`--pop`）、赤の小さな差し色（`--spot`）、墨色の線。ページごとに色は変えない。`--bg` はカードの中の淡い面で、ページの背景ではない。lingo.css が `:root{` の入れ子で書かれているため、こちらも同じ入れ子で後勝ちにしている。
+- **`chiilingo-theme.css`** — lingo.css の後に読み込む上書きスタイル。AEP Score Chart 風（太い墨色の枠、ドット付きピル、袋文字の数字、下部タブバー）。配色は全ページ共通で、緑の背景（`--page`）、白いカード、黄色の主役ボタン（`--pop`）、赤の小さな差し色（`--spot`）、墨色の線。差し色は役割を決めて使う：水色（`--aqua`）=例文・答えの面・週のまとめ、ピンク（`--pink`）=ほめる所、墨色（`--sumi`）=レベルや絞り込みの選択中、濃い緑（`--add`）=「登録する」。黄色のボタンは1画面に1つだけ。ページごとに色は変えない。`--bg` はカードの中の淡い面で、ページの背景ではない。lingo.css が `:root{` の入れ子で書かれているため、こちらも同じ入れ子で後勝ちにしている。
 - **`chiilingo-theme.js`** — 画面に出る絵文字を MutationObserver で取り除く（コアの文言・HTMLはそのまま）。アイコンが必要な所（ナビ、モード、読み上げ、検索）は CSS の線画アイコンで置き換え。ステータスバーの theme-color も表示中ページの色に合わせる。単語一覧の検索窓と絞り込みボタンを `.wl-sticky` にまとめ、ホームのタイトルとともにスクロール時に上へ固定する。
 
 各 `sw-{app}.js` はこの2ファイルもキャッシュする。テーマを変えたら4つの sw すべてのキャッシュ名の番号を上げること。コアの画面HTMLのクラス名や構造を変えるときは、このテーマが崩れないか4アプリとも確認すること。
@@ -96,14 +96,14 @@ plus `node --check lingo-core.js` for syntax.
 ### Screens
 
 Each app has these screens (toggled by adding/removing `.active` class):
-- `dashScreen` — home: a suggested-word card (`lingo-suggest.js`: 20 words × A1/A2/B1/B2 per language, one `w|ph|jp|ex|exJp` per line; add or skip; level and skipped words live in `{prefix}_suggest`), then one progress card (bar, counts, streak); mode and start button in the bottom dock. With no words, an "add words" card replaces the progress
+- `dashScreen` — home: a suggested-word card (`lingo-suggest.js`: 20 words × A1/A2/B1/B2 per language, one `w|ph|jp|ex|exJp` per line; add, or tap refresh for another; skipped words come back after one round; level and skipped words live in `{prefix}_suggest`), then one progress card (bar, counts, streak); mode and start button in the bottom dock. With no words, an "add words" card replaces the progress
 - `fcScreen` — flashcard mode (flip animation)
 - `quizScreen` — 4-choice quiz
 - `spellScreen` — typing/spelling mode
 - `sessResultScreen` — post-session summary
 - `reportScreen` — weekly bar chart
-- `wordlistScreen` — searchable/filterable word list
-- `settingsScreen` — study settings and add-words; app name, tickets, backup and reset are folded under `#setMore`（その他）
+- `wordlistScreen` — searchable/filterable word list; tap a word to open its translation, speak and exclude buttons; the dock button opens `#addModal`（単語を追加、`openAddWords()`）
+- `settingsScreen` — study settings and a shortcut to `#addModal`; app name, tickets, backup and reset are folded under `#setMore`（その他）
 
 ### 操作ボタンの配置（2026-12）
 

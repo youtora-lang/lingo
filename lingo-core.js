@@ -15,7 +15,7 @@
 // ============================================================
 
 const CFG=window.LINGO_CONFIG;
-const CORE_VERSION='2026-12-26 09:57';
+const CORE_VERSION='2026-12-26 10:31';
 // 表示名から suffix（lingo / lingojp）を取り除くための正規表現
 const SUFFIX_RE=new RegExp(CFG.suffix+'$','i');
 
@@ -36,10 +36,10 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   statUnitStreak:'日連続',
   sectionProgress:'全体進捗',
   modeFlash:'フラッシュ',modeQuiz:'4択クイズ',modeSpell:'スペリング',
-  startSession:'セッションを始める →',
+  startSession:'セッションを始める →',startN:x=>`${x}語を始める →`,toastAllExcluded:'出題できる単語がありません。単語一覧で除外を解除してください',
   toastAddWords:'⚠️ 語彙を追加してください',
   emptyHome:'おすすめを登録するか、自分の単語を追加してください',emptyHomeBtn:'自分の単語を追加する',
-  sgLevel:'レベル',sgSpeak:'読み上げ',sgNext:'次のおすすめ',sgYes:'登録する',sgAdded:w=>`「${w}」を登録しました`,
+  sgLevel:'レベル',sgSpeak:'読み上げ',sgNext:'ほかのおすすめを見る',sgYes:'＋ 登録する',sgAdded:w=>`「${w}」を登録しました`,
   sgDone:'このレベルのおすすめは、すべて登録しました。左上でレベルを変えられます。',
   // セッション共通
   tagT2N:`${t} → ${n}`,tagN2T:`${n} → ${t}`,
@@ -49,7 +49,6 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   titleRetryFlash:x=>`• RETRY（${x}枚）•`,
   titleRetryQuiz:x=>`• RETRY QUIZ（${x}問）•`,
   titleRetrySpell:x=>`• RETRY SPELLING（${x}問）•`,
-  remainCards:x=>`残り${x}枚`,remainQs:x=>`残り${x}問`,
   btnAgain:'もう一度',btnGotIt:'覚えた！',
   flipBtn:'答えを見る',
   quizPick:'答えを選んでください',spellCheck:'答え合わせ',
@@ -64,12 +63,12 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   spellWrongAnswer:w=>`✕ 正解：${w}`,
   // 結果
   resultHigh:{title:'すばらしい！',sub:'定着が進んできた。この調子で続けよう。'},
-  resultMid:{title:'いい調子！',sub:'✕の単語を重点的に回していくと一気に伸びる。'},
+  resultMid:{title:'いい調子！',sub:'まちがえた単語をもう一度やると、一気に伸びる。'},
   resultLow:{title:'お疲れさま！',sub:'知らない単語に出会えた分だけ前進してる。毎日少しずつ！'},
   missedTitle:'📌 要復習の単語',
   copyBtn:'📋 結果をClaudeに貼り付け用コピー',
-  retryBtnInit:'✕ の単語だけもう一度',
-  retryBtn:x=>`✕ の${x}語をもう一度`,
+  retryBtnInit:'まちがえた単語をもう一度',
+  retryBtn:x=>`まちがえた${x}語をもう一度`,
   backToDash:'ホームへ戻る',
   copyReport:a=>`【${a.appName} 学習報告】${a.date}\n─────────────────\nセッション結果：${a.ok}/${a.deckLen}（正答率${a.pct}%）\n○ わかった：${a.ok}語　✕ もう一度：${a.ng}語\n─────────────────\n全体進捗：${a.mc}/${a.total}語 定着済み（${a.mcPct}%）\n連続学習：${a.streak}日🔥\n${a.missedCount?'\n要復習の単語：\n'+a.missed:'\n全問正解！完璧です🎉'}`,
   toastCopied:'📋 コピーしました！',
@@ -77,8 +76,9 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   dayLabels:['月','火','水','木','金','土','日'],
   thisWeek:'今週',lastWeek:'先週',weekRangeSep:' 〜 ',
   prevWeek:'← 前週',nextWeek:'次週 →',
-  statDays:'日 学習',statSessions:'セッション',statCorrect:'語 正解',statMastered:'語 定着済み（累計）',
-  graphTitle:'正解数 / 曜日',
+  today:'今日',statDays:'学習した日',statSessions:'セッション',statMastered:'定着した単語',
+  unitCorrect:'語',unitSessions:'回',unitMastered:'語',
+  graphTitle:'正解した数',
   noDataWeek:'この週の学習データはありません',
   // 単語一覧
   wlSearchPlaceholder:`${t}・${n}で検索...`,
@@ -86,7 +86,7 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   sortNumAsc:'登録順',sortNumDesc:'新しい順',sortStatusMaster:'定着→未学習',sortStatusNew:'未学習→定着',
   wlEmptySearch:q=>`「${q}」に一致する単語はありません`,
   wlEmpty:'単語がありません',
-  wiMetaMastered:'定着済み',wiMetaLearning:m=>`${m}回正解`,wiMetaNew:'未学習',
+  wiExclude:'出題しない',wiInclude:'出題に戻す',sortLabel:'並べ替え',
   toastExcluded:'除外しました',toastUnexcluded:'除外を解除しました',
   // 設定
   appNameLabel:'アプリ名',appNameSub:`「〇〇${cfg.suffix}」の〇〇部分を入力`,
@@ -97,12 +97,11 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   sessionSizeLabel:'1セッションの出題数',sessionSizeSub:'1回に出題される語数',
   autoSpeakLabel:'カード表示時に読み上げ',autoSpeakSub:`${t}→${n}のフラッシュ・4択のみ`,
   optOff:'オフ',optOn:'オン',
-  secAddWords:'語彙を追加',
+  addWords:'単語を追加',addWordsOpen:'開く',
   addWordsNote:'1行に1語、「単語、訳」の形で貼り付けてください。<br><span style="color:var(--ink-lt);">AEPの出力JSONもそのまま使えます。同じ単語は上書きされます。</span>',
-  btnAddWords:'➕ 追加する',btnReplaceAll:'全置換',
+  btnAddWords:'➕ 追加する',btnReplaceAll:'今の単語をすべて入れ替える',btnClose:'閉じる',
   wordsCount:x=>`現在 ${x}語 登録中`,
-  wordsNone:'（語彙未登録）',
-  importResultLabel:(total,added,updated)=>`✓ 合計${total}語（追加${added}語/更新${updated}語）`,
+  wordsNone:'単語はまだありません',
   toastImported:(added,updated)=>`✅ ${added?added+'語追加 ':''}${updated?updated+'語更新':''}`,
   toastEmptyText:'⚠️ テキストが空です',
   toastBadJson:'⚠️ JSONの形式が正しくありません',
@@ -154,10 +153,10 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   statUnitStreak:'day streak',
   sectionProgress:'Progress',
   modeFlash:'Flash',modeQuiz:'Quiz',modeSpell:'Spelling',
-  startSession:'Start Session →',
+  startSession:'Start Session →',startN:x=>`Start ${x} word${x===1?'':'s'} →`,toastAllExcluded:'Every word is skipped. Turn some back on in Words.',
   toastAddWords:'⚠️ Please add words first',
   emptyHome:'Add a suggested word above, or your own',emptyHomeBtn:'Add my own words',
-  sgLevel:'Level',sgSpeak:'Listen',sgNext:'Next word',sgYes:'Add it',sgAdded:w=>`Added "${w}"`,
+  sgLevel:'Level',sgSpeak:'Listen',sgNext:'Show another word',sgYes:'＋ Add it',sgAdded:w=>`Added "${w}"`,
   sgDone:"You've added every word at this level. Change the level at the top left.",
   // session common
   tagT2N:`${t} → ${n}`,tagN2T:`${n} → ${t}`,
@@ -167,7 +166,6 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   titleRetryFlash:x=>`• RETRY (${x}) •`,
   titleRetryQuiz:x=>`• RETRY QUIZ (${x}) •`,
   titleRetrySpell:x=>`• RETRY SPELLING (${x}) •`,
-  remainCards:x=>`Left: ${x}`,remainQs:x=>`Left: ${x}`,
   btnAgain:'Again',btnGotIt:'Got it!',
   flipBtn:'Show answer',
   quizPick:'Choose the answer',spellCheck:'Check',
@@ -187,7 +185,7 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   missedTitle:'📌 Review these',
   copyBtn:'📋 Copy for Claude',
   retryBtnInit:'Retry missed words',
-  retryBtn:x=>`Retry ${x} missed word(s)`,
+  retryBtn:x=>`Retry ${x} missed word${x===1?'':'s'}`,
   backToDash:'Back to Home',
   copyReport:a=>`[${a.appName} Study Report] ${a.date}\n─────────────────\nSession: ${a.ok}/${a.deckLen} (${a.pct}% correct)\n✓ Got it: ${a.ok}  ✕ Again: ${a.ng}\n─────────────────\nOverall: ${a.mc}/${a.total} mastered (${a.mcPct}%)\nStreak: ${a.streak} days 🔥\n${a.missedCount?'\nReview these:\n'+a.missed:'\nPerfect session! 🎉'}`,
   toastCopied:'📋 Copied!',
@@ -195,8 +193,9 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   dayLabels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
   thisWeek:'This Week',lastWeek:'Last Week',weekRangeSep:' – ',
   prevWeek:'← Prev',nextWeek:'Next →',
-  statDays:'days',statSessions:'sessions',statCorrect:'correct',statMastered:'mastered (total)',
-  graphTitle:'Correct / Day',
+  today:'Today',statDays:'Days studied',statSessions:'Sessions',statMastered:'Mastered',
+  unitCorrect:'words',unitSessions:'',unitMastered:'',
+  graphTitle:'Correct answers',
   noDataWeek:'No data for this week',
   // word list
   wlSearchPlaceholder:'Search words...',
@@ -204,7 +203,7 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   sortNumAsc:'Added order',sortNumDesc:'Newest first',sortStatusMaster:'Mastered→New',sortStatusNew:'New→Mastered',
   wlEmptySearch:q=>`No words match "${q}"`,
   wlEmpty:'No words yet',
-  wiMetaMastered:'Mastered',wiMetaLearning:m=>`${m} correct`,wiMetaNew:'New',
+  wiExclude:'Skip this word',wiInclude:'Bring it back',sortLabel:'Sort',
   toastExcluded:'Skipped',toastUnexcluded:'Back in rotation',
   // settings
   appNameLabel:'App Name',appNameSub:`The part before "${cfg.suffix}"`,
@@ -215,12 +214,11 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   sessionSizeLabel:'Session Size',sessionSizeSub:'Words per session',
   autoSpeakLabel:'Auto-speak',autoSpeakSub:'Flash & Quiz (target→native only)',
   optOff:'Off',optOn:'On',
-  secAddWords:'Add Words',
+  addWords:'Add words',addWordsOpen:'Open',
   addWordsNote:'One word per line: word, meaning<br><span style="color:var(--ink-lt);">AEP JSON output works too. Duplicates will be overwritten.</span>',
-  btnAddWords:'➕ Add',btnReplaceAll:'Replace All',
+  btnAddWords:'➕ Add',btnReplaceAll:'Replace all my words',btnClose:'Close',
   wordsCount:x=>`Total: ${x} words`,
-  wordsNone:'(no words yet)',
-  importResultLabel:(total,added,updated)=>`✓ Total: ${total} words (added: ${added} / updated: ${updated})`,
+  wordsNone:'No words yet',
   toastImported:(added,updated)=>`✅ ${added?added+' words added ':''}${updated?updated+' words updated':''}`,
   toastEmptyText:'⚠️ Nothing to import',
   toastBadJson:'⚠️ Invalid JSON format',
@@ -307,7 +305,7 @@ function renderBodyHTML(){return `
         <div class="sg-ex"><span id="sgEx"></span><small id="sgExJp"></small></div>
         <div class="sg-btns">
           <button class="sg-yes" onclick="answerSuggest(true)">${T.sgYes}</button>
-          <button class="sg-next" onclick="answerSuggest(false)" aria-label="${T.sgNext}" title="${T.sgNext}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="sg-next" onclick="answerSuggest(false)" aria-label="${T.sgNext}" title="${T.sgNext}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 1 0-2.2 6"/><path d="M20.5 5v6.5H14"/></svg></button>
         </div>
       </div>
       <div id="sgDone" class="sg-done" style="display:none">
@@ -332,7 +330,7 @@ function renderBodyHTML(){return `
     </div>
     <div class="section-card empty-card" id="emptyCard" style="display:none">
       <p>${T.emptyHome}</p>
-      <button class="main-btn" onclick="goAddWords()">${T.emptyHomeBtn}</button>
+      <button class="main-btn" onclick="openAddWords()">${T.emptyHomeBtn}</button>
     </div>
   </div>
   <div class="dock dock-home">
@@ -353,7 +351,7 @@ function renderBodyHTML(){return `
   </div>
   <div class="prog-wrap">
     <div class="prog-bar-thin"><div class="prog-bar-fill" id="fcProgFill" style="width:0%"></div></div>
-    <div class="prog-nums"><span id="fcProgLabel">1/20</span><span class="counter-row"><span class="counter"><i class="c-dot c-ok"></i><span id="fcOkCount">0</span> OK</span><span class="counter"><i class="c-dot c-ng"></i><span id="fcNgCount">0</span> ${T.btnAgain}</span></span><span id="fcProgRemain">${T.remainCards(20)}</span></div>
+    <div class="prog-nums"><span id="fcProgLabel">1/20</span><span class="counter-row"><span class="counter"><i class="c-dot c-ok"></i><span id="fcOkCount">0</span> OK</span><span class="counter"><i class="c-dot c-ng"></i><span id="fcNgCount">0</span> ${T.btnAgain}</span></span></div>
   </div>
   <div class="card-area">
     <div class="flashcard" onclick="flipCard()">
@@ -405,7 +403,7 @@ function renderBodyHTML(){return `
   </div>
   <div class="prog-wrap">
     <div class="prog-bar-thin"><div class="prog-bar-fill" id="quizProgFill" style="width:0%"></div></div>
-    <div class="prog-nums"><span id="quizProgLabel">1/20</span><span class="counter-row"><span class="counter"><i class="c-dot c-ok"></i><span id="quizOkCount">0</span> OK</span><span class="counter"><i class="c-dot c-ng"></i><span id="quizNgCount">0</span> ${T.btnAgain}</span></span><span id="quizProgRemain">${T.remainQs(20)}</span></div>
+    <div class="prog-nums"><span id="quizProgLabel">1/20</span><span class="counter-row"><span class="counter"><i class="c-dot c-ok"></i><span id="quizOkCount">0</span> OK</span><span class="counter"><i class="c-dot c-ng"></i><span id="quizNgCount">0</span> ${T.btnAgain}</span></span></div>
   </div>
   <div class="card-area">
     <div class="quiz-question" style="position:relative;">
@@ -437,7 +435,7 @@ function renderBodyHTML(){return `
   </div>
   <div class="prog-wrap">
     <div class="prog-bar-thin"><div class="prog-bar-fill" id="spellProgFill" style="width:0%"></div></div>
-    <div class="prog-nums"><span id="spellProgLabel">1/20</span><span class="counter-row"><span class="counter"><i class="c-dot c-ok"></i><span id="spellOkCount">0</span> OK</span><span class="counter"><i class="c-dot c-ng"></i><span id="spellNgCount">0</span> ${T.btnAgain}</span></span><span id="spellProgRemain">${T.remainQs(20)}</span></div>
+    <div class="prog-nums"><span id="spellProgLabel">1/20</span><span class="counter-row"><span class="counter"><i class="c-dot c-ok"></i><span id="spellOkCount">0</span> OK</span><span class="counter"><i class="c-dot c-ng"></i><span id="spellNgCount">0</span> ${T.btnAgain}</span></span></div>
   </div>
   <div class="card-area">
     <div class="quiz-question" style="position:relative;">
@@ -479,8 +477,8 @@ function renderBodyHTML(){return `
     <button class="copy-btn" onclick="copyResult()">${T.copyBtn}</button>
   </div>
   <div class="dock">
-    <button class="s-btn s-btn-retry" id="retryBtn" onclick="retryMissed()">${T.retryBtnInit}</button>
-    <button class="main-btn s-btn-dash" onclick="goToDash()">${T.backToDash}</button>
+    <button class="main-btn" id="resultHomeBtn" onclick="goToDash()">${T.backToDash}</button>
+    <button class="main-btn" id="retryBtn" onclick="retryMissed()">${T.retryBtnInit}</button>
   </div>
 </div>
 
@@ -506,35 +504,28 @@ function renderBodyHTML(){return `
     <button class="nav-btn" onclick="showTab('settings',this)"><span class="nav-icon">⚙️</span>${T.navSettings}</button>
   </div>
   <div class="wl-body">
-    <!-- 検索窓 -->
-    <div style="position:relative;margin-bottom:10px;">
-      <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--ink-lt);pointer-events:none;">🔍</span>
-      <input id="wlSearchInput" type="text" placeholder="${T.wlSearchPlaceholder}"
-        autocomplete="off" autocorrect="off" autocapitalize="off"
-        style="width:100%;padding:10px 12px 10px 36px;border:2px solid var(--border);border-radius:12px;font-family:inherit;font-size:var(--fs-other);background:var(--card);color:var(--ink);outline:none;box-sizing:border-box;"
-        oninput="renderWordList()"
-        onfocus="this.style.borderColor='var(--card-flip)'"
-        onblur="this.style.borderColor='var(--border)'">
-      <button id="wlSearchClear" onclick="clearSearch()" style="display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:none;font-size:16px;cursor:pointer;color:var(--ink-lt);padding:4px;">✕</button>
-    </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;">
-      <div class="wl-filters" style="margin-bottom:0;flex:1;">
-        <button class="wl-filter active" data-filter="all" onclick="filterWords(this)">${T.wlFilterAll}</button>
-        <button class="wl-filter" data-filter="master" onclick="filterWords(this)"><span class="wf-dot wf-master"></span>${T.wlFilterMaster}</button>
-        <button class="wl-filter" data-filter="learning" onclick="filterWords(this)"><span class="wf-dot wf-learning"></span>${T.wlFilterLearning}</button>
-        <button class="wl-filter" data-filter="new" onclick="filterWords(this)"><span class="wf-dot wf-new"></span>${T.wlFilterNew}</button>
-        <button class="wl-filter" data-filter="excluded" onclick="filterWords(this)">${T.wlFilterExcluded}</button>
-      </div>
-      <select id="wlSortSelect" onchange="renderWordList()"
-        style="flex-shrink:0;padding:5px 8px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:calc(var(--fs-other) - 2px);font-weight:800;background:var(--card);color:var(--ink);cursor:pointer;">
+    <!-- 検索窓と並べ替え -->
+    <div class="wl-search">
+      <span class="wl-search-icon"></span>
+      <input id="wlSearchInput" type="text" placeholder="${T.wlSearchPlaceholder}" autocomplete="off" autocorrect="off" autocapitalize="off" oninput="renderWordList()">
+      <button id="wlSearchClear" onclick="clearSearch()" style="display:none">✕</button>
+      <select id="wlSortSelect" aria-label="${T.sortLabel}" title="${T.sortLabel}" onchange="renderWordList()">
         <option value="num-asc">${T.sortNumAsc}</option>
         <option value="num-desc">${T.sortNumDesc}</option>
         <option value="status-master">${T.sortStatusMaster}</option>
         <option value="status-new">${T.sortStatusNew}</option>
       </select>
     </div>
+    <div class="wl-filters">
+      <button class="wl-filter active" data-filter="all" onclick="filterWords(this)">${T.wlFilterAll}</button>
+      <button class="wl-filter" data-filter="master" onclick="filterWords(this)"><span class="wf-dot wf-master"></span>${T.wlFilterMaster}</button>
+      <button class="wl-filter" data-filter="learning" onclick="filterWords(this)"><span class="wf-dot wf-learning"></span>${T.wlFilterLearning}</button>
+      <button class="wl-filter" data-filter="new" onclick="filterWords(this)"><span class="wf-dot wf-new"></span>${T.wlFilterNew}</button>
+      <button class="wl-filter" data-filter="excluded" onclick="filterWords(this)">${T.wlFilterExcluded}</button>
+    </div>
     <div id="wordListItems"></div>
   </div>
+  <div class="dock"><button class="main-btn" onclick="openAddWords()">＋ ${T.addWords}</button></div>
 </div>
 
 <!-- 設定 -->
@@ -577,16 +568,10 @@ function renderBodyHTML(){return `
       </div>
     </div>
 
-    <div class="set-section-title" style="margin-bottom:10px">${T.secAddWords}</div>
     <div class="set-card">
-      <div class="set-note">${T.addWordsNote}</div>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
-        <textarea class="modal-textarea" id="wordsImportTextarea" placeholder="${ADD_SAMPLE}" style="height:90px;margin-bottom:0;"></textarea>
-        <div style="display:flex;gap:8px;">
-          <button class="modal-btn modal-btn-primary" style="flex:2;" onclick="importWords('add')">${T.btnAddWords}</button>
-          <button class="modal-btn modal-btn-cancel" style="flex:1;" onclick="importWords('reset')">${T.btnReplaceAll}</button>
-        </div>
-        <div style="font-size:11px;color:var(--ink-lt);font-weight:600;text-align:center;" id="wordsCountLabel"></div>
+      <div class="set-row">
+        <div class="set-label">${T.addWords}</div>
+        <button class="set-input set-open" onclick="openAddWords()">${T.addWordsOpen}</button>
       </div>
     </div>
 
@@ -650,6 +635,20 @@ function renderBodyHTML(){return `
       <button class="modal-btn modal-btn-cancel" onclick="closeModal('endModal');goToDash()">${T.btnEnd}</button>
       <button class="modal-btn modal-btn-primary" onclick="closeModal('endModal')">${T.btnKeepGoing}</button>
     </div>
+  </div>
+</div>
+
+<!-- 単語を追加 -->
+<div class="modal-overlay hidden" id="addModal" onclick="if(event.target===this)closeModal('addModal')">
+  <div class="modal-box">
+    <div class="modal-title">${T.addWords}</div>
+    <div class="set-note">${T.addWordsNote}</div>
+    <textarea class="modal-textarea" id="wordsImportTextarea" placeholder="${ADD_SAMPLE}"></textarea>
+    <div class="modal-btns">
+      <button class="modal-btn modal-btn-cancel" onclick="closeModal('addModal')">${T.btnClose}</button>
+      <button class="modal-btn modal-btn-primary" onclick="importWords('add')">${T.btnAddWords}</button>
+    </div>
+    <div class="add-foot"><span id="wordsCountLabel"></span><button onclick="importWords('reset')">${T.btnReplaceAll}</button></div>
   </div>
 </div>
 
@@ -917,7 +916,7 @@ function buildSessionDeck(prog){
 }
 
 // ── おすすめの単語（lingo-suggest.js）──
-// 選んだレベルの未登録の単語を、日替わりの位置から順に1つ出す。矢印で次へ進み、一巡したら最初に戻る。
+// 選んだレベルの未登録の単語を、日替わりの位置から順に1つ出す。更新ボタンで次へ進み、一巡したら最初に戻る。
 // レベルと、この一巡で先送りした単語（skipped）は {prefix}_suggest に保存する（学習データとは別）。
 const SG_DATA=(window.LINGO_SUGGEST||{})[CFG.ttsLang]||{};
 const SG_KEY=CFG.prefix+'_suggest';
@@ -961,11 +960,10 @@ function answerSuggest(add){
     showToast(T.sgAdded(q.w));
   }else{const st=loadSuggest();st.skipped.push(q.w);saveSuggest(st);renderSuggest();}
 }
-// ホームの「単語を追加する」：設定の追加欄を開く
-function goAddWords(){
-  showTab('settings',document.querySelector('#dashScreen .nav-btn:last-child'));
-  const ta=document.getElementById('wordsImportTextarea');
-  ta.scrollIntoView({block:'center'});ta.focus({preventScroll:true});
+// 単語を追加する画面（単語一覧・ホーム・設定から開く）
+function openAddWords(){
+  updateWordsCountLabel();openModal('addModal');
+  document.getElementById('wordsImportTextarea').focus({preventScroll:true});
 }
 
 // TTS
@@ -1023,7 +1021,7 @@ function updateDash(){
   document.getElementById('progNewNum').textContent=nc;
   document.getElementById('progMasterFill').style.width=`${total?mc/total*100:0}%`;
   document.getElementById('progLearningFill').style.width=`${total?lc/total*100:0}%`;
-  document.getElementById('startSessionBtn').textContent=T.startSession;
+  document.getElementById('startSessionBtn').textContent=total?T.startN(buildSessionDeck(prog).length||total):T.startSession;
   applyAppTitle((s.appName||CFG.appNameDefault).replace(SUFFIX_RE,'')+CFG.suffix);
   showTicketBanner();
   document.getElementById('progCard').style.display=total?'':'none';
@@ -1042,6 +1040,7 @@ function startSession(){
   if(!WORDS.length){showToast(T.toastAddWords);return;}
   const prog=loadProgress();
   sessionDeck=buildSessionDeck(prog);
+  if(!sessionDeck.length){showToast(T.toastAllExcluded);return;}
   sessionCurrent=0;sessionOk=0;sessionNg=0;sessionMissed=[];
   if(sessionMode==='quiz'){
     quizCurrent=0;quizOk=0;quizNg=0;quizMissed=[];
@@ -1063,17 +1062,19 @@ function makePips(cid,mastery,isBack){
 }
 
 // 長い単語や例文でも重ならないように、カードに収まるまで単語の文字を小さくする。
-// それでも入らない小さな画面では例文をしまう
+// それでも入らない小さな画面では、表は例文をしまい、裏（答え）はカードの中をスクロールして見る
 function fitCards(){
-  document.querySelectorAll('.screen.active .fc-word-block').forEach(block=>{
-    const card=block.parentElement,word=block.querySelector('.word-en,.word-jp'),ex=card.querySelector('.ex-area-front,.ex-area-back');
+  document.querySelectorAll('.screen.active .fc-word-block,.screen.active .fc-back-top').forEach(block=>{
+    const card=block.parentElement,word=block.querySelector('.word-en,.word-jp'),ex=card.querySelector('.ex-area-front');
     if(!word||!block.clientHeight)return;
     if(word.dataset.fs===undefined)word.dataset.fs=word.style.fontSize;
-    const over=()=>[...block.children].reduce((h,c)=>h+c.offsetHeight+parseFloat(getComputedStyle(c).marginTop)+parseFloat(getComputedStyle(c).marginBottom),0)>block.clientHeight+1;
+    // 単語と例文をひとまとまりで中央に置くので、カード全体からはみ出すか、1語が横に入りきらないかを見る
+    const over=()=>card.scrollHeight>card.clientHeight+1||word.scrollWidth>word.clientWidth+1||[...block.children].reduce((h,c)=>h+c.offsetHeight+parseFloat(getComputedStyle(c).marginTop)+parseFloat(getComputedStyle(c).marginBottom),0)>block.clientHeight+1;
     const shrink=()=>{
-      word.style.fontSize=word.dataset.fs;
+      word.style.fontSize=word.dataset.fs;word.classList.remove('wrap-any');
       const base=parseFloat(getComputedStyle(word).fontSize);
       for(let px=base;over()&&px>base*0.6;px-=2)word.style.fontSize=px+'px';
+      if(word.scrollWidth>word.clientWidth+1)word.classList.add('wrap-any');
       return !over();
     };
     if(ex)ex.classList.remove('ex-hide');
@@ -1113,7 +1114,6 @@ function renderFC(){
   const total=sessionDeck.length;
   document.getElementById('fcProgFill').style.width=`${Math.round(sessionCurrent/total*100)}%`;
   document.getElementById('fcProgLabel').textContent=`${sessionCurrent+1}/${total}`;
-  document.getElementById('fcProgRemain').textContent=T.remainCards(total-sessionCurrent);
   document.getElementById('fcOkCount').textContent=sessionOk;
   document.getElementById('fcNgCount').textContent=sessionNg;
   fitCards();requestAnimationFrame(fitCards);
@@ -1179,7 +1179,6 @@ function renderQuiz(){
   const total=sessionDeck.length;
   document.getElementById('quizProgFill').style.width=`${Math.round(quizCurrent/total*100)}%`;
   document.getElementById('quizProgLabel').textContent=`${quizCurrent+1}/${total}`;
-  document.getElementById('quizProgRemain').textContent=T.remainQs(total-quizCurrent);
   document.getElementById('quizOkCount').textContent=quizOk;document.getElementById('quizNgCount').textContent=quizNg;
   // ダミー候補：WORDS → sessionDeck の順で補充
   const pool=[];const usedIds=new Set([q.id]);
@@ -1269,15 +1268,12 @@ function renderReport(weekOffset=0){
     const val=dayData[i];
     const ds=dateStr(days[i]);
     const isToday=ds===todayStr;
-    const pct=Math.round(val/maxVal*100);
     const fillClass='report-bar-fill'+(isToday?' today':'')+(val===0?' empty':'');
-    const fillH=val>0?pct+'%':'0%';
+    const fillH=val>0?'calc((100% - 24px) * '+(val/maxVal)+')':'0';
     const minH=val>0?'4px':'0';
-    const labelColor=isToday?'var(--accent-cobalt)':'var(--ink-lt)';
-    barsHtml+='<div class="report-bar-wrap">';
-    barsHtml+='<div class="report-bar-val">'+(val||'')+'</div>';
-    barsHtml+='<div class="report-bar-bg"><div class="'+fillClass+'" style="height:'+fillH+';min-height:'+minH+';"></div></div>';
-    barsHtml+='<div class="report-bar-label" style="color:'+labelColor+';">'+DAY_LABELS[i]+'</div>';
+    barsHtml+='<div class="report-bar-wrap'+(isToday?' today':'')+'">';
+    barsHtml+='<div class="report-bar-bg"><div class="report-bar-val">'+(val||'')+'</div><div class="'+fillClass+'" style="height:'+fillH+';min-height:'+minH+';"></div></div>';
+    barsHtml+='<div class="report-bar-label">'+(isToday?T.today:DAY_LABELS[i])+'</div>';
     barsHtml+='</div>';
   }
 
@@ -1290,17 +1286,15 @@ function renderReport(weekOffset=0){
     '</div>';
   body.innerHTML=
     '<div class="report-week">'+weekLabel+'</div>'+
-    '<div class="report-stat-row">'+
-      '<div class="report-stat hl"><div class="report-stat-label">DAYS STUDIED</div><div class="report-stat-val">'+studiedDays+'<span style="font-size:calc(var(--fs-other) - 2px);opacity:0.7;"> / 7</span></div><div class="report-stat-unit">'+T.statDays+'</div></div>'+
-      '<div class="report-stat hl4"><div class="report-stat-label">SESSIONS</div><div class="report-stat-val">'+totalSessions+'</div><div class="report-stat-unit">'+T.statSessions+'</div></div>'+
-      '<div class="report-stat hl3"><div class="report-stat-label">CORRECT</div><div class="report-stat-val">'+totalCorrect+'</div><div class="report-stat-unit">'+T.statCorrect+'</div></div>'+
-      '<div class="report-stat hl2"><div class="report-stat-label">MASTERED</div><div class="report-stat-val">'+masteredCount+'</div><div class="report-stat-unit">'+T.statMastered+'</div></div>'+
-    '</div>'+
     '<div class="report-graph-card">'+
-      '<div class="report-graph-title">'+T.graphTitle+'</div>'+
+      '<div class="report-graph-top"><div class="report-graph-title">'+T.graphTitle+'</div><div class="report-total"><b>'+totalCorrect+'</b> '+T.unitCorrect+'</div></div>'+
+      noData+
       '<div class="report-bars">'+barsHtml+'</div>'+
     '</div>'+
-    noData;
+    '<div class="report-stats">'+
+      [[T.statDays,studiedDays,'/ 7'],[T.statSessions,totalSessions,T.unitSessions],[T.statMastered,masteredCount,T.unitMastered]]
+        .map(([l,v,u])=>'<div><span>'+l+'</span><p><b>'+v+'</b> '+u+'</p></div>').join('')+
+    '</div>';
 }
 let spellCurrent=0,spellOk=0,spellNg=0,spellMissed=[],spellAnswered=false;
 
@@ -1331,7 +1325,6 @@ function renderSpell(){
   const total=sessionDeck.length;
   document.getElementById('spellProgFill').style.width=`${Math.round(spellCurrent/total*100)}%`;
   document.getElementById('spellProgLabel').textContent=`${spellCurrent+1}/${total}`;
-  document.getElementById('spellProgRemain').textContent=T.remainQs(total-spellCurrent);
   document.getElementById('spellOkCount').textContent=spellOk;
   document.getElementById('spellNgCount').textContent=spellNg;
 
@@ -1398,6 +1391,9 @@ function finishSession(){
   document.getElementById('sessEmoji').textContent=emoji;document.getElementById('sessTitle').textContent=title;
   document.getElementById('sessScoreNum').textContent=sessionOk;document.getElementById('sessScoreTot').textContent=total;
   document.getElementById('sessSub').textContent=sub;
+  // まちがいがあれば「もう一度」を主役（一番下の黄色）にする。なければ「ホームへ戻る」が主役
+  document.getElementById('resultHomeBtn').className=sessionMissed.length?'s-btn':'main-btn';
+  document.getElementById('sessSub').style.display=sessionMissed.length?'none':'';
   const ml=document.getElementById('missedList');ml.innerHTML='';const rb=document.getElementById('retryBtn');
   if(!sessionMissed.length){document.getElementById('missedBox').style.display='none';rb.style.display='none';}
   else{
@@ -1432,7 +1428,8 @@ function goToDash(){updateDash();showScreen('dashScreen');}
 function endSession(){document.activeElement?.blur();openModal('endModal');}
 
 // 単語一覧
-let currentFilter='all';
+let currentFilter='all',wlOpenId=null; // wlOpenId=開いている単語
+const escHtml=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function renderWordList(){
   const prog=loadProgress();
   const query=(document.getElementById('wlSearchInput')?.value||'').trim().toLowerCase();
@@ -1483,12 +1480,19 @@ function renderWordList(){
     return;
   }
   sorted.forEach(w=>{
-    const st=getStatus(w.id,prog);const m=getMastery(w.id,prog);const isEx=prog[w.id]&&prog[w.id].excluded;
-    const dc=st==='master'?'wi-master':st==='learning'?'wi-learning':'wi-new';
-    const meta=st==='master'?T.wiMetaMastered:st==='learning'?T.wiMetaLearning(m):T.wiMetaNew;
-    const div=document.createElement('div');div.className='word-item'+(isEx?' excluded':'');
-    const exHtml=w.ex?`<div class="wi-ex">${w.ex}${w.exJp?`<div class="wi-ex-jp">${w.exJp}</div>`:''}</div>`:'';
-    div.innerHTML=`<div class="wi-dot ${dc}"></div><div class="wi-body"><div class="wi-en">${w.w}</div><div class="wi-jp">${w.jp}</div>${exHtml}</div><div class="wi-btns"><button class="wi-speak" onclick="speakEn('${w.w.replace(/'/g,"\\'")}')">🔊</button><button class="${isEx?'wi-toggle':'wi-toggle on'}" onclick="toggleExclude('${w.id}',this)">${isEx?'✕':'✓'}</button></div>`;
+    const st=getStatus(w.id,prog),m=getMastery(w.id,prog),isEx=!!(prog[w.id]&&prog[w.id].excluded),open=w.id===wlOpenId;
+    const label=isEx?T.wlFilterExcluded:st==='master'?T.wlFilterMaster:st==='learning'?T.wlFilterLearning:T.wlFilterNew;
+    const div=document.createElement('div');div.className='word-item'+(isEx?' excluded':'')+(open?' open':'');
+    div.innerHTML=`<button class="wi-main" aria-expanded="${open}"><span class="wi-body"><span class="wi-head"><span class="wi-en">${escHtml(w.w)}</span><span class="wi-jp">${escHtml(w.jp)}</span></span>${w.ex?`<span class="wi-ex">${escHtml(w.ex)}</span>`:''}</span><span class="wi-state"><i class="wi-dot wi-${isEx?'new':st}"></i>${label}</span></button>
+      <div class="wi-more">${w.exJp?`<div class="wi-ex-jp">${escHtml(w.exJp)}</div>`:''}<div class="wi-btns"><button class="wi-act wi-speak">${T.sgSpeak}</button><button class="wi-act wi-toggle">${isEx?T.wiInclude:T.wiExclude}</button></div></div>`;
+    div.querySelector('.wi-main').onclick=()=>{
+      const was=div.classList.contains('open');
+      container.querySelectorAll('.word-item.open').forEach(x=>{x.classList.remove('open');x.querySelector('.wi-main').setAttribute('aria-expanded','false');});
+      wlOpenId=was?null:w.id;div.classList.toggle('open',!was);div.querySelector('.wi-main').setAttribute('aria-expanded',String(!was));
+      if(!was)div.scrollIntoView({block:'nearest'});
+    };
+    div.querySelector('.wi-speak').onclick=()=>speakEn(w.w);
+    div.querySelector('.wi-toggle').onclick=()=>toggleExclude(w.id);
     container.appendChild(div);
   });
 }
@@ -1596,7 +1600,9 @@ function _doImportWords(incoming,mode,badLines=[]){
   });
   saveWords(existing);WORDS=existing;
   document.getElementById('wordsImportTextarea').value=badLines.join('\n');
-  document.getElementById('wordsCountLabel').textContent=T.importResultLabel(WORDS.length,added,updated);
+  updateWordsCountLabel();
+  // 読み取れない行が残っているときは、直せるように開いたままにする
+  if(!badLines.length){document.activeElement?.blur();closeModal('addModal');}
   updateDash();renderWordList();
   showToast(T.toastImported(added,updated)+(badLines.length?T.toastSkippedLines(badLines.length):''));
 }
@@ -1650,7 +1656,7 @@ const tabScreens={dash:'dashScreen',report:'reportScreen',wordlist:'wordlistScre
 function showTab(tab,btn){
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick')===btn.getAttribute('onclick')));
   showScreen(tabScreens[tab]);
-  if(tab==='wordlist'){const inp=document.getElementById('wlSearchInput');if(inp)inp.value='';renderWordList();}
+  if(tab==='wordlist'){wlOpenId=null;const inp=document.getElementById('wlSearchInput');if(inp)inp.value='';renderWordList();}
   if(tab==='settings')loadSettingsUI();
   if(tab==='dash')updateDash();
   if(tab==='report')renderReport(0);
@@ -1661,11 +1667,10 @@ function openModal(id){document.getElementById(id).classList.remove('hidden');}
 function closeModal(id){document.getElementById(id).classList.add('hidden');}
 function confirmReset(){openModal('resetModal');}
 function doReset(){localStorage.removeItem(LS.progress);localStorage.removeItem(LS.history);closeModal('resetModal');showToast(T.toastReset);updateDash();renderWordList();}
-function toggleExclude(id,btn){
+function toggleExclude(id){
   const prog=loadProgress();if(!prog[id])prog[id]={correct:0,wrong:0,lastSeen:null};
   prog[id].excluded=!prog[id].excluded;saveProgress(prog);
-  const ex=prog[id].excluded;btn.classList.toggle('on',!ex);btn.textContent=ex?'✕':'✓';
-  btn.closest('.word-item').classList.toggle('excluded',ex);showToast(ex?T.toastExcluded:T.toastUnexcluded);
+  renderWordList();showToast(prog[id].excluded?T.toastExcluded:T.toastUnexcluded);
 }
 
 // キーボードが出たとき、下のボタンが隠れないように画面の高さを見えている範囲に合わせる
