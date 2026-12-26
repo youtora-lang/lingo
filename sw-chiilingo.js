@@ -10,7 +10,7 @@
 // v10: 操作ボタンを画面の下の決まった位置に統一
 // v11: 配色を全ページ共通（緑の背景＋黄色のボタン）に変更
 // v12: ホームの Phrase of the Day を「おすすめの単語」に変更
-const CACHE = 'chiilingo-v12';
+const CACHE = 'chiilingo-v13';
 const ASSETS = ['./chiilingo.html', './lingo-core.js', './lingo-suggest.js', './lingo.css', './chiilingo-theme.css', './chiilingo-theme.js'];
 
 // インストール: 本体とコアをプリキャッシュ（失敗しても SW 自体は継続）

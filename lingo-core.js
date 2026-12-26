@@ -15,7 +15,7 @@
 // ============================================================
 
 const CFG=window.LINGO_CONFIG;
-const CORE_VERSION='2026-12-26 10:31';
+const CORE_VERSION='2026-12-26 11:04';
 // 表示名から suffix（lingo / lingojp）を取り除くための正規表現
 const SUFFIX_RE=new RegExp(CFG.suffix+'$','i');
 
@@ -36,7 +36,7 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   statUnitStreak:'日連続',
   sectionProgress:'全体進捗',
   modeFlash:'フラッシュ',modeQuiz:'4択クイズ',modeSpell:'スペリング',
-  startSession:'セッションを始める →',startN:x=>`${x}語を始める →`,toastAllExcluded:'出題できる単語がありません。単語一覧で除外を解除してください',
+  startSession:'スタート',toastAllExcluded:'出題できる単語がありません。単語一覧で除外を解除してください',
   toastAddWords:'⚠️ 語彙を追加してください',
   emptyHome:'おすすめを登録するか、自分の単語を追加してください',emptyHomeBtn:'自分の単語を追加する',
   sgLevel:'レベル',sgSpeak:'読み上げ',sgNext:'ほかのおすすめを見る',sgYes:'＋ 登録する',sgAdded:w=>`「${w}」を登録しました`,
@@ -153,7 +153,7 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   statUnitStreak:'day streak',
   sectionProgress:'Progress',
   modeFlash:'Flash',modeQuiz:'Quiz',modeSpell:'Spelling',
-  startSession:'Start Session →',startN:x=>`Start ${x} word${x===1?'':'s'} →`,toastAllExcluded:'Every word is skipped. Turn some back on in Words.',
+  startSession:'Start',toastAllExcluded:'Every word is skipped. Turn some back on in Words.',
   toastAddWords:'⚠️ Please add words first',
   emptyHome:'Add a suggested word above, or your own',emptyHomeBtn:'Add my own words',
   sgLevel:'Level',sgSpeak:'Listen',sgNext:'Show another word',sgYes:'＋ Add it',sgAdded:w=>`Added "${w}"`,
@@ -1021,7 +1021,7 @@ function updateDash(){
   document.getElementById('progNewNum').textContent=nc;
   document.getElementById('progMasterFill').style.width=`${total?mc/total*100:0}%`;
   document.getElementById('progLearningFill').style.width=`${total?lc/total*100:0}%`;
-  document.getElementById('startSessionBtn').textContent=total?T.startN(buildSessionDeck(prog).length||total):T.startSession;
+  document.getElementById('startSessionBtn').textContent=T.startSession;
   applyAppTitle((s.appName||CFG.appNameDefault).replace(SUFFIX_RE,'')+CFG.suffix);
   showTicketBanner();
   document.getElementById('progCard').style.display=total?'':'none';
