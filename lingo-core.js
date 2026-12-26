@@ -205,7 +205,7 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   fontSizeLabel:'Font Size',
   fsS:'S',fsM:'M',fsL:'L',
   secStudy:'Study Settings',secMore:'More (name, tickets, backup, reset)',
-  directionLabel:'Direction',directionSub:'Language shown on front',
+  directionLabel:'Direction',directionSub:'Shown on front',
   sessionSizeLabel:'Session Size',sessionSizeSub:'Words per session',
   autoSpeakLabel:'Auto-speak',autoSpeakSub:'Flash & Quiz (target→native only)',
   optOff:'Off',optOn:'On',
