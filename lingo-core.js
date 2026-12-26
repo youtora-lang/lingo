@@ -15,7 +15,7 @@
 // ============================================================
 
 const CFG=window.LINGO_CONFIG;
-const CORE_VERSION='2026-12-26 09:47';
+const CORE_VERSION='2026-12-26 09:57';
 // 表示名から suffix（lingo / lingojp）を取り除くための正規表現
 const SUFFIX_RE=new RegExp(CFG.suffix+'$','i');
 
@@ -38,7 +38,9 @@ ja:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   modeFlash:'フラッシュ',modeQuiz:'4択クイズ',modeSpell:'スペリング',
   startSession:'セッションを始める →',
   toastAddWords:'⚠️ 語彙を追加してください',
-  emptyHome:'まだ単語がありません',emptyHomeBtn:'単語を追加する',
+  emptyHome:'おすすめを登録するか、自分の単語を追加してください',emptyHomeBtn:'自分の単語を追加する',
+  sgLevel:'レベル',sgSpeak:'読み上げ',sgNo:'登録しない',sgYes:'登録する',sgAdded:w=>`「${w}」を登録しました`,
+  sgDone:'このレベルのおすすめは、すべて見ました。左上でレベルを変えられます。',sgAgain:'登録しなかった単語をもう一度見る',
   // セッション共通
   tagT2N:`${t} → ${n}`,tagN2T:`${n} → ${t}`,
   titleFlash:x=>`• FLASH CARDS（${x}枚）•`,
@@ -154,7 +156,9 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
   modeFlash:'Flash',modeQuiz:'Quiz',modeSpell:'Spelling',
   startSession:'Start Session →',
   toastAddWords:'⚠️ Please add words first',
-  emptyHome:'No words yet',emptyHomeBtn:'Add words',
+  emptyHome:'Add a suggested word above, or your own',emptyHomeBtn:'Add my own words',
+  sgLevel:'Level',sgSpeak:'Listen',sgNo:'No thanks',sgYes:'Add it',sgAdded:w=>`Added "${w}"`,
+  sgDone:"You've seen every word at this level. Change the level at the top left.",sgAgain:'Show the words I skipped',
   // session common
   tagT2N:`${t} → ${n}`,tagN2T:`${n} → ${t}`,
   titleFlash:x=>`• FLASH CARDS (${x}) •`,
@@ -258,6 +262,8 @@ en:cfg=>{const t=cfg.targetName,n=cfg.nativeName;return{
 };},
 };
 const T=STRINGS[CFG.uiLang](CFG);
+// ホームのおすすめカードの題名（「今日のおすすめ」を学習言語で）
+const SG_TITLE=({'en-US':"Today's Pick",'fr-FR':'Suggestion du jour','ko-KR':'오늘의 추천','ja-JP':'今日のおすすめ'})[CFG.ttsLang]||'';
 // 語彙追加欄の記入例（学習言語ごと）
 const ADD_SAMPLE=({'en-US':'catch a cold、風邪をひく\nborrow、借りる','fr-FR':'bonjour、こんにちは\nmerci、ありがとう',
   'ko-KR':'사랑、愛\n학교、学校','ja-JP':'こんにちは, hello\n水, water'})[CFG.ttsLang]||'';
@@ -274,12 +280,14 @@ function renderBodyHTML(){return `
     <button class="nav-btn" onclick="showTab('wordlist',this)"><span class="nav-icon">📖</span>${T.navWords}</button>
     <button class="nav-btn" onclick="showTab('settings',this)"><span class="nav-icon">⚙️</span>${T.navSettings}</button>
   </div>
-  <div class="dash-body">
+  <div class="home-top">
     <div class="app-title-wrap">
       <div class="title-dot"></div>
       <div class="app-title" id="appTitleLabel">${CFG.prefix}</div>
       <div class="title-dot"></div>
     </div>
+  </div>
+  <div class="dash-body">
 
 
     <div class="ticket-banner" id="ticketBanner" style="display:none">
@@ -287,6 +295,24 @@ function renderBodyHTML(){return `
       <div class="ticket-text">
         <div class="ticket-title" id="ticketTitle">${T.ticketBannerTitleShort}</div>
         <div class="ticket-sub" id="ticketSub">${T.ticketBannerSub(0)}</div>
+      </div>
+    </div>
+
+    <div class="sg-card" id="sgCard">
+      <span class="sg-label" lang="${CFG.ttsLang}">${SG_TITLE}</span>
+      <select class="sg-level" id="sgLevel" aria-label="${T.sgLevel}" onchange="setSuggestLevel(this.value)"></select>
+      <div id="sgBody">
+        <div class="sg-word"><span id="sgWord"></span><button class="wi-speak" id="sgSpeak" aria-label="${T.sgSpeak}" onclick="playSpeak('sgSpeak')">🔊</button></div>
+        <div class="sg-mean"><span id="sgPh"></span><b id="sgJp"></b></div>
+        <div class="sg-ex"><span id="sgEx"></span><small id="sgExJp"></small></div>
+        <div class="sg-btns">
+          <button class="sg-no" onclick="answerSuggest(false)">${T.sgNo}</button>
+          <button class="sg-yes" onclick="answerSuggest(true)">${T.sgYes}</button>
+        </div>
+      </div>
+      <div id="sgDone" class="sg-done" style="display:none">
+        <p>${T.sgDone}</p>
+        <button class="sg-no" id="sgAgain" onclick="resetSuggest()">${T.sgAgain}</button>
       </div>
     </div>
 
@@ -891,6 +917,52 @@ function buildSessionDeck(prog){
   return shuffle(deck).slice(0,goal);
 }
 
+// ── おすすめの単語（lingo-suggest.js）──
+// 選んだレベルのうち、未登録で「登録しない」も選んでいない単語を、日替わりの位置から順に1つ出す。
+// レベルと「登録しない」の記録は {prefix}_suggest に保存する（学習データとは別）。
+const SG_DATA=(window.LINGO_SUGGEST||{})[CFG.ttsLang]||{};
+const SG_KEY=CFG.prefix+'_suggest';
+let sgCurrent=null;
+function loadSuggest(){
+  let s={};try{s=JSON.parse(localStorage.getItem(SG_KEY))||{};}catch(e){}
+  return {level:SG_DATA[s.level]?s.level:(CFG.ttsLang==='en-US'?'A2':'A1'),skipped:Array.isArray(s.skipped)?s.skipped:[]};
+}
+function saveSuggest(s){try{localStorage.setItem(SG_KEY,JSON.stringify(s));}catch(e){}}
+function suggestList(level){
+  return (SG_DATA[level]||'').split('\n').map(l=>{const [w,ph,jp,ex,exJp]=l.trim().split('|');return {w,ph,jp,ex,exJp};}).filter(x=>x.w&&x.jp);
+}
+function renderSuggest(){
+  const card=document.getElementById('sgCard'),levels=Object.keys(SG_DATA);
+  card.style.display=levels.length?'':'none';if(!levels.length)return;
+  const st=loadSuggest(),norm=x=>x.normalize('NFC').trim().toLowerCase();
+  const have=new Set(WORDS.map(w=>norm(w.w))),skipped=new Set(st.skipped);
+  document.getElementById('sgLevel').innerHTML=levels.map(l=>`<option${l===st.level?' selected':''}>${l}</option>`).join('');
+  const all=suggestList(st.level),d=new Date(),start=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%all.length;
+  const order=[...all.slice(start),...all.slice(0,start)];
+  const q=order.find(x=>!have.has(norm(x.w))&&!skipped.has(x.w));
+  sgCurrent=q||null;
+  document.getElementById('sgBody').style.display=q?'':'none';
+  document.getElementById('sgDone').style.display=q?'none':'';
+  if(!q){document.getElementById('sgAgain').style.display=all.some(x=>skipped.has(x.w)&&!have.has(norm(x.w)))?'':'none';return;}
+  [['sgWord','w'],['sgPh','ph'],['sgJp','jp'],['sgEx','ex'],['sgExJp','exJp']].forEach(([id,k])=>{document.getElementById(id).textContent=q[k]||'';});
+  // かなだけの単語は読みが同じなので出さない
+  document.getElementById('sgPh').style.display=q.ph&&q.ph!==q.w?'':'none';
+  setSpeak('sgSpeak',q.w,true);
+}
+function setSuggestLevel(level){const st=loadSuggest();st.level=level;saveSuggest(st);renderSuggest();}
+function answerSuggest(add){
+  const q=sgCurrent;if(!q)return;sgCurrent=null;
+  if(add){
+    const ta=document.getElementById('wordsImportTextarea'),draft=ta.value;
+    _doImportWords([q],'add');ta.value=draft; // 追加後の表示は updateDash() で更新される
+    showToast(T.sgAdded(q.w));
+  }else{const st=loadSuggest();st.skipped.push(q.w);saveSuggest(st);renderSuggest();}
+}
+function resetSuggest(){
+  const st=loadSuggest(),level=new Set(suggestList(st.level).map(x=>x.w));
+  st.skipped=st.skipped.filter(w=>!level.has(w));saveSuggest(st);renderSuggest();
+}
+
 // ホームの「単語を追加する」：設定の追加欄を開く
 function goAddWords(){
   showTab('settings',document.querySelector('#dashScreen .nav-btn:last-child'));
@@ -958,6 +1030,7 @@ function updateDash(){
   showTicketBanner();
   document.getElementById('progCard').style.display=total?'':'none';
   document.getElementById('emptyCard').style.display=total?'none':'';
+  renderSuggest();
 }
 
 // セッション

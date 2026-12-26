@@ -96,7 +96,7 @@ plus `node --check lingo-core.js` for syntax.
 ### Screens
 
 Each app has these screens (toggled by adding/removing `.active` class):
-- `dashScreen` — home: one progress card (bar, counts, streak) above; mode and start button in the bottom dock. With no words, an "add words" card replaces the progress
+- `dashScreen` — home: a suggested-word card (`lingo-suggest.js`: 20 words × A1/A2/B1/B2 per language, one `w|ph|jp|ex|exJp` per line; add or skip; level and skipped words live in `{prefix}_suggest`), then one progress card (bar, counts, streak); mode and start button in the bottom dock. With no words, an "add words" card replaces the progress
 - `fcScreen` — flashcard mode (flip animation)
 - `quizScreen` — 4-choice quiz
 - `spellScreen` — typing/spelling mode
@@ -107,6 +107,7 @@ Each app has these screens (toggled by adding/removing `.active` class):
 
 ### 操作ボタンの配置（2026-12）
 
+- 大きめのスマホ（ブラウザ表示で高さ約740px、アプリ表示で約850〜930px）を基準に作る。高い画面では余白を広げず、文字と部品を大きくする（`min-height:840px`）。小さい画面はスクロールで見る（ホームを縮めない）。余計な装飾は付けない。
 - どの画面も「上=見るところ（ここだけスクロール）／下=押すところ（`.dock`）」。画面は `.screen` を表示領域に固定し、`.nav` と `.dock` の位置は動かさない。
 - 学習画面の `.dock` は左下=読み上げ（`.speak-btn`、使えないときは消さずに disabled）、右下=進むボタン（`.main-btn`、高さ56px）で3モード共通。新しい操作を足すときもこの位置を崩さない。
 - 4択・スペリングとも、正解は自動で次へ、不正解は「次へ」で進む。
